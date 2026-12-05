@@ -1,0 +1,17 @@
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{A123 (dev.)} & \multicolumn{3}{c}{UM LFP (conf.)} & \multicolumn{3}{c}{LG HG2 (conf.)} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
+Method & Cov. & Worst & W.S. & Cov. & Worst & W.S. & Cov. & Worst & W.S. \\
+\midrule
+EKF $\pm1.645\sqrt{P}$ & 66.4 & 36.7 & 28.3 & 80.5 & 37.8 & 18.1 & 38.9 & 7.0 & 34.1 \\
+SCP & 91.0 & 71.0 & 23.4 & 89.1 & 65.9 & 16.1 & 92.3 & 74.2 & 18.3 \\
+SCP-$\sqrt{P}$ & 89.7 & 65.2 & 25.9 & 89.8 & 60.8 & 20.7 & 93.3 & 68.6 & 21.0 \\
+Mondrian-SOC & 90.6 & 69.2 & 22.7 & 87.9 & 83.4 & 10.2 & 89.1 & 79.3 & 15.9 \\
+CQR & 79.9 & 64.5 & 13.9 & 79.7 & 72.9 & 7.9 & 26.4 & 20.4 & 25.7 \\
+DE-GRU & 93.1 & 70.1 & 30.3 & 100.0 & 99.8 & 99.7 & 98.8 & 92.1 & 100.3 \\
+DE-GRU+CP & 89.6 & 66.9 & 29.7 & 89.9 & 73.8 & 74.0 & 90.1 & 68.7 & 50.8 \\
+SCP-Mondrian($T$,start) & 89.9 & 82.9 & 17.0 & 89.5 & 74.5 & 14.2 & 92.0 & 72.8 & 15.7 \\
+\textbf{DEN-CP (ours)} & 89.2 & 81.3 & 15.7 & 89.0 & 75.6 & 13.2 & 92.3 & 70.0 & 14.6 \\
+\bottomrule
+\end{tabular}

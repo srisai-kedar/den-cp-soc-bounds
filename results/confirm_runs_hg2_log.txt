@@ -1,0 +1,17 @@
+hg2 -20 Q=1.669 R0=113.6 R1=29.5 tau1=5 fit=95.6mV EKF r=320mV q=1e-07 hppcRMSE=4.58%
+hg2 -10 Q=2.261 R0=62.9 R1=20.5 tau1=10 fit=40.3mV EKF r=320mV q=1e-07 hppcRMSE=3.34%
+hg2 0 Q=2.470 R0=38.9 R1=15.5 tau1=10 fit=37.8mV EKF r=160mV q=1e-07 hppcRMSE=2.19%
+hg2 10 Q=2.544 R0=29.6 R1=17.2 tau1=20 fit=22.8mV EKF r=80mV q=1e-07 hppcRMSE=1.82%
+hg2 25 Q=2.726 R0=19.9 R1=15.1 tau1=20 fit=23.3mV EKF r=80mV q=1e-07 hppcRMSE=1.54%
+hg2 40 Q=2.496 R0=16.4 R1=9.2 tau1=10 fit=15.2mV EKF r=40mV q=3e-08 hppcRMSE=1.11%
+skip (not full at start) -20 Mixed4
+skip (not full at start) -20 Mixed8
+skip (not full at start) -10 Mixed4
+skip (not full at start) -10 Mixed8
+skip (not full at start) 0 Mixed4
+skip (not full at start) 0 Mixed8
+skip (not full at start) 10 Mixed4
+skip (not full at start) 10 Mixed8
+skip (not full at start) 25 Mixed4
+skip (not full at start) 40 Mixed4
+hg2 runs 2400

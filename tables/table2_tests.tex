@@ -1,0 +1,16 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{A123 (dev.)} & \multicolumn{2}{c}{UM LFP (conf.)} & \multicolumn{2}{c}{LG HG2 (conf.)} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+Baseline & $\Delta$W.S. & $p_{\mathrm{Holm}}$ & $\Delta$W.S. & $p_{\mathrm{Holm}}$ & $\Delta$W.S. & $p_{\mathrm{Holm}}$ \\
+\midrule
+EKF $\pm1.645\sqrt{P}$ & +51\% & 0.080 & +28\% & 0.172 & +57\% & $<$0.001 \\
+SCP & +41\% & 0.085 & +19\% & $<$0.001 & +18\% & 0.020 \\
+SCP-$\sqrt{P}$ & +46\% & 0.080 & +36\% & $<$0.001 & +25\% & $<$0.001 \\
+Mondrian-SOC & +40\% & 0.085 & -29\% & 0.172 & +4\% & 0.721 \\
+CQR & -2\% & 0.858 & -66\% & 0.004 & +42\% & $<$0.001 \\
+DE-GRU & +51\% & $<$0.001 & +87\% & $<$0.001 & +84\% & $<$0.001 \\
+DE-GRU+CP & +52\% & 0.020 & +82\% & $<$0.001 & +72\% & $<$0.001 \\
+SCP-Mondrian($T$,start) & +6\% & 0.038 & +8\% & 0.172 & +6\% & 0.390 \\
+\bottomrule
+\end{tabular}

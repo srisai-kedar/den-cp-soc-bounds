@@ -1,0 +1,72 @@
+A123-007->A123-008|cal=DST DEN-CP w/o temp-Mondrian cov=0.876 width=9.10 wink=22.69
+A123-007->A123-008|cal=DST scalar model-error (no SOC map) cov=0.878 width=11.33 wink=15.21
+A123-007->A123-008|cal=DST z w/o gain contraction cov=0.866 width=13.50 wink=18.18
+A123-007->A123-008|cal=DST z w/o model-error term cov=0.884 width=14.05 wink=17.97
+A123-007->A123-008|cal=DST spec x0.5 cov=0.884 width=11.48 wink=16.21
+A123-007->A123-008|cal=DST spec x2 cov=0.882 width=12.00 wink=16.32
+A123-007->A123-008|cal=DST c0=0 cov=0.883 width=12.20 wink=16.38
+A123-007->A123-008|cal=DST c0=0.0025 cov=0.884 width=11.83 wink=16.28
+A123-007->A123-008|cal=DST c0=0.01 cov=0.883 width=11.45 wink=16.15
+A123-007->A123-008|cal=DST DEN-CP Mondrian(T) only cov=0.891 width=13.72 wink=17.95
+A123-007->A123-008|cal=DST SCP + Mondrian(T) only cov=0.895 width=13.11 wink=18.07
+A123-007->A123-008|cal=DST CQR + z feature cov=0.749 width=4.81 wink=12.58
+A123-007->A123-008|cal=US06 DEN-CP w/o temp-Mondrian cov=0.914 width=11.16 wink=25.73
+A123-007->A123-008|cal=US06 scalar model-error (no SOC map) cov=0.874 width=11.03 wink=19.91
+A123-007->A123-008|cal=US06 z w/o gain contraction cov=0.878 width=11.69 wink=23.19
+A123-007->A123-008|cal=US06 z w/o model-error term cov=0.889 width=13.00 wink=22.53
+A123-007->A123-008|cal=US06 spec x0.5 cov=0.863 width=9.90 wink=21.46
+A123-007->A123-008|cal=US06 spec x2 cov=0.875 width=10.85 wink=21.59
+A123-007->A123-008|cal=US06 c0=0 cov=0.871 width=11.07 wink=21.59
+A123-007->A123-008|cal=US06 c0=0.0025 cov=0.867 width=10.61 wink=21.52
+A123-007->A123-008|cal=US06 c0=0.01 cov=0.864 width=9.83 wink=21.37
+A123-007->A123-008|cal=US06 DEN-CP Mondrian(T) only cov=0.904 width=11.50 wink=21.06
+A123-007->A123-008|cal=US06 SCP + Mondrian(T) only cov=0.900 width=11.21 wink=21.30
+A123-007->A123-008|cal=US06 CQR + z feature cov=0.708 width=4.01 wink=21.83
+A123-007->A123-008|cal=FUDS DEN-CP w/o temp-Mondrian cov=0.912 width=10.83 wink=20.85
+A123-007->A123-008|cal=FUDS scalar model-error (no SOC map) cov=0.910 width=13.96 wink=15.75
+A123-007->A123-008|cal=FUDS z w/o gain contraction cov=0.923 width=16.14 wink=17.22
+A123-007->A123-008|cal=FUDS z w/o model-error term cov=0.907 width=15.66 wink=17.85
+A123-007->A123-008|cal=FUDS spec x0.5 cov=0.925 width=13.89 wink=15.63
+A123-007->A123-008|cal=FUDS spec x2 cov=0.921 width=13.94 wink=15.74
+A123-007->A123-008|cal=FUDS c0=0 cov=0.921 width=14.30 wink=16.03
+A123-007->A123-008|cal=FUDS c0=0.0025 cov=0.922 width=13.96 wink=15.78
+A123-007->A123-008|cal=FUDS c0=0.01 cov=0.928 width=13.75 wink=15.49
+A123-007->A123-008|cal=FUDS DEN-CP Mondrian(T) only cov=0.939 width=16.18 wink=17.62
+A123-007->A123-008|cal=FUDS SCP + Mondrian(T) only cov=0.945 width=15.45 wink=17.14
+A123-007->A123-008|cal=FUDS CQR + z feature cov=0.818 width=5.39 wink=15.77
+A123-008->A123-007|cal=DST DEN-CP w/o temp-Mondrian cov=0.906 width=9.71 wink=20.93
+A123-008->A123-007|cal=DST scalar model-error (no SOC map) cov=0.885 width=11.56 wink=14.13
+A123-008->A123-007|cal=DST z w/o gain contraction cov=0.871 width=14.75 wink=17.54
+A123-008->A123-007|cal=DST z w/o model-error term cov=0.889 width=13.26 wink=16.66
+A123-008->A123-007|cal=DST spec x0.5 cov=0.875 width=11.67 wink=14.67
+A123-008->A123-007|cal=DST spec x2 cov=0.868 width=10.61 wink=13.56
+A123-008->A123-007|cal=DST c0=0 cov=0.879 width=11.35 wink=13.84
+A123-008->A123-007|cal=DST c0=0.0025 cov=0.873 width=11.07 wink=13.91
+A123-008->A123-007|cal=DST c0=0.01 cov=0.872 width=10.94 wink=14.01
+A123-008->A123-007|cal=DST DEN-CP Mondrian(T) only cov=0.905 width=12.77 wink=16.53
+A123-008->A123-007|cal=DST SCP + Mondrian(T) only cov=0.905 width=13.66 wink=18.39
+A123-008->A123-007|cal=DST CQR + z feature cov=0.836 width=4.82 wink=8.26
+A123-008->A123-007|cal=US06 DEN-CP w/o temp-Mondrian cov=0.908 width=9.65 wink=19.73
+A123-008->A123-007|cal=US06 scalar model-error (no SOC map) cov=0.940 width=12.91 wink=13.86
+A123-008->A123-007|cal=US06 z w/o gain contraction cov=0.956 width=16.25 wink=16.84
+A123-008->A123-007|cal=US06 z w/o model-error term cov=0.919 width=14.45 wink=16.31
+A123-008->A123-007|cal=US06 spec x0.5 cov=0.947 width=13.15 wink=14.00
+A123-008->A123-007|cal=US06 spec x2 cov=0.942 width=11.95 wink=12.92
+A123-008->A123-007|cal=US06 c0=0 cov=0.945 width=12.90 wink=13.65
+A123-008->A123-007|cal=US06 c0=0.0025 cov=0.948 width=12.54 wink=13.40
+A123-008->A123-007|cal=US06 c0=0.01 cov=0.943 width=12.21 wink=13.19
+A123-008->A123-007|cal=US06 DEN-CP Mondrian(T) only cov=0.933 width=14.44 wink=15.95
+A123-008->A123-007|cal=US06 SCP + Mondrian(T) only cov=0.924 width=14.64 wink=17.24
+A123-008->A123-007|cal=US06 CQR + z feature cov=0.848 width=4.81 wink=9.08
+A123-008->A123-007|cal=FUDS DEN-CP w/o temp-Mondrian cov=0.898 width=9.22 wink=20.06
+A123-008->A123-007|cal=FUDS scalar model-error (no SOC map) cov=0.843 width=11.75 wink=14.69
+A123-008->A123-007|cal=FUDS z w/o gain contraction cov=0.862 width=14.10 wink=16.36
+A123-008->A123-007|cal=FUDS z w/o model-error term cov=0.862 width=13.27 wink=16.87
+A123-008->A123-007|cal=FUDS spec x0.5 cov=0.855 width=11.33 wink=14.72
+A123-008->A123-007|cal=FUDS spec x2 cov=0.852 width=10.40 wink=13.46
+A123-008->A123-007|cal=FUDS c0=0 cov=0.849 width=10.99 wink=13.81
+A123-008->A123-007|cal=FUDS c0=0.0025 cov=0.851 width=10.78 wink=13.93
+A123-008->A123-007|cal=FUDS c0=0.01 cov=0.859 width=10.62 wink=13.96
+A123-008->A123-007|cal=FUDS DEN-CP Mondrian(T) only cov=0.881 width=12.97 wink=16.71
+A123-008->A123-007|cal=FUDS SCP + Mondrian(T) only cov=0.887 width=13.47 wink=18.13
+A123-008->A123-007|cal=FUDS CQR + z feature cov=0.827 width=4.93 wink=13.37

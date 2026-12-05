@@ -1,0 +1,5 @@
+um 5 Q=2.382 R0=26.2 R1=49.5 tau1=80 fit=17.5mV EKF r=40mV q=1e-07 hppcRMSE=2.42%
+um 25 Q=2.498 R0=14.0 R1=20.7 tau1=40 fit=3.5mV EKF r=80mV q=1e-07 hppcRMSE=2.85%
+um 45 Q=2.532 R0=17.1 R1=14.5 tau1=40 fit=2.4mV EKF r=80mV q=1e-07 hppcRMSE=2.31%
+um runs 600
+hg2 -20 Q=1.669 R0=76.9 R1=331.2 tau1=5 fit=569.4mV EKF r=320mV q=1e-09 hppcRMSE=18547.85%

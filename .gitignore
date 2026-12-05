@@ -1,0 +1,8 @@
+data/
+results/*.pkl
+results/*.parquet
+__pycache__/
+*.pyc
+.venv/
+evaluation/cbench/bench
+*.exe

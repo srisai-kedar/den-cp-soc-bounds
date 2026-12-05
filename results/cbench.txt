@@ -1,0 +1,2 @@
+DEN-CP online part: 2.39 ns/sample; 3-state EKF step: 20.41 ns/sample; ratio 11.7%
+memory: 104 bytes (model-error map 9+10 floats + quantile table 6 floats + state)

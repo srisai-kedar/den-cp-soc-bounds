@@ -1,0 +1,41 @@
+A123-007->A123-008|cal=DST
+A123-007->A123-008|cal=US06
+A123-007->A123-008|cal=FUDS
+A123-008->A123-007|cal=DST
+A123-008->A123-007|cal=US06
+A123-008->A123-007|cal=FUDS
+                                        viol  stranded    n
+alpha pooled method                                        
+0.05  False  DEN-CP                   0.1792    0.0962  960
+             DEN-CP (no contraction)  0.1688    0.0961  960
+             DEN-CP (scalar sigma_m)  0.1917    0.0967  960
+             EKF-sqrtP                0.1635    0.1102  960
+             SCP                      0.1542    0.0991  960
+      True   DEN-CP                   0.0531    0.1919  960
+             DEN-CP (no contraction)  0.0531    0.2200  960
+             DEN-CP (scalar sigma_m)  0.0552    0.1444  960
+             EKF-sqrtP                0.0625    0.2712  960
+             SCP                      0.0521    0.2198  960
+0.10  False  DEN-CP                   0.2094    0.0932  960
+             DEN-CP (no contraction)  0.1969    0.0929  960
+             DEN-CP (scalar sigma_m)  0.2260    0.0936  960
+             EKF-sqrtP                0.1990    0.1071  960
+             SCP                      0.1979    0.0949  960
+      True   DEN-CP                   0.0760    0.1835  960
+             DEN-CP (no contraction)  0.0781    0.2129  960
+             DEN-CP (scalar sigma_m)  0.0938    0.1377  960
+             EKF-sqrtP                0.0635    0.2673  960
+             SCP                      0.0833    0.2122  960
+                                  viol                 stranded                
+tb                                cold     hot    mild     cold     hot    mild
+pooled method                                                                  
+False  DEN-CP                   0.3042  0.2000  0.1062   0.1508  0.0787  0.0777
+       DEN-CP (no contraction)  0.2500  0.2125  0.1062   0.1605  0.0751  0.0743
+       DEN-CP (scalar sigma_m)  0.3542  0.2042  0.1042   0.1499  0.0797  0.0785
+       EKF-sqrtP                0.2333  0.2083  0.1062   0.2014  0.0797  0.0799
+       SCP                      0.2083  0.2083  0.1000   0.1693  0.0774  0.0748
+True   DEN-CP                   0.1250  0.0167  0.0354   0.2009  0.1929  0.1869
+       DEN-CP (no contraction)  0.1250  0.0458  0.0208   0.2283  0.2155  0.2181
+       DEN-CP (scalar sigma_m)  0.1375  0.0167  0.0333   0.1797  0.1363  0.1307
+       EKF-sqrtP                0.2500  0.0000  0.0000   0.1952  0.3062  0.2918
+       SCP                      0.1250  0.0500  0.0167   0.1827  0.2308  0.2329
