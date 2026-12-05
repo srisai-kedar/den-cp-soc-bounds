@@ -84,3 +84,78 @@ Confirmatory protocol (fixed now):
 ## Data-cleaning note (2026-12-05T12:15:26+05:30)
 HG2 10 degC LA92 raw file holds 2 non-finite samples; the loader now drops non-finite rows for all
 HG2 files. HG2 runs regenerated with identical seeds. UM results unaffected.
+
+## Amendment 5 — v2 PRE-REGISTRATION (2026-12-05T15:13:33+05:30), before any v2 confirmatory data is loaded
+Development data for v2: A123 (2 cells), UM LFP, LG HG2 (all previously scored; now development only).
+Candidates screened (fixed list, no others): V2a DEN x Mondrian(T,start,SOC5), V2b DEN x Mondrian(T,start,SOC3),
+V2c DEN x Mondrian(SOC5). Selection rule: best unit-level Winkler across the 3 development sets with worst-group
+coverage >= 80 % on at least 2 of 3. V2a and V2b tie on Winkler (A123 15.4/15.4, HG2 13.0/12.9, UM 8.3/8.7);
+V2b selected for higher HG2 worst-group coverage (66.3 vs 55.0) and fewer bins.
+
+FROZEN v2 ("DEN-CP"): score |e|/(c0+z), c0 = 0.005, z as in Amendment 4; Mondrian key = temperature band
+(<=0, 10-30, >=40 C) x start type (anchor/wake) x estimated-SOC region (<0.3, 0.3-0.9, >=0.9); a cell with < 50
+calibration points falls back to the (temperature band x start type) key. Code: evaluation/methods.py::v2_den(soc_bins=SOC3).
+Hashes:
+9be3026951d21168f56e4c4ca06c724eca5c81a26f92bc023602b179df55dacf  src/sim.py
+437e3b020f5fd4e0664a9ddeea43c9529adbf521f5224638870897024265b68d  src/ecm.py
+2d10c00793a1d72b899f4afb5bbdb632a308b47895dec079f0fa6e53d58dcd47  evaluation/methods.py
+
+CONFIRMATORY DATA (never loaded by any code before this amendment):
+ (1) A123 26650 m1b LFP, Univ. Colorado (Mendeley p8kf893yv3); (2) 49 Ah LFP pouch, Stanford (Mendeley 68rs3d99zc);
+ (3) Panasonic 18650PF NCA, Kollmeyer (Mendeley wykht8y7tg).
+Protocol: estimator per (cell, temperature) from characterisation tests only (OCV test, pulse/HPPC/GITT test for ECM
+and model-error map, capacity test), EKF tuned on the characterisation run with the same grid; sensor spec scaled
+with nominal capacity. Calibration: leave-one-profile-out over the drive-cycle files (calibrate on all other
+profiles, even runs; test the held-out profile, odd runs). If a dataset has fewer than 3 drive files, files are
+split into contiguous halves by time and the folds are formed over halves (declared per dataset before scoring).
+Methods: DEN-CP v2, DEN-CP v1, SCP, Mondrian-SOC, SCP x Mondrian(T,start,SOC3), EKF +-1.645 sqrt(P), CQR.
+DE-GRU is dropped (dominated by >= 50 % Winkler on every development set; training cost).
+Endpoints (alpha = 0.10):
+ Co-primary 1 (validity): marginal coverage >= 88 % and worst-group coverage >= 80 % (groups: true-SOC region,
+   temperature band, start type).
+ Co-primary 2 (efficiency): unit-level Winkler score of DEN-CP v2 vs each baseline; two-sided sign-flip test,
+   Holm over baselines, per dataset and pooled over the 3 datasets (unit = test segment).
+ Efficiency claims are made only against baselines that also meet co-primary 1; comparisons with methods that
+ fail it are reported but described as such.
+Whatever the outcome, no method change after confirmatory scoring.
+
+## Amendment 6 — declared data choices for v2 confirmatory sets (2026-12-05T15:38:15+05:30), before any scoring
+Recorded from format inspection only (no estimator run, no interval scored):
+- Stanford 49 Ah LFP: 7 real-driving files at 25 C starting at the provided soc_start (0.5-0.985); reference SOC =
+  soc_start + coulomb count / Q_ref, Q_ref = C/12 discharge capacity (50.0 Ah). Start modes: anchor = exact soc_start
+  (z0 = 0); wake = stored SOC +-5 % at fractions 0.2/0.35/0.5/0.65 (as for all cells). Characterisation: OCV from
+  GITT C/6 discharge rest ends (>= 20 min); ECM, model-error map and EKF tuning on the GITT C/6 discharge record
+  resampled to 10-s means (the record is 226 h long). Data resampled to 1-s means (raw 10 Hz).
+- Panasonic 18650PF NCA: 45 drive files (9 profiles x 5 temperatures). The Kollmeyer protocol charges fully before
+  every drive file; low first voltages at <= 0 C are the first loaded sample, so no start-voltage filter is applied.
+  OCV from the 25 C C/20 discharge at all temperatures; Q_hat = 25 C C/20 capacity (2.995 Ah) at all temperatures;
+  ECM + model-error map from each temperature's 5-pulse HPPC file (SOC = 1 + q/Q_c20; the cold files cover only the
+  top 9-45 % of SOC, so uncovered map bins take the overall fit RMSE).
+- LOPO folds: Stanford over its 7 profiles; Panasonic over its 9 profiles (all temperatures pooled per profile).
+- A123 26650 LFP: loader to be declared in Amendment 7 after format inspection, before scoring.
+- Fix (2026-12-05T15:51:39+05:30): Stanford OCV used PCHIP extrapolation beyond the last GITT rest point (98.1 % SOC), giving -6.3 V
+  at SOC = 1 and a diverging EKF on the characterisation record (found on characterisation data only). OCV is now
+  edge-held outside the measured range. No drive-file result had been inspected.
+- Fix (2026-12-05T15:58:08+05:30): Panasonic HPPC SOC. The pulse file omits the 10 % step discharges (logged in a separate file at
+  < 1 sample per 5 min). Each pulse block (logging gap > 60 s) now gets its start SOC from its first relaxed voltage
+  through the inverse 25 C C/20 OCV, then coulomb counting within the block. Characterisation data only; no drive
+  result inspected.
+
+## Amendment 7 — A123 26650 declared choices (2026-12-05T16:11:32+05:30), before any scoring
+Plett ESC protocol data. Per temperature, the first DYN file (sorted name) is the characterisation record (ECM,
+model-error map, EKF tuning; SOC = 1 - net Ah / (script1 + script2 net Ah)); OCV = discharge branch of the OCV
+test script1 at that temperature; Q_hat = that file's total capacity. TEST files (8): DYN_10/15/20_N15 (-15 C),
+DYN_15_N05 (-5 C), DYN_50_P25 and A003_DYN_25_P25 (second cell) at 25 C, UDDS_P25, UDDS_P35 (UDDS reference SOC
+normalised by the characterisation capacity at that temperature; UDDS does not reach cut-off). Temperatures with a
+single DYN file contribute characterisation only. LOPO folds over the 8 test files. Raw current sign flipped
+(Plett: + = discharge).
+- A123 26650 sign conventions (format check): DYN and OCV-script files and the UDDS files use opposite current
+  signs; each is converted to + = charge, verified against the files' own disAh/chgAh counters.
+
+## Confirmatory outcome for v2 (2026-12-05T16:25:48+05:30) — recorded as observed, no method change follows
+Co-primary 1 (validity: cov >= 88 %, worst-group >= 80 %): DEN-CP v2 FAILED on A123 26650 (80.5 / 53.9) and on
+Stanford 49 Ah (87.2 / 40.2); PASSED on Panasonic NCA (89.2 / 82.7). On Stanford no method passed.
+Co-primary 2 (efficiency): Panasonic: v2 better than SCP (-17 %, Holm p = 0.030), Mondrian-SOC (-22 %, 0.031),
+v1 (-6 %, < 0.001); tie with SCP x Mondrian(T,start,SOC3) (+3 %, 0.21). A123 26650: v2 worse than SCP (+43 %,
+0.048). Pooled over the three sets: v2 vs SCP -15 % (Holm p = 0.097, n.s.).
+Conclusion: the pre-registered v2 claim is NOT confirmed on the LFP cells.

@@ -1,0 +1,50 @@
+pa -20 Q=2.995 R0=135.2 R1=76.3 tau1=5 fit=19.2mV EKF r=20mV q=1e-07 charRMSE=2.12%
+pa -10 Q=2.995 R0=87.6 R1=25.5 tau1=5 fit=16.0mV EKF r=20mV q=1e-07 charRMSE=1.60%
+pa 0 Q=2.995 R0=63.1 R1=22.2 tau1=20 fit=14.2mV EKF r=20mV q=1e-07 charRMSE=1.00%
+pa 10 Q=2.995 R0=45.8 R1=18.0 tau1=20 fit=13.0mV EKF r=20mV q=1e-07 charRMSE=0.87%
+pa 25 Q=2.995 R0=33.3 R1=14.4 tau1=20 fit=8.0mV EKF r=20mV q=1e-07 charRMSE=0.69%
+pa -20 Cycle_1 40
+pa -20 Cycle_2 40
+pa -20 Cycle_3 40
+pa -20 Cycle_4 40
+pa -20 US06 40
+pa -20 HWFET 40
+pa -20 UDDS 40
+pa -20 LA92 40
+pa -20 NN 40
+pa -10 Cycle_1 40
+pa -10 Cycle_2 40
+pa -10 Cycle_3 40
+pa -10 Cycle_4 40
+pa -10 US06 40
+pa -10 HWFET 40
+pa -10 UDDS 40
+pa -10 LA92 40
+pa -10 NN 40
+pa 0 Cycle_1 40
+pa 0 Cycle_2 40
+pa 0 Cycle_3 40
+pa 0 Cycle_4 40
+pa 0 US06 40
+pa 0 HWFET 40
+pa 0 UDDS 40
+pa 0 LA92 40
+pa 0 NN 40
+pa 10 Cycle_1 40
+pa 10 Cycle_2 40
+pa 10 Cycle_3 40
+pa 10 Cycle_4 40
+pa 10 US06 40
+pa 10 HWFET 40
+pa 10 UDDS 40
+pa 10 LA92 40
+pa 10 NN 40
+pa 25 Cycle_1 40
+pa 25 Cycle_2 40
+pa 25 Cycle_3 40
+pa 25 Cycle_4 40
+pa 25 US06 40
+pa 25 HWFET 40
+pa 25 UDDS 40
+pa 25 LA92 40
+pa 25 NN 40

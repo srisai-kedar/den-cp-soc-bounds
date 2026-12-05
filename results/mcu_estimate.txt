@@ -1,0 +1,5 @@
+DEN-CP v2 online step, Cortex-M4F (fpv4-sp-d16, hard float), arm-none-eabi-gcc 13.2.1 -O2
+code size: 428 bytes text (incl. constant tables), 0 data/bss; state = 1 float per cell
+instructions in function: 72 (straight-line) ; worst-case SOC-bin search loop: 8 iterations
+no floating-point division or sqrt in the step
+static worst-case estimate: <= 110 cycles  ->  <= 1.4 us at 80 MHz (estimate, not measured on silicon)

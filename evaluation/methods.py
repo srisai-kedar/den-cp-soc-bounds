@@ -156,3 +156,67 @@ def degru_cp(cal, te, alpha=ALPHA):
     q = cq(np.abs(c.g_mu - c.s_true) / np.sqrt(c.g_var), alpha)
     w = q * np.sqrt(te.g_var.values)
     return _clip(te.g_mu.values - w, te.g_mu.values + w)
+
+
+# ================================================================== v2 candidates (development)
+SOC3 = [-np.inf, 0.3, 0.9, np.inf]
+
+
+def vkey(d, soc_bins=SOC_BINS, temp=True, start=True):
+    """Mondrian key known at run time: [temperature band] x [start type] x [estimated-SOC region]."""
+    parts = []
+    if temp:
+        parts.append(tband(d.temp).astype(str))
+    if start:
+        parts.append(d.family.values.astype(str))
+    parts.append(pd.cut(d.s_hat, soc_bins, labels=False).values.astype(int).astype(str))
+    k = parts[0]
+    for p in parts[1:]:
+        k = np.char.add(np.char.add(k, '|'), p)
+    return k
+
+
+def _mond_fallback(cal, te, kc, kt, sc, st, alpha, kc2, kt2):
+    """Mondrian with fallback to a coarser key when a cell has < 50 calibration points."""
+    w = np.empty(len(te))
+    for g in np.unique(kt):
+        m = kc == g
+        if m.sum() >= 50:
+            q = cq(sc[m], alpha)
+        else:
+            g2 = kt2[kt == g][0]; m2 = kc2 == g2
+            q = cq(sc[m2] if m2.any() else sc, alpha)
+        w[kt == g] = q * st[kt == g]
+    return _clip(te.s_hat.values - w, te.s_hat.values + w)
+
+
+def v2_den(cal, te, alpha=ALPHA, soc_bins=SOC_BINS, c0=C0, zcol='z'):
+    sc = (np.abs(cal.s_hat - cal.s_true) / (c0 + cal[zcol])).values
+    st = (c0 + te[zcol]).values
+    return _mond_fallback(cal, te, vkey(cal, soc_bins), vkey(te, soc_bins), sc, st, alpha, okey(cal), okey(te))
+
+
+def v2_scp(cal, te, alpha=ALPHA, soc_bins=SOC_BINS):
+    """Same keys, no envelope: isolates what z adds."""
+    sc = np.abs(cal.s_hat - cal.s_true).values
+    return _mond_fallback(cal, te, vkey(cal, soc_bins), vkey(te, soc_bins), sc, np.ones(len(te)), alpha, okey(cal), okey(te))
+
+
+V2_CANDIDATES = {
+    'V2a: DEN x Mondrian(T,start,SOC5)': lambda c, t: v2_den(c, t),
+    'V2b: DEN x Mondrian(T,start,SOC3)': lambda c, t: v2_den(c, t, soc_bins=SOC3),
+    'V2c: DEN x Mondrian(SOC5) only': lambda c, t: _clip(*[x for x in (lambda l, u: (l, u))(*_v2c(c, t))]),
+}
+
+
+def _v2c(cal, te, alpha=ALPHA):
+    sc = (np.abs(cal.s_hat - cal.s_true) / (C0 + cal.z)).values
+    st = (C0 + te.z).values
+    kc = pd.cut(cal.s_hat, SOC_BINS, labels=False).values; kt = pd.cut(te.s_hat, SOC_BINS, labels=False).values
+    return mondrian(cal, te, kc, kt, sc, st, alpha)
+
+
+V2_BASELINES = {
+    'SCP x Mondrian(T,start,SOC5)': lambda c, t: v2_scp(c, t),
+    'SCP x Mondrian(T,start,SOC3)': lambda c, t: v2_scp(c, t, soc_bins=SOC3),
+}

@@ -1,0 +1,88 @@
+
+dencp_step.o:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00000000 <dencp_step>:
+   0:	eef7 7a00 	vmov.f32	s15, #112	@ 0x3f800000  1.0
+   4:	ee77 0ae0 	vsub.f32	s1, s15, s1
+   8:	b510      	push	{r4, lr}
+   a:	eef5 0ac0 	vcmpe.f32	s1, #0.0
+   e:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+  12:	d466      	bmi.n	e2 <dencp_step+0xe2>
+  14:	eef4 0a67 	vcmp.f32	s1, s15
+  18:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+  1c:	bfc8      	it	gt
+  1e:	eef0 0a67 	vmovgt.f32	s1, s15
+  22:	eef5 1ac0 	vcmpe.f32	s3, #0.0
+  26:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+  2a:	eddf 6a32 	vldr	s13, [pc, #200]	@ f4 <dencp_step+0xf4>
+  2e:	eddf 7a32 	vldr	s15, [pc, #200]	@ f8 <dencp_step+0xf8>
+  32:	ed90 7a00 	vldr	s14, [r0]
+  36:	4c31      	ldr	r4, [pc, #196]	@ (fc <dencp_step+0xfc>)
+  38:	bf48      	it	mi
+  3a:	eef1 1a61 	vnegmi.f32	s3, s3
+  3e:	eee1 7aa6 	vfma.f32	s15, s3, s13
+  42:	f04f 0c00 	mov.w	ip, #0
+  46:	eeb5 1ac0 	vcmpe.f32	s2, #0.0
+  4a:	ee67 7a82 	vmul.f32	s15, s15, s4
+  4e:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+  52:	ee67 7aa2 	vmul.f32	s15, s15, s5
+  56:	bf48      	it	mi
+  58:	eeb1 1a41 	vnegmi.f32	s2, s2
+  5c:	eee7 7a20 	vfma.f32	s15, s14, s1
+  60:	46e6      	mov	lr, ip
+  62:	f10c 0c01 	add.w	ip, ip, #1
+  66:	ecb4 7a01 	vldmia	r4!, {s14}
+  6a:	eeb4 0ac7 	vcmpe.f32	s0, s14
+  6e:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+  72:	db39      	blt.n	e8 <dencp_step+0xe8>
+  74:	f1bc 0f08 	cmp.w	ip, #8
+  78:	d1f2      	bne.n	60 <dencp_step+0x60>
+  7a:	ed9f 7a21 	vldr	s14, [pc, #132]	@ 100 <dencp_step+0x100>
+  7e:	4c21      	ldr	r4, [pc, #132]	@ (104 <dencp_step+0x104>)
+  80:	eee1 7a07 	vfma.f32	s15, s2, s14
+  84:	ed9f 7a20 	vldr	s14, [pc, #128]	@ 108 <dencp_step+0x108>
+  88:	edc0 7a00 	vstr	s15, [r0]
+  8c:	eeb4 0ac7 	vcmpe.f32	s0, s14
+  90:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+  94:	d423      	bmi.n	de <dencp_step+0xde>
+  96:	ed9f 7a1d 	vldr	s14, [pc, #116]	@ 10c <dencp_step+0x10c>
+  9a:	eeb4 0ac7 	vcmpe.f32	s0, s14
+  9e:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+  a2:	bf4c      	ite	mi
+  a4:	2001      	movmi	r0, #1
+  a6:	2002      	movpl	r0, #2
+  a8:	eb02 0242 	add.w	r2, r2, r2, lsl #1
+  ac:	eb01 0141 	add.w	r1, r1, r1, lsl #1
+  b0:	eb02 0241 	add.w	r2, r2, r1, lsl #1
+  b4:	eddf 6a16 	vldr	s13, [pc, #88]	@ 110 <dencp_step+0x110>
+  b8:	4402      	add	r2, r0
+  ba:	eb04 0482 	add.w	r4, r4, r2, lsl #2
+  be:	ee77 7aa6 	vadd.f32	s15, s15, s13
+  c2:	ed94 7a13 	vldr	s14, [r4, #76]	@ 0x4c
+  c6:	eef0 6a40 	vmov.f32	s13, s0
+  ca:	eee7 6a67 	vfms.f32	s13, s14, s15
+  ce:	eea7 0a27 	vfma.f32	s0, s14, s15
+  d2:	edc3 6a00 	vstr	s13, [r3]
+  d6:	9b02      	ldr	r3, [sp, #8]
+  d8:	ed83 0a00 	vstr	s0, [r3]
+  dc:	bd10      	pop	{r4, pc}
+  de:	2000      	movs	r0, #0
+  e0:	e7e2      	b.n	a8 <dencp_step+0xa8>
+  e2:	eddf 0a0c 	vldr	s1, [pc, #48]	@ 114 <dencp_step+0x114>
+  e6:	e79c      	b.n	22 <dencp_step+0x22>
+  e8:	4c06      	ldr	r4, [pc, #24]	@ (104 <dencp_step+0x104>)
+  ea:	eb04 0e8e 	add.w	lr, r4, lr, lsl #2
+  ee:	ed9e 7a0a 	vldr	s14, [lr, #40]	@ 0x28
+  f2:	e7c5      	b.n	80 <dencp_step+0x80>
+  f4:	3d23d70a 	.word	0x3d23d70a
+  f8:	3ccccccd 	.word	0x3ccccccd
+  fc:	00000004 	.word	0x00000004
+ 100:	3cab367a 	.word	0x3cab367a
+ 104:	00000000 	.word	0x00000000
+ 108:	3e99999a 	.word	0x3e99999a
+ 10c:	3f666666 	.word	0x3f666666
+ 110:	3ba3d70a 	.word	0x3ba3d70a
+ 114:	00000000 	.word	0x00000000

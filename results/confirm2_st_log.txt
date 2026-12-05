@@ -1,0 +1,8 @@
+st 25 Q=50.001 R0=2.3 R1=2.7 tau1=80 fit=2.6mV EKF r=40mV q=1e-07 charRMSE=31.83%
+st 25 profile_1 40
+st 25 profile_2 40
+st 25 profile_3 40
+st 25 profile_4 40
+st 25 profile_5 40
+st 25 profile_6 40
+st 25 profile_7 40
