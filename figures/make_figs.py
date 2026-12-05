@@ -117,28 +117,28 @@ CELLS = [('a123', 'CALCE\nA123'), ('um', 'UM\n18650'), ('hg2', 'LG\nHG2'), ('a26
 
 
 def fig_validity():
-    P = pd.read_csv(f'{ROOT}/results/paper_main_table.csv')
-    S = pd.read_csv(f'{ROOT}/results/confirm3_summary.csv')
+    T = pd.read_csv(f'{ROOT}/results/paper_table_all.csv')
     cells = [(k, l.replace('Pana.\n18650PF', 'Pana.\nPF')) for k, l in CELLS] + [('inr', 'INR\n20R'), ('s30', 'Sams.\n30T')]
     def cov(k, m):
-        if k in ('inr', 's30'):
-            return S[(S.set == k) & (S.method == m)]['cov'].iloc[0] * 100
-        return P[(P.cell == k) & (P.method == m)]['cov'].iloc[0] * 100
-    sty = {'EKF': (C['magenta'], 'v', 'EKF $\\pm1.645\\sqrt{P}$'), 'Sage-Husa AEKF': (C['green'], 'x', 'AEKF $\\pm1.645\\sqrt{P}$'),
+        return T[(T.cell == k) & (T.method == m)]['cov'].iloc[0] * 100
+    # Kalman-covariance bounds share one hue (one family), told apart by marker
+    sty = {'EKF': (C['magenta'], 'v', 'EKF'), 'Sage-Husa AEKF': (C['magenta'], 'x', 'AEKF'),
+           'Bias-augmented EKF': (C['magenta'], '+', 'Bias-aug. EKF'),
            'CQR': (C['yellow'], 'D', 'CQR'), 'SCP': (C['orange'], 's', 'SCP'),
-           'Mondrian-SOC': (C['aqua'], '^', 'Mondrian-SOC'), 'DEN-CP v2': (C['blue'], 'o', 'DEN-CP v2')}
-    fig, ax = plt.subplots(figsize=(3.5, 2.45))
-    off = dict(zip(sty, np.linspace(-0.3, 0.3, len(sty))))
+           'Mondrian-SOC': (C['aqua'], '^', 'Mondrian-SOC'), 'DEN-CP v2': (C['blue'], 'o', 'DEN-CP v2'),
+           'Guarded v2 (expl.)': (C['green'], 'P', 'DEN-CP-G')}
+    fig, ax = plt.subplots(figsize=(3.5, 2.55))
+    off = dict(zip(sty, np.linspace(-0.34, 0.34, len(sty))))
     for m, (col, mk, lab) in sty.items():
         y = [cov(k, m) for k, _ in cells]
-        ax.plot(np.arange(len(cells)) + off[m], y, ls='none', marker=mk, color=col, ms=4.2, mew=1.2, label=lab)
+        ax.plot(np.arange(len(cells)) + off[m], y, ls='none', marker=mk, color=col, ms=4.0, mew=1.1, label=lab)
     ax.axhline(90, color=TXT, lw=0.7, ls=':'); ax.axhspan(88, 92, color='#efefef', zorder=0)
     for xv in (2.5, 5.5): ax.axvline(xv, color='#999999', lw=0.6, ls='--')
     for xc, txt in [(1.0, 'development'), (4.0, 'confirm. (v2)'), (6.5, 'confirm. (G)')]:
-        ax.text(xc, 98.5, txt, ha='center', fontsize=6, color='#666666')
+        ax.text(xc, 103, txt, ha='center', fontsize=6, color='#666666')
     ax.set_xticks(range(len(cells))); ax.set_xticklabels([c[1] for c in cells], fontsize=5.8)
-    ax.set_ylabel('marginal coverage (%)'); ax.set_ylim(0, 104)
-    ax.legend(ncol=3, frameon=False, fontsize=5.8, loc='upper center', bbox_to_anchor=(0.5, 1.27), handlelength=1.2)
+    ax.set_ylabel('marginal coverage (%)'); ax.set_ylim(0, 108)
+    ax.legend(ncol=4, frameon=False, fontsize=5.6, loc='upper center', bbox_to_anchor=(0.5, 1.24), handlelength=1.2, columnspacing=0.8)
     save(fig, 'fig4_validity')
 
 

@@ -7,7 +7,7 @@ RUNS = {'a123': ['results/runs_A123-007_to_A123-008.pkl', 'results/runs_A123-008
         'inr': ['results/confirm3_runs_inr.pkl'], 's30': ['results/confirm3_runs_s30.pkl']}
 rows = []
 PREFIX = os.environ.get('KF', 'aekf')
-NAME = {'aekf': 'Sage-Husa AEKF', 'baekf': 'Bias-augmented EKF'}[PREFIX]
+NAME = {'aekf': 'Sage-Husa AEKF', 'baekf': 'Bias-augmented EKF', 'baekft': 'Bias-augmented EKF (own tuning)'}[PREFIX]
 for key in sys.argv[1:] or list(RUNS):
     A = pickle.load(open(f'results/{PREFIX}_runs_{key}.pkl', 'rb'))
     amap = {(a['seg'], a['run'], a.get('model_cell')): a for a in A}

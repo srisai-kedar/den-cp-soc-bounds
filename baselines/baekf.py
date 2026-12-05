@@ -12,11 +12,12 @@ import aekf
 Q_B = 1e-10      # A^2 per step random walk of the offset
 
 
-def baekf_batch(m, I, V, dt, s0, P0, q_soc=1e-9, q_v=1e-7, r=1e-4):
+def baekf_batch(m, I, V, dt, s0, P0, q_soc=1e-9, q_v=1e-7, r=1e-4, q_b=None, return_b=False):
     N, B = I.shape
     x = np.zeros((B, 4)); x[:, 0] = s0
     P = np.zeros((B, 4, 4)); P[:, 0, 0] = P0; P[:, 1, 1] = P[:, 2, 2] = 1e-4; P[:, 3, 3] = sim.B_MAX ** 2 / 3
-    Qn = np.diag([q_soc, q_v, q_v, Q_B])
+    Qn = np.diag([q_soc, q_v, q_v, Q_B if q_b is None else q_b])
+    bh = np.empty((N, B)) if return_b else None
     soc = np.empty((N, B)); Ps = np.empty((N, B))
     dt = np.broadcast_to(np.asarray(dt, float), (N,))
     for k in range(N):
@@ -38,7 +39,8 @@ def baekf_batch(m, I, V, dt, s0, P0, q_soc=1e-9, q_v=1e-7, r=1e-4):
         P = P - np.einsum('bi,bj->bij', K, PHt)
         x[:, 0] = np.clip(x[:, 0], -0.05, 1.05)
         soc[k] = x[:, 0]; Ps[k] = np.maximum(P[:, 0, 0], 1e-12)
-    return soc, Ps
+        if return_b: bh[k] = x[:, 3]
+    return (soc, Ps, bh) if return_b else (soc, Ps)
 
 
 def run_segment_baekf(*a, **kw):

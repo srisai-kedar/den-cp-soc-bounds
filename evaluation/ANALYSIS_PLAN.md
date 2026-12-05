@@ -236,3 +236,23 @@ Sensitivity (descriptive): DEN-CP v2 with the envelope spec x0.5 / x2 (stored z_
 coverage change <= 0.9 points, interval-score change <= 1.2 points; valid on 5 / 4 groups (x1: 5).
 Spearman rho(z, |e|) added for INR (0.71; sqrt(P) 0.71) and Samsung 30T (0.83; 0.36).
 Uniform validity bar (cov >= 88 %, worst >= 80 %) applied to every method and round in the manuscript.
+
+## Amendment 12 — second external review of draft v3 (2026-12-05T22:29:25+05:30); no change to any frozen method
+All analyses below are exploratory or descriptive and are labelled so in the manuscript.
+1. Bias-augmented EKF. Diagnostic (baselines/baekf_diag.py, anchor runs, EKF noise settings): on ECM-consistent voltage
+   the bias state lowers SOC RMSE vs the EKF on 6/7 groups; on measured voltage it raises it on 5/7 (offset state absorbs
+   ECM voltage error). INR sweep (baselines/baekf_sweep.py, selected on test records): q_b 1e-12..1e-6 hardly matters;
+   r = 64 r_EKF gives RMSE 2.61 % vs EKF 2.99 %, coverage 75 %. The baseline is therefore re-tuned like the EKF
+   (baselines/tune_baekf.py: same characterization records, seeds, r and q_soc grid, q_b = 1e-10) and re-run on all
+   groups (BAEKF_TUNED=1 baselines/baekf_runs.py -> results/baekft_*). Table I now reports this version: coverage 5.6-80.3 %.
+2. LG HG2 Kalman rows of Table I re-scored on the 24 LOPO records used by every other HG2 row (they had used all 60;
+   evaluation/kalman_hg2_lopo.py).
+3. Envelope isolation (evaluation/envelope_isolation.py): v2 vs SCP with the same groups, all eight groups, segment
+   level, Holm over the eight; v1 vs SCP with v1 groups (exploratory); v2 on INR/30T against the v2 baselines
+   (secondary: v2 was a pre-specified comparator in Amendment 8, its tests were not pre-registered).
+4. Fault-form stress test (experiments/stress_runs.py, evaluation/stress_eval.py): calibration on nominal runs,
+   test runs re-generated with (a) a linearly drifting offset within +-B, (b) a constant offset within +-2B; same seeds
+   (verified: nominal mode reproduces the stored runs exactly; off2x offsets are exactly 2x the nominal draws).
+   CQR omitted for compute. Validity counts (nominal / drift / 2x): v2 5/5/2, guard 7/7/6, same-group SCP 4/4/1, SCP 2/2/1.
+5. Reporting: CQR split described correctly (half of the calibration runs to train, half to conformalize; the v3 text
+   was wrong); admissibility of every efficiency comparison marked in Table II; conclusion (iv) and abstract rewritten.
