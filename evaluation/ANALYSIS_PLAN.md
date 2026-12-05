@@ -218,3 +218,13 @@ Secondary observations (comparators, not hypotheses): DEN-CP v2 passed validity 
 93.9/90.7) with interval scores 11.6 and 21.0 vs SCP 18.3 and 36.8; SCP failed worst-group validity on INR (75.7);
 CQR was valid on INR (best score, 5.8) and invalid on Samsung (68.0 %); EKF (14-28 %) and Sage-Husa AEKF (3-15 %)
 covered far below nominal.
+
+## Amendment 10 — spec-adaptive envelope, DEVELOPMENT ONLY (2026-12-05T18:37:10+05:30); not taken to a confirmatory test
+Idea: per-cell capacity tolerance eps_cell = max(3 %, |Q_table/Q_SOH - 1| + 2 %), Q_SOH = true capacity x (1 + U(+-2 %)),
+in z = z_B + (G + eps_cell) z_I + z_m (exact decomposition of the frozen z; reconstruction error 8e-16).
+Candidates fixed in advance: SA-v2 (v2 groups), SA-v1 (v1 groups). Development on all eight previously scored groups.
+Result: SA-v2 valid on 5/8 groups (same as v2), invalid on A123 26650 (81.5 %, worst 52.6 %): on the A003 record the
+widened tolerance raised the median envelope only from 0.020 to 0.034 because the filter's voltage corrections, which
+contract z, pull toward a wrong SOC (model mismatch of a different, likely aged cell), so coverage stayed 30 %.
+Pooled efficiency vs SCP: SA-v2 -34.4 % (v2 -28.4 %). Decision: the idea does not fix the failure it targets; no
+confirmatory test is run and CALB data are not used. The submitted paper is draft v2.
