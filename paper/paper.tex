@@ -1,0 +1,190 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+
+\begin{document}
+
+\title{Can BMS State-of-Charge Uncertainty Bounds\\Be Trusted? A Pre-Registered Cross-Cell Study}
+
+\author{\IEEEauthorblockN{Srisai Kedar Kondavalasa, Mallellu Sai Prashanth, Aashrita Das, Rajanikanth Aluvalu}
+\IEEEauthorblockA{Symbiosis Institute of Technology, Hyderabad, India\\
+srisaikedar@gmail.com, saiprashanth08@ieee.org, aashritadas1@gmail.com, rajanikanth.aluvalu@ieee.org}}
+
+\maketitle
+
+\begin{abstract}
+Battery management systems (BMSs) size state-of-charge (SOC) reserves from an uncertainty bound, yet the bound reported by the Kalman filter is rarely checked against reality, least of all on lithium iron phosphate (LFP) cells whose flat open-circuit voltage hides SOC from the voltage sensor. We evaluate 90\,\% SOC intervals on eight cells (LFP, NMC and NCA; 18650, 26650 and a 49\,Ah pouch), 183 measured drive records replayed with datasheet-level current-sensor offset and gain errors, and more than 2.3\,M scored points per method, under an analysis plan locked before each confirmatory test. The extended-Kalman-filter bound covers only 4--81\,\% and a learned quantile model 56--83\,\%, both far below the nominal 90\,\%. Split conformal prediction reaches nominal marginal coverage on four of six cell groups, but it is wide and uneven across SOC regions. We propose DEN-CP, which normalizes conformal scores by a closed-loop drift envelope propagated through the filter's own gain; it needs no training and costs an estimated 72 instructions per sample on a Cortex-M4F. Pre-registered tests confirm a significant gain over split conformal on two unseen cells (UM LFP $-19$\,\%, LG HG2 $-18$\,\% interval score) and on an unseen NCA cell for the refined DEN-CP v2 ($-17$\,\%), but v2 failed its validity criterion on two unseen LFP datasets. We trace the main failure to a cell whose capacity lay 24\,\% below the model table, outside the envelope's tolerance, and give BMS-checkable conditions for using physics-normalized bounds.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Battery management system, state of charge, conformal prediction, extended Kalman filter, LiFePO$_4$, uncertainty quantification.
+\end{IEEEkeywords}
+
+\section{Introduction}
+SOC estimation in a BMS is a safety and an economic problem: an over-estimated SOC risks deep discharge, while an excessive reserve wastes usable energy. The industrial workhorse is the extended Kalman filter (EKF) on an equivalent-circuit model (ECM)~\cite{plett2004,plett2015}, and its covariance $P$ is the natural source of an uncertainty bound. That bound is only as trustworthy as the noise model behind it. Current-sensor offsets and capacity-table errors are not white noise: they integrate coherently, and LFP cells add a flat open-circuit voltage (OCV) with hysteresis~\cite{roscher2011}: on the CALCE A123 cells used here, the OCV between 30 and 70\,\% SOC changes by about 1\,mV per 1\,\% SOC while the charge/discharge hysteresis is 50--135\,mV (Fig.~\ref{fig:motivation}a). The voltage correction then vanishes and the error grows while $P$ does not.
+
+Distribution-free conformal prediction~\cite{vovk2005,lei2018} offers bounds with finite-sample coverage under exchangeability and has entered battery prognostics~\cite{dasilva2026}, but SOC intervals have not, to our knowledge, been tested across cells, chemistries and temperatures with the validation discipline that a safety argument needs. This paper asks a practical question---\emph{which SOC uncertainty bound can a BMS engineer trust?}---and answers it with a pre-registered, cross-cell evaluation.
+
+Contributions:
+\begin{itemize}
+\item A benchmark of eight cells, three chemistries and three formats, 183 measured drive records and seven interval methods under a locked analysis plan with dated amendments, separate development and confirmatory data, and segment-level Holm-corrected tests (code and plan to be released).
+\item Evidence that the EKF covariance bound (4--81\,\% coverage) and a learned quantile model (56--83\,\%) are unsafe for nominal 90\,\% bounds, and that pointwise lower bounds violate a 5\,\% reserve rule 8--55\,\% of the time when used as a cut-off.
+\item DEN-CP, a training-free physics-normalized conformal method with a provable drift envelope (Proposition~\ref{prop:env}) and an estimated Cortex-M4F cost of $\le$110 cycles per sample.
+\item An honest account of where it works and where it fails: two confirmed gains, one confirmed failure traced to a capacity-specification violation, and a guarded variant (exploratory) that restores coverage.
+\end{itemize}
+
+\section{Related Work}
+\emph{Model-based SOC estimation.} EKF/UKF estimators on ECMs dominate industrial BMSs~\cite{plett2004,plett2015,he2014}; LFP estimation is hard because of the flat OCV and hysteresis~\cite{roscher2011,zheng2016}. Their covariance is a by-product of assumed noise statistics, not a calibrated quantity.
+
+\emph{Learned SOC estimators and uncertainty.} Recurrent networks reach low error on in-distribution drive cycles~\cite{chemali2018}; deep ensembles~\cite{lakshminarayanan2017} supply variances but inherit the shift sensitivity of the network.
+
+\emph{Conformal prediction.} Split conformal prediction (SCP)~\cite{vovk2005,lei2018} guarantees marginal coverage; normalized scores~\cite{lei2018} and Mondrian partitions~\cite{vovk2013} adapt width to covariates, conformalized quantile regression (CQR)~\cite{romano2019} learns the shape, and coverage under shift degrades with the distance between calibration and test distributions~\cite{barber2023}. Battery applications have targeted state of health and voltage~\cite{dasilva2026}. Our delta is (i) a normalizer derived from the BMS's own closed-loop error dynamics rather than learned, and (ii) the cross-cell, pre-registered evaluation that shows when such physics normalization pays off and when it does not.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig1_motivation.pdf}
+\caption{(a) OCV slope (discharge branch, 25\,$^\circ$C): the LFP plateau leaves the voltage sensor nearly blind to SOC. (b) One A123 test run at 25\,$^\circ$C under an injected current offset: EKF error, EKF $\pm1.645\sqrt{P}$ band, and SCP and DEN-CP v1 bounds (all relative to the true SOC).}
+\label{fig:motivation}
+\end{figure}
+
+\section{Problem Setting and Methods}
+\subsection{Estimator and sensor model}
+For each cell and temperature a 2-RC ECM, $v=\mathrm{OCV}(s)+R_0 i+v_1+v_2$, is identified only from that cell's characterization tests (OCV, pulse/HPPC, GITT or ESC dynamic test, capacity), and an EKF with states $(s,v_1,v_2)$ is tuned on the same record over a fixed grid of measurement and process noise. Positive current charges. Each drive record is replayed 40 times with independent BMS-grade corruptions $i_m=(1+\epsilon_g)i+b+n_i$, $v_m=v+n_v$, with $b\sim\mathcal U(\pm B)$, $B=0.025$\,A per 1.1\,Ah of capacity (0.5\,\% of a 5\,A full scale), $\epsilon_g\sim\mathcal U(\pm1\,\%)$, $\sigma_i=5$\,mA, $\sigma_v=2$\,mV. Half of the runs start at a known anchor (after a CC-CV charge, or at the dataset's recorded start SOC) and half at a wake-up with a stored SOC error $\mathcal U(\pm5\,\%)$ at 20--65\,\% of the record. The reference SOC is the laboratory coulomb count. Intervals target $1-\alpha=0.9$ and are scored about every 10\,s.
+
+\subsection{Closed-loop drift envelope}
+Let $e_k=\hat s_k-s_k$. With SOC gain $K_k$ and OCV sensitivity $H_k=\partial\mathrm{OCV}/\partial s$, the SOC error obeys
+\begin{equation}
+e_{k+1}=(1-K_kH_k)\,e_k+\frac{\Delta t_k\,\delta i_k}{3600\,\hat Q}-K_k\,\delta v_k,
+\label{eq:err}
+\end{equation}
+where $\delta i_k$ collects current-sensor and capacity-table errors and $\delta v_k$ the ECM voltage error. We propagate the deterministic envelope
+\begin{equation}
+z_{k+1}=c_k\,z_k+\frac{\Delta t_k\,(B+(G+\varepsilon_Q)|i_{m,k}|)}{3600\,\hat Q}+|K_k|\,\sigma_m(\hat s_k),
+\label{eq:env}
+\end{equation}
+with $c_k=\min(\max(1-K_kH_k,0),1)$, datasheet bounds $B$ and $G$, capacity-table tolerance $\varepsilon_Q=3\,\%$, $z_0=0$ at an anchor or $5\,\%$ at wake-up, and $\sigma_m(\cdot)$ the RMS voltage residual of the ECM on the characterization record in nine SOC bins. No constant is fitted on calibration or test data.
+
+\begin{proposition}\label{prop:env}
+If $|\delta i_k|\le B+(G+\varepsilon_Q)|i_{m,k}|$ (current and capacity errors within specification), $|\delta v_k|\le\sigma_m(\hat s_k)$, $0\le K_kH_k\le1$, cross-coupling to the RC states is neglected, and $|e_0|\le z_0$, then $|e_k|\le z_k$ for all $k$.
+\end{proposition}
+\emph{Proof.} By induction on (\ref{eq:err}) with the triangle inequality: $|e_{k+1}|\le(1-K_kH_k)|e_k|+\Delta t_k|\delta i_k|/(3600\hat Q)+|K_k||\delta v_k|\le z_{k+1}$. \hfill$\square$
+
+In the plateau $K_kH_k\approx0$ and $z$ grows linearly with time and throughput; at the OCV knees the filter contracts it. The assumptions are not guaranteed in operation, so $z$ is used as a \emph{scale}, not as a bound, and validity is delegated to conformal calibration.
+
+\subsection{DEN-CP}
+DEN-CP uses the normalized score $r=|e|/(c_0+z)$ with $c_0=0.005$. On calibration data, the finite-sample $\lceil(n_g+1)(1-\alpha)\rceil$-th smallest score $q_g$ is computed per Mondrian group $g$, and the interval is $\hat s\pm q_g(c_0+z)$, clipped to $[0,1]$. The groups use only quantities known to the BMS: temperature band ($\le0$, 10--30, $\ge40\,^\circ$C) and start type (v1), plus estimated-SOC region ($<0.3$, $0.3$--$0.9$, $\ge0.9$; v2, with fallback to the v1 key when a group has fewer than 50 calibration points). Within a group, exchangeable calibration and test scores give $\Pr(s\in C\mid g)\ge1-\alpha$~\cite{vovk2013}; under shift the coverage loss is bounded by the distance between calibration and test score distributions~\cite{barber2023}. Finer groups hold fewer independent drive records, which is the mechanism behind the failure reported in Section~\ref{sec:fail}.
+
+The online part is (\ref{eq:env}) plus one table lookup and one multiply-add. Compiled for a Cortex-M4F (arm-none-eabi-gcc 13.2, -O2, hard float) it occupies 428 bytes including constant tables, holds one float of state, uses 72 instructions with no division, and has an estimated worst case of 110 cycles ($\approx$1.4\,$\mu$s at 80\,MHz; static estimate, not measured on silicon). On an x86 host it costs 2.4\,ns per sample against 20.4\,ns for the 3-state EKF step.
+
+\subsection{Baselines}
+EKF $\pm1.645\sqrt{P}$; SCP on $|e|$; SCP normalized by $\sqrt P$ (development only); Mondrian-SOC (SCP per estimated-SOC bin); SCP with the same groups as DEN-CP (to isolate the envelope); CQR~\cite{romano2019} with gradient-boosted quantiles on $(\hat s,\sqrt P,v,i,T,t,\mathrm{Ah},\text{start})$; and a five-member deep-ensemble GRU~\cite{lakshminarayanan2017}, raw and conformalized (development only; at least 51\,\% worse in interval score than DEN-CP v1 on every cell group where it was evaluated, and then dropped by plan).
+
+\subsection{Data and pre-registered protocol}
+\emph{Development:} CALCE A123 LFP cells A1-007/008 (1.1\,Ah) (DST, US06, FUDS, $-10$ to 50\,$^\circ$C)~\cite{zheng2016,he2014}, with the model built on one cell and calibration/test on the other; then the UM LiFePO$_4$ 18650 (2.5\,Ah measured; five profiles at 5/25/45\,$^\circ$C)~\cite{um2022} and LG HG2 NMC (12 profiles, $-20$ to 40\,$^\circ$C)~\cite{kollmeyer2020}, which served as the \emph{confirmatory} sets for v1 and became development data for v2. \emph{Confirmatory for v2:} A123 26650 m1b LFP (Plett ESC protocol; eight test records at $-15$ to 35\,$^\circ$C including a second cell, A003)~\cite{desouza2021}, a Stanford 49\,Ah LFP pouch (seven real-driving profiles)~\cite{pozzato2023}, and Panasonic 18650PF NCA (nine profiles at $-20$ to 25\,$^\circ$C)~\cite{kollmeyer2018}.
+
+Before any confirmatory scoring the method code was frozen and hashed, and the folds, methods and endpoints were written to the plan; every later change (data-cleaning rules, loader fixes found on characterization data) is a dated amendment. The v1 tests calibrated on one drive profile and tested the others, as fixed in its plan; the v2 tests use leave-one-profile-out folds (all other profiles, even-index runs; held-out profile, odd-index runs), and Table~\ref{tab:main} re-evaluates every method under the latter protocol for comparability. Segment means are the unit of inference, which absorbs the dependence between the 40 runs of one record. Co-primary endpoint 1 is validity: marginal coverage $\ge88$\,\% and worst-group coverage $\ge80$\,\% over true-SOC region, temperature band and start type. Co-primary endpoint 2 is efficiency: the interval (Winkler) score $W=(u-l)+\tfrac2\alpha[(l-s)^++(s-u)^+]$~\cite{gneiting2007}, averaged per test segment and compared with two-sided sign-flip tests ($10^5$ draws~\cite{phipson2010}) with Holm correction~\cite{holm1979} over baselines. Efficiency claims are made only against baselines that also pass endpoint 1.
+
+\begin{table*}[t]
+\centering
+\caption{Validity and efficiency of 90\,\% SOC intervals (leave-one-profile-out calibration). Cov.: marginal coverage (\%); Worst: lowest group coverage (\%); W.S.: mean Winkler score ($\times100$, lower is better). Italic: coverage below the 88\,\% validity bar. $^\dagger$Exploratory, defined after the v2 confirmatory test.}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{l rrr rrr rrr rrr rrr rrr}
+\toprule
+& \multicolumn{9}{c}{Development} & \multicolumn{9}{c}{Confirmatory for v2} \\
+\cmidrule(lr){2-10}\cmidrule(lr){11-19}
+& \multicolumn{3}{c}{CALCE A123 (LFP)} & \multicolumn{3}{c}{UM 18650 (LFP)} & \multicolumn{3}{c}{LG HG2 (NMC)} & \multicolumn{3}{c}{A123 26650 (LFP)} & \multicolumn{3}{c}{Stanford 49\,Ah (LFP)} & \multicolumn{3}{c}{Panasonic 18650PF (NCA)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}\cmidrule(lr){14-16}\cmidrule(lr){17-19}
+Method & Cov. & Worst & W.S. & Cov. & Worst & W.S. & Cov. & Worst & W.S. & Cov. & Worst & W.S. & Cov. & Worst & W.S. & Cov. & Worst & W.S. \\
+\midrule
+\input{table_main_rows.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Results}
+\subsection{Kalman and learned bounds are unsafe}
+Table~\ref{tab:main} and Fig.~\ref{fig:validity} show the first finding. Although each EKF was tuned for minimum SOC error on its characterization record, its covariance bound covered 4.1--80.5\,\% instead of 90\,\%, and its worst group fell to 0--38\,\%; at 0--10\,\% SOC on the A123 development cells it covered 37\,\%. Rescaling $\sqrt P$ by split conformal (SCP-$\sqrt P$) fixes the scale but not the shape: DEN-CP v1 improved on it by 25--46\,\% in interval score on the development and v1-confirmatory cells (Holm $p\le0.08$). CQR, although sharp, covered 56--83\,\% because its learned quantiles did not transfer across drive profiles and cells. Split conformal reached nominal marginal coverage on four of six groups (89.5--91.0\,\%), but its worst group fell to 33--83\,\% and it was the widest calibrated method. These failures matter in practice: used as a discharge cut-off (stop when the one-sided 95\,\% lower bound reaches 5\,\% SOC), pointwise bounds violated the reserve in 55.2\,\% (EKF), 8.3\,\% (SCP) and 29.1\,\% (DEN-CP v1) of A123 runs, because the first crossing is selected where the bound is weakest. Calibrating the stopping rule per discharge (the minimal safe margin per calibration run, conformal over runs) restored 5.2--6.3\,\% violations on A123, but not on the UM cell (14--18\,\%), where each profile offers only three independent discharges.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig4_validity.pdf}
+\caption{Marginal coverage of nominal 90\,\% SOC intervals per cell group. Grey band: 88--92\,\%.}
+\label{fig:validity}
+\end{figure}
+
+\subsection{What physics normalization buys}
+The envelope ranks the actual error better than the filter's own variance: the Spearman correlation of $z$ with $|e|$ was 0.45, 0.44, 0.34, 0.42 and 0.54 on the CALCE A123, UM, HG2, A123 26650 and Panasonic cells, against 0.30, 0.14, 0.09, 0.19 and 0.23 for $\sqrt P$. On the A123 development folds, ablations of v1 confirm each term: removing the model-error term raised the interval score from 15.7 to 18.0 and lowered worst-group coverage from 81 to 67\,\%; removing the gain contraction raised it to 18.2; dropping the Mondrian groups raised it to 21.7; halving or doubling the sensor specification changed it only to 16.1 and 15.6.
+
+Table~\ref{tab:tests} lists all pre-registered tests. The test of v1 on two unseen cells confirmed a gain over SCP of 19\,\% (UM LFP, 15 segments, Holm $p<0.001$) and 18\,\% (LG HG2, 60 segments, $p=0.020$), and over the EKF bound, SCP-$\sqrt P$, CQR and the deep ensemble on HG2 (all $p\le0.0001$). It did not beat Mondrian-SOC (UM: 29\,\% worse, $p=0.17$; HG2: 4\,\% better, $p=0.72$), and its coverage fell to 76--82\,\% below 30\,\% SOC. v2 added the SOC region to the groups. On the three development groups it improved on Mondrian-SOC by 14--47\,\% and on SCP with identical groups by 12--18\,\%.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig5_segments.pdf}
+\caption{Per-segment interval-score gain of DEN-CP v2 over SCP (bars: medians). The orange diamond is the A003 record.}
+\label{fig:segments}
+\end{figure}
+
+
+\begin{table*}[t]
+\centering
+\caption{Pre-registered confirmatory tests (v1: single-calibration-profile folds of its own plan; v2: leave-one-profile-out). Cov./Worst: coverage and worst-group coverage of DEN-CP (\%). Other columns: interval-score change of DEN-CP relative to the baseline (\%, positive favours DEN-CP) with Holm-adjusted sign-flip $p$ over segments ($n$). CQR fails the validity bar on every cell (Table~\ref{tab:main}), so its lower scores are not efficiency wins.}
+\label{tab:tests}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{l r r r r r r}
+\toprule
+Test (method / unseen cell) & $n$ & Cov./Worst & vs SCP & vs Mondrian-SOC & vs EKF $\pm1.645\sqrt{P}$ & vs CQR \\
+\midrule
+\input{table_tests_rows.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+\subsection{Confirmatory test of v2 and failure analysis}\label{sec:fail}
+The v2 claim was tested once on the three unseen datasets. On Panasonic NCA (45 segments) v2 passed the validity criterion (89.2\,\%, worst group 83\,\%) and improved the interval score over SCP by 17\,\% ($p=0.030$), over Mondrian-SOC by 22\,\% ($p=0.031$) and over v1 by 6\,\% ($p<0.001$); it tied SCP with the same groups (3\,\%, $p=0.21$). It \emph{failed} the validity criterion on A123 26650 (80.5\,\%, worst group 54\,\%), where SCP was valid and 43\,\% better ($p=0.048$), and on the Stanford pouch, where no method was valid. Pooled over the three datasets the gain over SCP (15\,\%) was not significant ($p=0.097$). The pre-registered v2 claim is therefore not confirmed for LFP.
+
+Fig.~\ref{fig:segments} locates the failure. Across 147 test segments v2 beat SCP in 75.5\,\% (median gain 17.7\,\%) and in most segments of every group except A123 26650, where it lost in all eight. One of those records comes from a second cell, A003, whose capacity (1.92\,Ah) lay 24\,\% below the characterization cell's table (2.54\,Ah), eight times the envelope tolerance $\varepsilon_Q$. On that record v2 covered 25\,\% (SCP 63\,\%); in the other folds the same record sat in the calibration pool and inflated v2's group quantiles, so v2 was valid but wide. This is the shift mechanism of~\cite{barber2023} made concrete: once a cell leaves the specification of Proposition~\ref{prop:env}, normalized scores are no longer exchangeable across cells, and finer groups amplify the mismatch. On the Stanford cell the EKF tuned on a 226\,h GITT record let the injected offset dominate, and the envelope was anti-correlated with the error ($\rho=-0.45$); no interval method was valid there.
+
+An exploratory guard, defined after the test, takes the larger of the v2 and SCP half-widths. Because it contains the SCP interval it inherits SCP's marginal guarantee; empirically it covered 92.4--97.6\,\% on every group, with worst groups of 83--90\,\% except Stanford (62\,\%), and it reduced the interval score relative to SCP by 23\,\% on average over the 147 segments, though it was better in only 27\,\% of them (Table~\ref{tab:main}). It requires a new confirmatory test before any claim.
+
+\section{Discussion and Conclusion}
+For a BMS engineer the results translate into four rules. (i) Do not size SOC reserves from the EKF covariance: on our eight cells it under-covered by 10--86 percentage points. (ii) Learned bounds need validation on the target cell and profile mix. (iii) Split conformal is the robust default, and a cut-off rule must be calibrated per discharge, not per sample. (iv) Physics-normalized bounds such as DEN-CP are worth their 72 instructions when the cell stays inside the envelope's specification---capacity within the table tolerance, sensor offset and gain within the datasheet---which a BMS can in principle monitor through its capacity estimator; outside it, the guarded or pooled bound is the safer choice.
+
+Limitations: all sensor faults are injected on laboratory data; the MCU cost is a static estimate; no adaptive EKF (e.g., Sage--Husa noise adaptation) was tested, so its covariance bound remains an open comparison; the Stanford EKF was poorly tuned by the pre-registered rule and is reported rather than removed; switching on a capacity monitor is a recommendation, not a tested component; and per-discharge calibration needs more independent discharges than public datasets provide. Future work is a hardware-in-the-loop test, an online capacity-specification monitor that switches between DEN-CP and SCP, and a confirmatory test of the guarded variant on fresh cells.
+
+\section*{Acknowledgment}
+The authors thank the CALCE battery group, P. Kollmeyer, P. Shrivastava, A. K. de Souza, G. L. Plett and S. Onori's group for publishing their data. Code, the locked analysis plan with its hashes and all amendments will be released at github.com/srisai-kedar/den-cp-soc-bounds. Generative AI (Anthropic's Claude) was used to write analysis code and to draft the manuscript; the authors reviewed all code, results and text and take full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem{plett2004} G.~L. Plett, ``Extended Kalman filtering for battery management systems of LiPB-based HEV battery packs: Part 3. State and parameter estimation,'' \emph{J. Power Sources}, vol.~134, no.~2, pp.~277--292, 2004.
+\bibitem{plett2015} G.~L. Plett, \emph{Battery Management Systems, Vol.~I: Battery Modeling}. Norwood, MA, USA: Artech House, 2015.
+\bibitem{roscher2011} M.~A. Roscher and D.~U. Sauer, ``Dynamic electric behavior and open-circuit-voltage modeling of LiFePO$_4$-based lithium ion secondary batteries,'' \emph{J. Power Sources}, vol.~196, no.~1, pp.~331--336, 2011.
+\bibitem{vovk2005} V.~Vovk, A.~Gammerman, and G.~Shafer, \emph{Algorithmic Learning in a Random World}. New York, NY, USA: Springer, 2005.
+\bibitem{lei2018} J.~Lei, M.~G'Sell, A.~Rinaldo, R.~J. Tibshirani, and L.~Wasserman, ``Distribution-free predictive inference for regression,'' \emph{J. Amer. Statist. Assoc.}, vol.~113, no.~523, pp.~1094--1111, 2018.
+\bibitem{dasilva2026} S.~Filgueira da Silva, M.~F. Ozkan, F.~El Idrissi, and M.~Canova, ``Conformalized transfer learning for Li-ion battery state of health forecasting under manufacturing and usage variability,'' arXiv:2603.24475, 2026.
+\bibitem{he2014} W.~He, N.~Williard, C.~Chen, and M.~Pecht, ``State of charge estimation for Li-ion batteries using neural network modeling and unscented Kalman filter-based error cancellation,'' \emph{Int. J. Electr. Power Energy Syst.}, vol.~62, pp.~783--791, 2014.
+\bibitem{zheng2016} F.~Zheng, Y.~Xing, J.~Jiang, B.~Sun, J.~Kim, and M.~Pecht, ``Influence of different open circuit voltage tests on state of charge online estimation for lithium-ion batteries,'' \emph{Appl. Energy}, vol.~183, pp.~513--525, 2016.
+\bibitem{chemali2018} E.~Chemali, P.~J. Kollmeyer, M.~Preindl, R.~Ahmed, and A.~Emadi, ``Long short-term memory networks for accurate state-of-charge estimation of Li-ion batteries,'' \emph{IEEE Trans. Ind. Electron.}, vol.~65, no.~8, pp.~6730--6739, 2018.
+\bibitem{lakshminarayanan2017} B.~Lakshminarayanan, A.~Pritzel, and C.~Blundell, ``Simple and scalable predictive uncertainty estimation using deep ensembles,'' in \emph{Proc. NeurIPS}, 2017.
+\bibitem{vovk2013} V.~Vovk, ``Conditional validity of inductive conformal predictors,'' \emph{Mach. Learn.}, vol.~92, pp.~349--376, 2013.
+\bibitem{romano2019} Y.~Romano, E.~Patterson, and E.~Cand\`es, ``Conformalized quantile regression,'' in \emph{Proc. NeurIPS}, 2019.
+\bibitem{barber2023} R.~F. Barber, E.~J. Cand\`es, A.~Ramdas, and R.~J. Tibshirani, ``Conformal prediction beyond exchangeability,'' \emph{Ann. Statist.}, vol.~51, no.~2, pp.~816--845, 2023.
+\bibitem{um2022} P.~Shrivastava, ``Battery test data (LiFePO4 18650 rechargeable cell 3.3V 1100 mAh, Panasonic NCR18650B 3400mAh, Murata VTC6 18650 3000mAh 15A),'' Mendeley Data, V1, 2022, doi:10.17632/29kw38kzwj.1.
+\bibitem{kollmeyer2020} P.~Kollmeyer, M.~Naguib, and M.~Skells, ``LG 18650HG2 Li-ion battery data,'' Mendeley Data, V2, 2020, doi:10.17632/b5mj79w5w9.2.
+\bibitem{desouza2021} A.~Kawakita de Souza, ``Lithium-ion battery OCV and dynamic test data of a LiFePO4 cylindrical cell,'' Mendeley Data, V1, 2021, doi:10.17632/p8kf893yv3.1.
+\bibitem{pozzato2023} G.~Pozzato, X.~Li, D.~Lee, J.~Ko, and S.~Onori, ``Constant current experiments, electric vehicle real-driving profiles, and GITT experiments for a LiFePO4/graphite battery cell,'' Mendeley Data, V2, 2023, doi:10.17632/68rs3d99zc.2.
+\bibitem{kollmeyer2018} P.~Kollmeyer, ``Panasonic 18650PF Li-ion battery data,'' Mendeley Data, V1, 2018, doi:10.17632/wykht8y7tg.1.
+\bibitem{gneiting2007} T.~Gneiting and A.~E. Raftery, ``Strictly proper scoring rules, prediction, and estimation,'' \emph{J. Amer. Statist. Assoc.}, vol.~102, no.~477, pp.~359--378, 2007.
+\bibitem{phipson2010} B.~Phipson and G.~K. Smyth, ``Permutation p-values should never be zero: Calculating exact p-values when permutations are randomly drawn,'' \emph{Stat. Appl. Genet. Mol. Biol.}, vol.~9, no.~1, Art.~39, 2010.
+\bibitem{holm1979} S.~Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statist.}, vol.~6, no.~2, pp.~65--70, 1979.
+\end{thebibliography}
+
+\end{document}

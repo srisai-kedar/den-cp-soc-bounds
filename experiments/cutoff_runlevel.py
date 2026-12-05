@@ -32,7 +32,8 @@ def confirm_folds(df, key):
         yield f'{key}|cal={p}', df[(df.profile == p) & (df.run_idx % 2 == 0)], df[(df.profile != p) & (df.run_idx % 2 == 1)]
 
 
-def main(key='dev'):
+def main(dataset='dev'):
+    key = dataset
     global S_MIN
     if key == 'dev':
         df = load_frame(['results/runs_A123-007_to_A123-008.pkl', 'results/runs_A123-008_to_A123-007.pkl'])
@@ -64,7 +65,7 @@ def main(key='dev'):
                         rows.append(dict(fold=fold, method=name, pooled=pooled, alpha=alpha, temp=g.temp.iloc[0],
                                          seg=g.seg.iloc[0], run=rk, stranded=st, viol=st < S_MIN, lam=lam[key]))
         print(fold, flush=True)
-    r = pd.DataFrame(rows); r.to_parquet(f'results/cutoff_runlevel_{key}.parquet')
+    r = pd.DataFrame(rows); r.to_parquet(f'results/cutoff_runlevel_{dataset}.parquet')
     r['tb'] = M.tband(r.temp)
     pd.set_option('display.width', 200)
     print(r.groupby(['alpha', 'pooled', 'method']).agg(viol=('viol', 'mean'), stranded=('stranded', 'mean'), n=('viol', 'size')).round(4))

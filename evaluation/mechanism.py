@@ -4,7 +4,8 @@ from scipy.stats import spearmanr
 sys.path.insert(0, os.path.dirname(__file__))
 from evaluate import load_frame
 SETS = {'A123 (dev)': ['results/runs_A123-007_to_A123-008.pkl', 'results/runs_A123-008_to_A123-007.pkl'],
-        'UM-LFP': ['results/confirm_runs_um.pkl'], 'LG-HG2': ['results/confirm_runs_hg2.pkl']}
+        'UM-LFP': ['results/confirm_runs_um.pkl'], 'LG-HG2': ['results/confirm_runs_hg2.pkl'],
+        'A123-26650': ['results/confirm2_runs_a26.pkl'], 'Stanford-49Ah': ['results/confirm2_runs_st.pkl'], 'Pana-18650PF': ['results/confirm2_runs_pa.pkl']}
 rows, bins = [], []
 for name, paths in SETS.items():
     if not all(os.path.exists(p) for p in paths): continue
@@ -17,5 +18,5 @@ for name, paths in SETS.items():
     q = pd.qcut(d.z, 10, labels=False, duplicates='drop')
     b = pd.DataFrame({'q': q, 'z': d.z, 'ae': ae}).groupby('q').agg(z_med=('z', 'median'), ae_med=('ae', 'median'), ae_q90=('ae', lambda x: x.quantile(.9)))
     b['set'] = name; bins.append(b)
-print(pd.DataFrame(rows).round(3).to_string())
+print(pd.DataFrame(rows).round(3).to_string()); pd.DataFrame(rows).to_csv('results/mechanism_rho.csv', index=False)
 B = pd.concat(bins); B.to_csv('results/mechanism_bins.csv'); print(B.round(4).to_string())

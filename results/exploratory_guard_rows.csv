@@ -1,0 +1,1099 @@
+set,fold,method,n,cov_sum,wink_sum,width_sum,group
+a123,a123|A123-007|lopo=DST,SCP,85052,78931,21164.550249099717,7945.317031564137,
+a123,a123|A123-007|lopo=DST,SCP,14867,10171,,,tb=cold
+a123,a123|A123-007|lopo=DST,SCP,24124,23301,,,tb=hot
+a123,a123|A123-007|lopo=DST,SCP,46061,45459,,,tb=mild
+a123,a123|A123-007|lopo=DST,SCP,11113,10413,,,"sreg=(-1.0, 0.1]"
+a123,a123|A123-007|lopo=DST,SCP,21847,19772,,,"sreg=(0.1, 0.3]"
+a123,a123|A123-007|lopo=DST,SCP,34446,31807,,,"sreg=(0.3, 0.7]"
+a123,a123|A123-007|lopo=DST,SCP,12236,11529,,,"sreg=(0.7, 0.9]"
+a123,a123|A123-007|lopo=DST,SCP,5410,5410,,,"sreg=(0.9, 2.0]"
+a123,a123|A123-007|lopo=DST,SCP,54510,51149,,,fam=anchor
+a123,a123|A123-007|lopo=DST,SCP,30542,27782,,,fam=wake
+a123,a123|A123-007|lopo=DST,DEN-CP v2,85052,77741,12148.66067197563,10661.407806410925,
+a123,a123|A123-007|lopo=DST,DEN-CP v2,14867,13999,,,tb=cold
+a123,a123|A123-007|lopo=DST,DEN-CP v2,24124,20567,,,tb=hot
+a123,a123|A123-007|lopo=DST,DEN-CP v2,46061,43175,,,tb=mild
+a123,a123|A123-007|lopo=DST,DEN-CP v2,11113,10072,,,"sreg=(-1.0, 0.1]"
+a123,a123|A123-007|lopo=DST,DEN-CP v2,21847,20271,,,"sreg=(0.1, 0.3]"
+a123,a123|A123-007|lopo=DST,DEN-CP v2,34446,31708,,,"sreg=(0.3, 0.7]"
+a123,a123|A123-007|lopo=DST,DEN-CP v2,12236,11061,,,"sreg=(0.7, 0.9]"
+a123,a123|A123-007|lopo=DST,DEN-CP v2,5410,4629,,,"sreg=(0.9, 2.0]"
+a123,a123|A123-007|lopo=DST,DEN-CP v2,54510,48746,,,fam=anchor
+a123,a123|A123-007|lopo=DST,DEN-CP v2,30542,28995,,,fam=wake
+a123,a123|A123-007|lopo=DST,Guarded v2 (exploratory),85052,83708,13627.6493571539,13039.966349020893,
+a123,a123|A123-007|lopo=DST,Guarded v2 (exploratory),14867,14134,,,tb=cold
+a123,a123|A123-007|lopo=DST,Guarded v2 (exploratory),24124,23722,,,tb=hot
+a123,a123|A123-007|lopo=DST,Guarded v2 (exploratory),46061,45852,,,tb=mild
+a123,a123|A123-007|lopo=DST,Guarded v2 (exploratory),11113,10763,,,"sreg=(-1.0, 0.1]"
+a123,a123|A123-007|lopo=DST,Guarded v2 (exploratory),21847,21472,,,"sreg=(0.1, 0.3]"
+a123,a123|A123-007|lopo=DST,Guarded v2 (exploratory),34446,34155,,,"sreg=(0.3, 0.7]"
+a123,a123|A123-007|lopo=DST,Guarded v2 (exploratory),12236,11908,,,"sreg=(0.7, 0.9]"
+a123,a123|A123-007|lopo=DST,Guarded v2 (exploratory),5410,5410,,,"sreg=(0.9, 2.0]"
+a123,a123|A123-007|lopo=DST,Guarded v2 (exploratory),54510,54009,,,fam=anchor
+a123,a123|A123-007|lopo=DST,Guarded v2 (exploratory),30542,29699,,,fam=wake
+a123,a123|A123-007|lopo=US06,SCP,82225,74059,14802.42995690599,7371.349635593467,
+a123,a123|A123-007|lopo=US06,SCP,15420,11318,,,tb=cold
+a123,a123|A123-007|lopo=US06,SCP,22596,22565,,,tb=hot
+a123,a123|A123-007|lopo=US06,SCP,44209,40176,,,tb=mild
+a123,a123|A123-007|lopo=US06,SCP,10845,10120,,,"sreg=(-1.0, 0.1]"
+a123,a123|A123-007|lopo=US06,SCP,20701,17351,,,"sreg=(0.1, 0.3]"
+a123,a123|A123-007|lopo=US06,SCP,34107,30480,,,"sreg=(0.3, 0.7]"
+a123,a123|A123-007|lopo=US06,SCP,11312,10848,,,"sreg=(0.7, 0.9]"
+a123,a123|A123-007|lopo=US06,SCP,5260,5260,,,"sreg=(0.9, 2.0]"
+a123,a123|A123-007|lopo=US06,SCP,52690,47728,,,fam=anchor
+a123,a123|A123-007|lopo=US06,SCP,29535,26331,,,fam=wake
+a123,a123|A123-007|lopo=US06,DEN-CP v2,82225,74208,12117.440940532902,10103.054965238643,
+a123,a123|A123-007|lopo=US06,DEN-CP v2,15420,15024,,,tb=cold
+a123,a123|A123-007|lopo=US06,DEN-CP v2,22596,21740,,,tb=hot
+a123,a123|A123-007|lopo=US06,DEN-CP v2,44209,37444,,,tb=mild
+a123,a123|A123-007|lopo=US06,DEN-CP v2,10845,9069,,,"sreg=(-1.0, 0.1]"
+a123,a123|A123-007|lopo=US06,DEN-CP v2,20701,18339,,,"sreg=(0.1, 0.3]"
+a123,a123|A123-007|lopo=US06,DEN-CP v2,34107,30987,,,"sreg=(0.3, 0.7]"
+a123,a123|A123-007|lopo=US06,DEN-CP v2,11312,10737,,,"sreg=(0.7, 0.9]"
+a123,a123|A123-007|lopo=US06,DEN-CP v2,5260,5076,,,"sreg=(0.9, 2.0]"
+a123,a123|A123-007|lopo=US06,DEN-CP v2,52690,46804,,,fam=anchor
+a123,a123|A123-007|lopo=US06,DEN-CP v2,29535,27404,,,fam=wake
+a123,a123|A123-007|lopo=US06,Guarded v2 (exploratory),82225,78821,13193.999629531605,12177.443914254094,
+a123,a123|A123-007|lopo=US06,Guarded v2 (exploratory),15420,15058,,,tb=cold
+a123,a123|A123-007|lopo=US06,Guarded v2 (exploratory),22596,22596,,,tb=hot
+a123,a123|A123-007|lopo=US06,Guarded v2 (exploratory),44209,41167,,,tb=mild
+a123,a123|A123-007|lopo=US06,Guarded v2 (exploratory),10845,10484,,,"sreg=(-1.0, 0.1]"
+a123,a123|A123-007|lopo=US06,Guarded v2 (exploratory),20701,18760,,,"sreg=(0.1, 0.3]"
+a123,a123|A123-007|lopo=US06,Guarded v2 (exploratory),34107,33032,,,"sreg=(0.3, 0.7]"
+a123,a123|A123-007|lopo=US06,Guarded v2 (exploratory),11312,11285,,,"sreg=(0.7, 0.9]"
+a123,a123|A123-007|lopo=US06,Guarded v2 (exploratory),5260,5260,,,"sreg=(0.9, 2.0]"
+a123,a123|A123-007|lopo=US06,Guarded v2 (exploratory),52690,50636,,,fam=anchor
+a123,a123|A123-007|lopo=US06,Guarded v2 (exploratory),29535,28185,,,fam=wake
+a123,a123|A123-007|lopo=FUDS,SCP,86471,77928,24770.236932560678,7602.276125653081,
+a123,a123|A123-007|lopo=FUDS,SCP,15558,10989,,,tb=cold
+a123,a123|A123-007|lopo=FUDS,SCP,24311,22514,,,tb=hot
+a123,a123|A123-007|lopo=FUDS,SCP,46602,44425,,,tb=mild
+a123,a123|A123-007|lopo=FUDS,SCP,10543,9892,,,"sreg=(-1.0, 0.1]"
+a123,a123|A123-007|lopo=FUDS,SCP,22746,19703,,,"sreg=(0.1, 0.3]"
+a123,a123|A123-007|lopo=FUDS,SCP,36624,32462,,,"sreg=(0.3, 0.7]"
+a123,a123|A123-007|lopo=FUDS,SCP,12168,11481,,,"sreg=(0.7, 0.9]"
+a123,a123|A123-007|lopo=FUDS,SCP,4390,4390,,,"sreg=(0.9, 2.0]"
+a123,a123|A123-007|lopo=FUDS,SCP,55420,52014,,,fam=anchor
+a123,a123|A123-007|lopo=FUDS,SCP,31051,25914,,,fam=wake
+a123,a123|A123-007|lopo=FUDS,DEN-CP v2,86471,75043,15862.716573892634,9559.6075292743,
+a123,a123|A123-007|lopo=FUDS,DEN-CP v2,15558,11266,,,tb=cold
+a123,a123|A123-007|lopo=FUDS,DEN-CP v2,24311,21523,,,tb=hot
+a123,a123|A123-007|lopo=FUDS,DEN-CP v2,46602,42254,,,tb=mild
+a123,a123|A123-007|lopo=FUDS,DEN-CP v2,10543,9116,,,"sreg=(-1.0, 0.1]"
+a123,a123|A123-007|lopo=FUDS,DEN-CP v2,22746,19881,,,"sreg=(0.1, 0.3]"
+a123,a123|A123-007|lopo=FUDS,DEN-CP v2,36624,31661,,,"sreg=(0.3, 0.7]"
+a123,a123|A123-007|lopo=FUDS,DEN-CP v2,12168,10687,,,"sreg=(0.7, 0.9]"
+a123,a123|A123-007|lopo=FUDS,DEN-CP v2,4390,3698,,,"sreg=(0.9, 2.0]"
+a123,a123|A123-007|lopo=FUDS,DEN-CP v2,55420,48325,,,fam=anchor
+a123,a123|A123-007|lopo=FUDS,DEN-CP v2,31051,26718,,,fam=wake
+a123,a123|A123-007|lopo=FUDS,Guarded v2 (exploratory),86471,80009,17203.46594187178,11589.992708405774,
+a123,a123|A123-007|lopo=FUDS,Guarded v2 (exploratory),15558,11393,,,tb=cold
+a123,a123|A123-007|lopo=FUDS,Guarded v2 (exploratory),24311,23169,,,tb=hot
+a123,a123|A123-007|lopo=FUDS,Guarded v2 (exploratory),46602,45447,,,tb=mild
+a123,a123|A123-007|lopo=FUDS,Guarded v2 (exploratory),10543,9892,,,"sreg=(-1.0, 0.1]"
+a123,a123|A123-007|lopo=FUDS,Guarded v2 (exploratory),22746,20570,,,"sreg=(0.1, 0.3]"
+a123,a123|A123-007|lopo=FUDS,Guarded v2 (exploratory),36624,33667,,,"sreg=(0.3, 0.7]"
+a123,a123|A123-007|lopo=FUDS,Guarded v2 (exploratory),12168,11490,,,"sreg=(0.7, 0.9]"
+a123,a123|A123-007|lopo=FUDS,Guarded v2 (exploratory),4390,4390,,,"sreg=(0.9, 2.0]"
+a123,a123|A123-007|lopo=FUDS,Guarded v2 (exploratory),55420,52415,,,fam=anchor
+a123,a123|A123-007|lopo=FUDS,Guarded v2 (exploratory),31051,27594,,,fam=wake
+a123,a123|A123-008|lopo=DST,SCP,87819,79820,18746.70920207491,8771.025017604898,
+a123,a123|A123-008|lopo=DST,SCP,18787,13663,,,tb=cold
+a123,a123|A123-008|lopo=DST,SCP,23343,21143,,,tb=hot
+a123,a123|A123-008|lopo=DST,SCP,45689,45014,,,tb=mild
+a123,a123|A123-008|lopo=DST,SCP,11278,9897,,,"sreg=(-1.0, 0.1]"
+a123,a123|A123-008|lopo=DST,SCP,22502,19896,,,"sreg=(0.1, 0.3]"
+a123,a123|A123-008|lopo=DST,SCP,35921,33059,,,"sreg=(0.3, 0.7]"
+a123,a123|A123-008|lopo=DST,SCP,12508,11482,,,"sreg=(0.7, 0.9]"
+a123,a123|A123-008|lopo=DST,SCP,5610,5486,,,"sreg=(0.9, 2.0]"
+a123,a123|A123-008|lopo=DST,SCP,56280,51715,,,fam=anchor
+a123,a123|A123-008|lopo=DST,SCP,31539,28105,,,fam=wake
+a123,a123|A123-008|lopo=DST,DEN-CP v2,87819,80572,11222.712661006006,9830.543370652667,
+a123,a123|A123-008|lopo=DST,DEN-CP v2,18787,18169,,,tb=cold
+a123,a123|A123-008|lopo=DST,DEN-CP v2,23343,19359,,,tb=hot
+a123,a123|A123-008|lopo=DST,DEN-CP v2,45689,43044,,,tb=mild
+a123,a123|A123-008|lopo=DST,DEN-CP v2,11278,9792,,,"sreg=(-1.0, 0.1]"
+a123,a123|A123-008|lopo=DST,DEN-CP v2,22502,19806,,,"sreg=(0.1, 0.3]"
+a123,a123|A123-008|lopo=DST,DEN-CP v2,35921,33789,,,"sreg=(0.3, 0.7]"
+a123,a123|A123-008|lopo=DST,DEN-CP v2,12508,12110,,,"sreg=(0.7, 0.9]"
+a123,a123|A123-008|lopo=DST,DEN-CP v2,5610,5075,,,"sreg=(0.9, 2.0]"
+a123,a123|A123-008|lopo=DST,DEN-CP v2,56280,52465,,,fam=anchor
+a123,a123|A123-008|lopo=DST,DEN-CP v2,31539,28107,,,fam=wake
+a123,a123|A123-008|lopo=DST,Guarded v2 (exploratory),87819,84761,12906.919240286246,12098.443435386935,
+a123,a123|A123-008|lopo=DST,Guarded v2 (exploratory),18787,18262,,,tb=cold
+a123,a123|A123-008|lopo=DST,Guarded v2 (exploratory),23343,21357,,,tb=hot
+a123,a123|A123-008|lopo=DST,Guarded v2 (exploratory),45689,45142,,,tb=mild
+a123,a123|A123-008|lopo=DST,Guarded v2 (exploratory),11278,10468,,,"sreg=(-1.0, 0.1]"
+a123,a123|A123-008|lopo=DST,Guarded v2 (exploratory),22502,21007,,,"sreg=(0.1, 0.3]"
+a123,a123|A123-008|lopo=DST,Guarded v2 (exploratory),35921,35248,,,"sreg=(0.3, 0.7]"
+a123,a123|A123-008|lopo=DST,Guarded v2 (exploratory),12508,12508,,,"sreg=(0.7, 0.9]"
+a123,a123|A123-008|lopo=DST,Guarded v2 (exploratory),5610,5530,,,"sreg=(0.9, 2.0]"
+a123,a123|A123-008|lopo=DST,Guarded v2 (exploratory),56280,55583,,,fam=anchor
+a123,a123|A123-008|lopo=DST,Guarded v2 (exploratory),31539,29178,,,fam=wake
+a123,a123|A123-008|lopo=US06,SCP,83392,75004,19709.155719985265,8489.689091497712,
+a123,a123|A123-008|lopo=US06,SCP,17807,12718,,,tb=cold
+a123,a123|A123-008|lopo=US06,SCP,22378,21098,,,tb=hot
+a123,a123|A123-008|lopo=US06,SCP,43207,41188,,,tb=mild
+a123,a123|A123-008|lopo=US06,SCP,10852,9747,,,"sreg=(-1.0, 0.1]"
+a123,a123|A123-008|lopo=US06,SCP,21026,18952,,,"sreg=(0.1, 0.3]"
+a123,a123|A123-008|lopo=US06,SCP,34558,30590,,,"sreg=(0.3, 0.7]"
+a123,a123|A123-008|lopo=US06,SCP,11686,10522,,,"sreg=(0.7, 0.9]"
+a123,a123|A123-008|lopo=US06,SCP,5270,5193,,,"sreg=(0.9, 2.0]"
+a123,a123|A123-008|lopo=US06,SCP,53440,48903,,,fam=anchor
+a123,a123|A123-008|lopo=US06,SCP,29952,26101,,,fam=wake
+a123,a123|A123-008|lopo=US06,DEN-CP v2,83392,71263,11598.479999632724,8693.159010445303,
+a123,a123|A123-008|lopo=US06,DEN-CP v2,17807,15246,,,tb=cold
+a123,a123|A123-008|lopo=US06,DEN-CP v2,22378,18994,,,tb=hot
+a123,a123|A123-008|lopo=US06,DEN-CP v2,43207,37023,,,tb=mild
+a123,a123|A123-008|lopo=US06,DEN-CP v2,10852,9324,,,"sreg=(-1.0, 0.1]"
+a123,a123|A123-008|lopo=US06,DEN-CP v2,21026,18308,,,"sreg=(0.1, 0.3]"
+a123,a123|A123-008|lopo=US06,DEN-CP v2,34558,29141,,,"sreg=(0.3, 0.7]"
+a123,a123|A123-008|lopo=US06,DEN-CP v2,11686,10083,,,"sreg=(0.7, 0.9]"
+a123,a123|A123-008|lopo=US06,DEN-CP v2,5270,4407,,,"sreg=(0.9, 2.0]"
+a123,a123|A123-008|lopo=US06,DEN-CP v2,53440,45306,,,fam=anchor
+a123,a123|A123-008|lopo=US06,DEN-CP v2,29952,25957,,,fam=wake
+a123,a123|A123-008|lopo=US06,Guarded v2 (exploratory),83392,78203,13239.225263389308,11110.760148939391,
+a123,a123|A123-008|lopo=US06,Guarded v2 (exploratory),17807,15591,,,tb=cold
+a123,a123|A123-008|lopo=US06,Guarded v2 (exploratory),22378,21153,,,tb=hot
+a123,a123|A123-008|lopo=US06,Guarded v2 (exploratory),43207,41459,,,tb=mild
+a123,a123|A123-008|lopo=US06,Guarded v2 (exploratory),10852,10069,,,"sreg=(-1.0, 0.1]"
+a123,a123|A123-008|lopo=US06,Guarded v2 (exploratory),21026,19728,,,"sreg=(0.1, 0.3]"
+a123,a123|A123-008|lopo=US06,Guarded v2 (exploratory),34558,32264,,,"sreg=(0.3, 0.7]"
+a123,a123|A123-008|lopo=US06,Guarded v2 (exploratory),11686,10925,,,"sreg=(0.7, 0.9]"
+a123,a123|A123-008|lopo=US06,Guarded v2 (exploratory),5270,5217,,,"sreg=(0.9, 2.0]"
+a123,a123|A123-008|lopo=US06,Guarded v2 (exploratory),53440,51089,,,fam=anchor
+a123,a123|A123-008|lopo=US06,Guarded v2 (exploratory),29952,27114,,,fam=wake
+a123,a123|A123-008|lopo=FUDS,SCP,89151,81845,20915.673850608895,9494.242801400855,
+a123,a123|A123-008|lopo=FUDS,SCP,19815,13723,,,tb=cold
+a123,a123|A123-008|lopo=FUDS,SCP,23732,23419,,,tb=hot
+a123,a123|A123-008|lopo=FUDS,SCP,45604,44703,,,tb=mild
+a123,a123|A123-008|lopo=FUDS,SCP,10947,9717,,,"sreg=(-1.0, 0.1]"
+a123,a123|A123-008|lopo=FUDS,SCP,23659,22381,,,"sreg=(0.1, 0.3]"
+a123,a123|A123-008|lopo=FUDS,SCP,37327,33927,,,"sreg=(0.3, 0.7]"
+a123,a123|A123-008|lopo=FUDS,SCP,12738,11528,,,"sreg=(0.7, 0.9]"
+a123,a123|A123-008|lopo=FUDS,SCP,4480,4292,,,"sreg=(0.9, 2.0]"
+a123,a123|A123-008|lopo=FUDS,SCP,57140,52267,,,fam=anchor
+a123,a123|A123-008|lopo=FUDS,SCP,32011,29578,,,fam=wake
+a123,a123|A123-008|lopo=FUDS,DEN-CP v2,89151,82915,11450.056094249827,10440.806319483945,
+a123,a123|A123-008|lopo=FUDS,DEN-CP v2,19815,17774,,,tb=cold
+a123,a123|A123-008|lopo=FUDS,DEN-CP v2,23732,23462,,,tb=hot
+a123,a123|A123-008|lopo=FUDS,DEN-CP v2,45604,41679,,,tb=mild
+a123,a123|A123-008|lopo=FUDS,DEN-CP v2,10947,9748,,,"sreg=(-1.0, 0.1]"
+a123,a123|A123-008|lopo=FUDS,DEN-CP v2,23659,22469,,,"sreg=(0.1, 0.3]"
+a123,a123|A123-008|lopo=FUDS,DEN-CP v2,37327,34684,,,"sreg=(0.3, 0.7]"
+a123,a123|A123-008|lopo=FUDS,DEN-CP v2,12738,12031,,,"sreg=(0.7, 0.9]"
+a123,a123|A123-008|lopo=FUDS,DEN-CP v2,4480,3983,,,"sreg=(0.9, 2.0]"
+a123,a123|A123-008|lopo=FUDS,DEN-CP v2,57140,52565,,,fam=anchor
+a123,a123|A123-008|lopo=FUDS,DEN-CP v2,32011,30350,,,fam=wake
+a123,a123|A123-008|lopo=FUDS,Guarded v2 (exploratory),89151,86866,13555.79211795733,12851.879627179993,
+a123,a123|A123-008|lopo=FUDS,Guarded v2 (exploratory),19815,17937,,,tb=cold
+a123,a123|A123-008|lopo=FUDS,Guarded v2 (exploratory),23732,23634,,,tb=hot
+a123,a123|A123-008|lopo=FUDS,Guarded v2 (exploratory),45604,45295,,,tb=mild
+a123,a123|A123-008|lopo=FUDS,Guarded v2 (exploratory),10947,10395,,,"sreg=(-1.0, 0.1]"
+a123,a123|A123-008|lopo=FUDS,Guarded v2 (exploratory),23659,23439,,,"sreg=(0.1, 0.3]"
+a123,a123|A123-008|lopo=FUDS,Guarded v2 (exploratory),37327,36351,,,"sreg=(0.3, 0.7]"
+a123,a123|A123-008|lopo=FUDS,Guarded v2 (exploratory),12738,12322,,,"sreg=(0.7, 0.9]"
+a123,a123|A123-008|lopo=FUDS,Guarded v2 (exploratory),4480,4359,,,"sreg=(0.9, 2.0]"
+a123,a123|A123-008|lopo=FUDS,Guarded v2 (exploratory),57140,55722,,,fam=anchor
+a123,a123|A123-008|lopo=FUDS,Guarded v2 (exploratory),32011,31144,,,fam=wake
+um,um|None|lopo=DST,SCP,101879,92123,15663.977097052153,9840.915900271142,
+um,um|None|lopo=DST,SCP,34652,34332,,,tb=hot
+um,um|None|lopo=DST,SCP,67227,57791,,,tb=mild
+um,um|None|lopo=DST,SCP,13218,9048,,,"sreg=(-1.0, 0.1]"
+um,um|None|lopo=DST,SCP,26060,21453,,,"sreg=(0.1, 0.3]"
+um,um|None|lopo=DST,SCP,41717,40738,,,"sreg=(0.3, 0.7]"
+um,um|None|lopo=DST,SCP,14224,14224,,,"sreg=(0.7, 0.9]"
+um,um|None|lopo=DST,SCP,6660,6660,,,"sreg=(0.9, 2.0]"
+um,um|None|lopo=DST,SCP,65300,61004,,,fam=anchor
+um,um|None|lopo=DST,SCP,36579,31119,,,fam=wake
+um,um|None|lopo=DST,DEN-CP v2,101879,92953,8625.526752682825,7659.993028316734,
+um,um|None|lopo=DST,DEN-CP v2,34652,31322,,,tb=hot
+um,um|None|lopo=DST,DEN-CP v2,67227,61631,,,tb=mild
+um,um|None|lopo=DST,DEN-CP v2,13218,12092,,,"sreg=(-1.0, 0.1]"
+um,um|None|lopo=DST,DEN-CP v2,26060,24166,,,"sreg=(0.1, 0.3]"
+um,um|None|lopo=DST,DEN-CP v2,41717,36860,,,"sreg=(0.3, 0.7]"
+um,um|None|lopo=DST,DEN-CP v2,14224,13378,,,"sreg=(0.7, 0.9]"
+um,um|None|lopo=DST,DEN-CP v2,6660,6457,,,"sreg=(0.9, 2.0]"
+um,um|None|lopo=DST,DEN-CP v2,65300,59575,,,fam=anchor
+um,um|None|lopo=DST,DEN-CP v2,36579,33378,,,fam=wake
+um,um|None|lopo=DST,Guarded v2 (exploratory),101879,100879,11444.97308692148,11353.468558821221,
+um,um|None|lopo=DST,Guarded v2 (exploratory),34652,34599,,,tb=hot
+um,um|None|lopo=DST,Guarded v2 (exploratory),67227,66280,,,tb=mild
+um,um|None|lopo=DST,Guarded v2 (exploratory),13218,12430,,,"sreg=(-1.0, 0.1]"
+um,um|None|lopo=DST,Guarded v2 (exploratory),26060,25909,,,"sreg=(0.1, 0.3]"
+um,um|None|lopo=DST,Guarded v2 (exploratory),41717,41656,,,"sreg=(0.3, 0.7]"
+um,um|None|lopo=DST,Guarded v2 (exploratory),14224,14224,,,"sreg=(0.7, 0.9]"
+um,um|None|lopo=DST,Guarded v2 (exploratory),6660,6660,,,"sreg=(0.9, 2.0]"
+um,um|None|lopo=DST,Guarded v2 (exploratory),65300,64784,,,fam=anchor
+um,um|None|lopo=DST,Guarded v2 (exploratory),36579,36095,,,fam=wake
+um,um|None|lopo=FUDS,SCP,81566,70910,15194.150342873869,7570.203383872295,
+um,um|None|lopo=FUDS,SCP,27768,27711,,,tb=hot
+um,um|None|lopo=FUDS,SCP,53798,43199,,,tb=mild
+um,um|None|lopo=FUDS,SCP,10860,7083,,,"sreg=(-1.0, 0.1]"
+um,um|None|lopo=FUDS,SCP,20611,15813,,,"sreg=(0.1, 0.3]"
+um,um|None|lopo=FUDS,SCP,33681,31600,,,"sreg=(0.3, 0.7]"
+um,um|None|lopo=FUDS,SCP,10794,10794,,,"sreg=(0.7, 0.9]"
+um,um|None|lopo=FUDS,SCP,5620,5620,,,"sreg=(0.9, 2.0]"
+um,um|None|lopo=FUDS,SCP,52280,47707,,,fam=anchor
+um,um|None|lopo=FUDS,SCP,29286,23203,,,fam=wake
+um,um|None|lopo=FUDS,DEN-CP v2,81566,71812,7580.247005530441,5955.329804437553,
+um,um|None|lopo=FUDS,DEN-CP v2,27768,25519,,,tb=hot
+um,um|None|lopo=FUDS,DEN-CP v2,53798,46293,,,tb=mild
+um,um|None|lopo=FUDS,DEN-CP v2,10860,8505,,,"sreg=(-1.0, 0.1]"
+um,um|None|lopo=FUDS,DEN-CP v2,20611,17919,,,"sreg=(0.1, 0.3]"
+um,um|None|lopo=FUDS,DEN-CP v2,33681,29772,,,"sreg=(0.3, 0.7]"
+um,um|None|lopo=FUDS,DEN-CP v2,10794,10523,,,"sreg=(0.7, 0.9]"
+um,um|None|lopo=FUDS,DEN-CP v2,5620,5093,,,"sreg=(0.9, 2.0]"
+um,um|None|lopo=FUDS,DEN-CP v2,52280,46187,,,fam=anchor
+um,um|None|lopo=FUDS,DEN-CP v2,29286,25625,,,fam=wake
+um,um|None|lopo=FUDS,Guarded v2 (exploratory),81566,76928,9975.490321382786,8705.09060887065,
+um,um|None|lopo=FUDS,Guarded v2 (exploratory),27768,27711,,,tb=hot
+um,um|None|lopo=FUDS,Guarded v2 (exploratory),53798,49217,,,tb=mild
+um,um|None|lopo=FUDS,Guarded v2 (exploratory),10860,8687,,,"sreg=(-1.0, 0.1]"
+um,um|None|lopo=FUDS,Guarded v2 (exploratory),20611,18495,,,"sreg=(0.1, 0.3]"
+um,um|None|lopo=FUDS,Guarded v2 (exploratory),33681,33332,,,"sreg=(0.3, 0.7]"
+um,um|None|lopo=FUDS,Guarded v2 (exploratory),10794,10794,,,"sreg=(0.7, 0.9]"
+um,um|None|lopo=FUDS,Guarded v2 (exploratory),5620,5620,,,"sreg=(0.9, 2.0]"
+um,um|None|lopo=FUDS,Guarded v2 (exploratory),52280,50062,,,fam=anchor
+um,um|None|lopo=FUDS,Guarded v2 (exploratory),29286,26866,,,fam=wake
+um,um|None|lopo=UDDS,SCP,99595,89366,14391.50374310125,9702.088064773627,
+um,um|None|lopo=UDDS,SCP,33837,33657,,,tb=hot
+um,um|None|lopo=UDDS,SCP,65758,55709,,,tb=mild
+um,um|None|lopo=UDDS,SCP,12615,8143,,,"sreg=(-1.0, 0.1]"
+um,um|None|lopo=UDDS,SCP,25460,20189,,,"sreg=(0.1, 0.3]"
+um,um|None|lopo=UDDS,SCP,41346,40860,,,"sreg=(0.3, 0.7]"
+um,um|None|lopo=UDDS,SCP,14104,14104,,,"sreg=(0.7, 0.9]"
+um,um|None|lopo=UDDS,SCP,6070,6070,,,"sreg=(0.9, 2.0]"
+um,um|None|lopo=UDDS,SCP,63840,59413,,,fam=anchor
+um,um|None|lopo=UDDS,SCP,35755,29953,,,fam=wake
+um,um|None|lopo=UDDS,DEN-CP v2,99595,90026,8304.949266955804,7381.2072030823565,
+um,um|None|lopo=UDDS,DEN-CP v2,33837,29822,,,tb=hot
+um,um|None|lopo=UDDS,DEN-CP v2,65758,60204,,,tb=mild
+um,um|None|lopo=UDDS,DEN-CP v2,12615,11515,,,"sreg=(-1.0, 0.1]"
+um,um|None|lopo=UDDS,DEN-CP v2,25460,22818,,,"sreg=(0.1, 0.3]"
+um,um|None|lopo=UDDS,DEN-CP v2,41346,36444,,,"sreg=(0.3, 0.7]"
+um,um|None|lopo=UDDS,DEN-CP v2,14104,13344,,,"sreg=(0.7, 0.9]"
+um,um|None|lopo=UDDS,DEN-CP v2,6070,5905,,,"sreg=(0.9, 2.0]"
+um,um|None|lopo=UDDS,DEN-CP v2,63840,57510,,,fam=anchor
+um,um|None|lopo=UDDS,DEN-CP v2,35755,32516,,,fam=wake
+um,um|None|lopo=UDDS,Guarded v2 (exploratory),99595,98691,11256.699150688248,11219.195643736151,
+um,um|None|lopo=UDDS,Guarded v2 (exploratory),33837,33657,,,tb=hot
+um,um|None|lopo=UDDS,Guarded v2 (exploratory),65758,65034,,,tb=mild
+um,um|None|lopo=UDDS,Guarded v2 (exploratory),12615,11997,,,"sreg=(-1.0, 0.1]"
+um,um|None|lopo=UDDS,Guarded v2 (exploratory),25460,25189,,,"sreg=(0.1, 0.3]"
+um,um|None|lopo=UDDS,Guarded v2 (exploratory),41346,41331,,,"sreg=(0.3, 0.7]"
+um,um|None|lopo=UDDS,Guarded v2 (exploratory),14104,14104,,,"sreg=(0.7, 0.9]"
+um,um|None|lopo=UDDS,Guarded v2 (exploratory),6070,6070,,,"sreg=(0.9, 2.0]"
+um,um|None|lopo=UDDS,Guarded v2 (exploratory),63840,63500,,,fam=anchor
+um,um|None|lopo=UDDS,Guarded v2 (exploratory),35755,35191,,,fam=wake
+um,um|None|lopo=WLTS,SCP,101749,90943,15777.737352235796,9655.127329236264,
+um,um|None|lopo=WLTS,SCP,34399,33798,,,tb=hot
+um,um|None|lopo=WLTS,SCP,67350,57145,,,tb=mild
+um,um|None|lopo=WLTS,SCP,13094,8178,,,"sreg=(-1.0, 0.1]"
+um,um|None|lopo=WLTS,SCP,26279,21129,,,"sreg=(0.1, 0.3]"
+um,um|None|lopo=WLTS,SCP,41670,41007,,,"sreg=(0.3, 0.7]"
+um,um|None|lopo=WLTS,SCP,14486,14469,,,"sreg=(0.7, 0.9]"
+um,um|None|lopo=WLTS,SCP,6220,6160,,,"sreg=(0.9, 2.0]"
+um,um|None|lopo=WLTS,SCP,65220,59999,,,fam=anchor
+um,um|None|lopo=WLTS,SCP,36529,30944,,,fam=wake
+um,um|None|lopo=WLTS,DEN-CP v2,101749,89620,8882.507415505657,7619.283716640331,
+um,um|None|lopo=WLTS,DEN-CP v2,34399,28935,,,tb=hot
+um,um|None|lopo=WLTS,DEN-CP v2,67350,60685,,,tb=mild
+um,um|None|lopo=WLTS,DEN-CP v2,13094,11734,,,"sreg=(-1.0, 0.1]"
+um,um|None|lopo=WLTS,DEN-CP v2,26279,22785,,,"sreg=(0.1, 0.3]"
+um,um|None|lopo=WLTS,DEN-CP v2,41670,36266,,,"sreg=(0.3, 0.7]"
+um,um|None|lopo=WLTS,DEN-CP v2,14486,13592,,,"sreg=(0.7, 0.9]"
+um,um|None|lopo=WLTS,DEN-CP v2,6220,5243,,,"sreg=(0.9, 2.0]"
+um,um|None|lopo=WLTS,DEN-CP v2,65220,57308,,,fam=anchor
+um,um|None|lopo=WLTS,DEN-CP v2,36529,32312,,,fam=wake
+um,um|None|lopo=WLTS,Guarded v2 (exploratory),101749,99614,11454.792394005312,11205.275150577942,
+um,um|None|lopo=WLTS,Guarded v2 (exploratory),34399,34113,,,tb=hot
+um,um|None|lopo=WLTS,Guarded v2 (exploratory),67350,65501,,,tb=mild
+um,um|None|lopo=WLTS,Guarded v2 (exploratory),13094,12089,,,"sreg=(-1.0, 0.1]"
+um,um|None|lopo=WLTS,Guarded v2 (exploratory),26279,25310,,,"sreg=(0.1, 0.3]"
+um,um|None|lopo=WLTS,Guarded v2 (exploratory),41670,41586,,,"sreg=(0.3, 0.7]"
+um,um|None|lopo=WLTS,Guarded v2 (exploratory),14486,14469,,,"sreg=(0.7, 0.9]"
+um,um|None|lopo=WLTS,Guarded v2 (exploratory),6220,6160,,,"sreg=(0.9, 2.0]"
+um,um|None|lopo=WLTS,Guarded v2 (exploratory),65220,64178,,,fam=anchor
+um,um|None|lopo=WLTS,Guarded v2 (exploratory),36529,35436,,,fam=wake
+um,um|None|lopo=US06,SCP,65436,59414,11453.800062601596,6289.978200400824,
+um,um|None|lopo=US06,SCP,22172,22057,,,tb=hot
+um,um|None|lopo=US06,SCP,43264,37357,,,tb=mild
+um,um|None|lopo=US06,SCP,8362,5630,,,"sreg=(-1.0, 0.1]"
+um,um|None|lopo=US06,SCP,16780,13666,,,"sreg=(0.1, 0.3]"
+um,um|None|lopo=US06,SCP,26850,26674,,,"sreg=(0.3, 0.7]"
+um,um|None|lopo=US06,SCP,9244,9244,,,"sreg=(0.7, 0.9]"
+um,um|None|lopo=US06,SCP,4200,4200,,,"sreg=(0.9, 2.0]"
+um,um|None|lopo=US06,SCP,41940,39181,,,fam=anchor
+um,um|None|lopo=US06,SCP,23496,20233,,,fam=wake
+um,um|None|lopo=US06,DEN-CP v2,65436,59903,5290.365855231846,4517.134022313506,
+um,um|None|lopo=US06,DEN-CP v2,22172,20859,,,tb=hot
+um,um|None|lopo=US06,DEN-CP v2,43264,39044,,,tb=mild
+um,um|None|lopo=US06,DEN-CP v2,8362,7002,,,"sreg=(-1.0, 0.1]"
+um,um|None|lopo=US06,DEN-CP v2,16780,15820,,,"sreg=(0.1, 0.3]"
+um,um|None|lopo=US06,DEN-CP v2,26850,24579,,,"sreg=(0.3, 0.7]"
+um,um|None|lopo=US06,DEN-CP v2,9244,8761,,,"sreg=(0.7, 0.9]"
+um,um|None|lopo=US06,DEN-CP v2,4200,3741,,,"sreg=(0.9, 2.0]"
+um,um|None|lopo=US06,DEN-CP v2,41940,38821,,,fam=anchor
+um,um|None|lopo=US06,DEN-CP v2,23496,21082,,,fam=wake
+um,um|None|lopo=US06,Guarded v2 (exploratory),65436,63485,7521.3517116475705,7056.455839750553,
+um,um|None|lopo=US06,Guarded v2 (exploratory),22172,22142,,,tb=hot
+um,um|None|lopo=US06,Guarded v2 (exploratory),43264,41343,,,tb=mild
+um,um|None|lopo=US06,Guarded v2 (exploratory),8362,7159,,,"sreg=(-1.0, 0.1]"
+um,um|None|lopo=US06,Guarded v2 (exploratory),16780,16032,,,"sreg=(0.1, 0.3]"
+um,um|None|lopo=US06,Guarded v2 (exploratory),26850,26850,,,"sreg=(0.3, 0.7]"
+um,um|None|lopo=US06,Guarded v2 (exploratory),9244,9244,,,"sreg=(0.7, 0.9]"
+um,um|None|lopo=US06,Guarded v2 (exploratory),4200,4200,,,"sreg=(0.9, 2.0]"
+um,um|None|lopo=US06,Guarded v2 (exploratory),41940,40959,,,fam=anchor
+um,um|None|lopo=US06,Guarded v2 (exploratory),23496,22526,,,fam=wake
+hg2,hg2|None|lopo=UDDS,SCP,126962,110976,28496.925412603196,14613.661459593866,
+hg2,hg2|None|lopo=UDDS,SCP,53996,44308,,,tb=cold
+hg2,hg2|None|lopo=UDDS,SCP,24807,18509,,,tb=hot
+hg2,hg2|None|lopo=UDDS,SCP,48159,48159,,,tb=mild
+hg2,hg2|None|lopo=UDDS,SCP,15394,8597,,,"sreg=(-1.0, 0.1]"
+hg2,hg2|None|lopo=UDDS,SCP,30523,25119,,,"sreg=(0.1, 0.3]"
+hg2,hg2|None|lopo=UDDS,SCP,54105,50320,,,"sreg=(0.3, 0.7]"
+hg2,hg2|None|lopo=UDDS,SCP,18980,18980,,,"sreg=(0.7, 0.9]"
+hg2,hg2|None|lopo=UDDS,SCP,7960,7960,,,"sreg=(0.9, 2.0]"
+hg2,hg2|None|lopo=UDDS,SCP,81380,73111,,,fam=anchor
+hg2,hg2|None|lopo=UDDS,SCP,45582,37865,,,fam=wake
+hg2,hg2|None|lopo=UDDS,DEN-CP v2,126962,116847,17104.00641696081,12717.780291476542,
+hg2,hg2|None|lopo=UDDS,DEN-CP v2,53996,48003,,,tb=cold
+hg2,hg2|None|lopo=UDDS,DEN-CP v2,24807,21076,,,tb=hot
+hg2,hg2|None|lopo=UDDS,DEN-CP v2,48159,47768,,,tb=mild
+hg2,hg2|None|lopo=UDDS,DEN-CP v2,15394,12891,,,"sreg=(-1.0, 0.1]"
+hg2,hg2|None|lopo=UDDS,DEN-CP v2,30523,26631,,,"sreg=(0.1, 0.3]"
+hg2,hg2|None|lopo=UDDS,DEN-CP v2,54105,51297,,,"sreg=(0.3, 0.7]"
+hg2,hg2|None|lopo=UDDS,DEN-CP v2,18980,18912,,,"sreg=(0.7, 0.9]"
+hg2,hg2|None|lopo=UDDS,DEN-CP v2,7960,7116,,,"sreg=(0.9, 2.0]"
+hg2,hg2|None|lopo=UDDS,DEN-CP v2,81380,75684,,,fam=anchor
+hg2,hg2|None|lopo=UDDS,DEN-CP v2,45582,41163,,,fam=wake
+hg2,hg2|None|lopo=UDDS,Guarded v2 (exploratory),126962,120321,21706.5088728173,17825.59292481655,
+hg2,hg2|None|lopo=UDDS,Guarded v2 (exploratory),53996,48615,,,tb=cold
+hg2,hg2|None|lopo=UDDS,Guarded v2 (exploratory),24807,23547,,,tb=hot
+hg2,hg2|None|lopo=UDDS,Guarded v2 (exploratory),48159,48159,,,tb=mild
+hg2,hg2|None|lopo=UDDS,Guarded v2 (exploratory),15394,13203,,,"sreg=(-1.0, 0.1]"
+hg2,hg2|None|lopo=UDDS,Guarded v2 (exploratory),30523,27821,,,"sreg=(0.1, 0.3]"
+hg2,hg2|None|lopo=UDDS,Guarded v2 (exploratory),54105,52357,,,"sreg=(0.3, 0.7]"
+hg2,hg2|None|lopo=UDDS,Guarded v2 (exploratory),18980,18980,,,"sreg=(0.7, 0.9]"
+hg2,hg2|None|lopo=UDDS,Guarded v2 (exploratory),7960,7960,,,"sreg=(0.9, 2.0]"
+hg2,hg2|None|lopo=UDDS,Guarded v2 (exploratory),81380,77930,,,fam=anchor
+hg2,hg2|None|lopo=UDDS,Guarded v2 (exploratory),45582,42391,,,fam=wake
+hg2,hg2|None|lopo=HWFET,SCP,37935,31337,6596.489123238274,4275.270192786677,
+hg2,hg2|None|lopo=HWFET,SCP,19985,15412,,,tb=cold
+hg2,hg2|None|lopo=HWFET,SCP,8736,6722,,,tb=hot
+hg2,hg2|None|lopo=HWFET,SCP,9214,9203,,,tb=mild
+hg2,hg2|None|lopo=HWFET,SCP,8512,5548,,,"sreg=(-1.0, 0.1]"
+hg2,hg2|None|lopo=HWFET,SCP,7841,5129,,,"sreg=(0.1, 0.3]"
+hg2,hg2|None|lopo=HWFET,SCP,13294,12372,,,"sreg=(0.3, 0.7]"
+hg2,hg2|None|lopo=HWFET,SCP,5052,5052,,,"sreg=(0.7, 0.9]"
+hg2,hg2|None|lopo=HWFET,SCP,3236,3236,,,"sreg=(0.9, 2.0]"
+hg2,hg2|None|lopo=HWFET,SCP,24310,21001,,,fam=anchor
+hg2,hg2|None|lopo=HWFET,SCP,13625,10336,,,fam=wake
+hg2,hg2|None|lopo=HWFET,DEN-CP v2,37935,25382,6324.442947954763,3731.1986402856096,
+hg2,hg2|None|lopo=HWFET,DEN-CP v2,19985,13391,,,tb=cold
+hg2,hg2|None|lopo=HWFET,DEN-CP v2,8736,7456,,,tb=hot
+hg2,hg2|None|lopo=HWFET,DEN-CP v2,9214,4535,,,tb=mild
+hg2,hg2|None|lopo=HWFET,DEN-CP v2,8512,5661,,,"sreg=(-1.0, 0.1]"
+hg2,hg2|None|lopo=HWFET,DEN-CP v2,7841,5138,,,"sreg=(0.1, 0.3]"
+hg2,hg2|None|lopo=HWFET,DEN-CP v2,13294,8723,,,"sreg=(0.3, 0.7]"
+hg2,hg2|None|lopo=HWFET,DEN-CP v2,5052,3156,,,"sreg=(0.7, 0.9]"
+hg2,hg2|None|lopo=HWFET,DEN-CP v2,3236,2704,,,"sreg=(0.9, 2.0]"
+hg2,hg2|None|lopo=HWFET,DEN-CP v2,24310,16078,,,fam=anchor
+hg2,hg2|None|lopo=HWFET,DEN-CP v2,13625,9304,,,fam=wake
+hg2,hg2|None|lopo=HWFET,Guarded v2 (exploratory),37935,34370,6045.462404184178,5076.638087108958,
+hg2,hg2|None|lopo=HWFET,Guarded v2 (exploratory),19985,17711,,,tb=cold
+hg2,hg2|None|lopo=HWFET,Guarded v2 (exploratory),8736,7456,,,tb=hot
+hg2,hg2|None|lopo=HWFET,Guarded v2 (exploratory),9214,9203,,,tb=mild
+hg2,hg2|None|lopo=HWFET,Guarded v2 (exploratory),8512,7014,,,"sreg=(-1.0, 0.1]"
+hg2,hg2|None|lopo=HWFET,Guarded v2 (exploratory),7841,6057,,,"sreg=(0.1, 0.3]"
+hg2,hg2|None|lopo=HWFET,Guarded v2 (exploratory),13294,13011,,,"sreg=(0.3, 0.7]"
+hg2,hg2|None|lopo=HWFET,Guarded v2 (exploratory),5052,5052,,,"sreg=(0.7, 0.9]"
+hg2,hg2|None|lopo=HWFET,Guarded v2 (exploratory),3236,3236,,,"sreg=(0.9, 2.0]"
+hg2,hg2|None|lopo=HWFET,Guarded v2 (exploratory),24310,22533,,,fam=anchor
+hg2,hg2|None|lopo=HWFET,Guarded v2 (exploratory),13625,11837,,,fam=wake
+hg2,hg2|None|lopo=LA92,SCP,77495,68191,14085.969052142518,9041.707194733339,
+hg2,hg2|None|lopo=LA92,SCP,32215,26726,,,tb=cold
+hg2,hg2|None|lopo=LA92,SCP,15402,11587,,,tb=hot
+hg2,hg2|None|lopo=LA92,SCP,29878,29878,,,tb=mild
+hg2,hg2|None|lopo=LA92,SCP,13242,8028,,,"sreg=(-1.0, 0.1]"
+hg2,hg2|None|lopo=LA92,SCP,17575,14755,,,"sreg=(0.1, 0.3]"
+hg2,hg2|None|lopo=LA92,SCP,30024,28754,,,"sreg=(0.3, 0.7]"
+hg2,hg2|None|lopo=LA92,SCP,12004,12004,,,"sreg=(0.7, 0.9]"
+hg2,hg2|None|lopo=LA92,SCP,4650,4650,,,"sreg=(0.9, 2.0]"
+hg2,hg2|None|lopo=LA92,SCP,49670,45010,,,fam=anchor
+hg2,hg2|None|lopo=LA92,SCP,27825,23181,,,fam=wake
+hg2,hg2|None|lopo=LA92,DEN-CP v2,77495,69349,8814.216351438568,7732.878336935966,
+hg2,hg2|None|lopo=LA92,DEN-CP v2,32215,30364,,,tb=cold
+hg2,hg2|None|lopo=LA92,DEN-CP v2,15402,13574,,,tb=hot
+hg2,hg2|None|lopo=LA92,DEN-CP v2,29878,25411,,,tb=mild
+hg2,hg2|None|lopo=LA92,DEN-CP v2,13242,10374,,,"sreg=(-1.0, 0.1]"
+hg2,hg2|None|lopo=LA92,DEN-CP v2,17575,17179,,,"sreg=(0.1, 0.3]"
+hg2,hg2|None|lopo=LA92,DEN-CP v2,30024,28253,,,"sreg=(0.3, 0.7]"
+hg2,hg2|None|lopo=LA92,DEN-CP v2,12004,10123,,,"sreg=(0.7, 0.9]"
+hg2,hg2|None|lopo=LA92,DEN-CP v2,4650,3420,,,"sreg=(0.9, 2.0]"
+hg2,hg2|None|lopo=LA92,DEN-CP v2,49670,44014,,,fam=anchor
+hg2,hg2|None|lopo=LA92,DEN-CP v2,27825,25335,,,fam=wake
+hg2,hg2|None|lopo=LA92,Guarded v2 (exploratory),77495,75297,11457.231439764977,11013.99584957465,
+hg2,hg2|None|lopo=LA92,Guarded v2 (exploratory),32215,31577,,,tb=cold
+hg2,hg2|None|lopo=LA92,Guarded v2 (exploratory),15402,13842,,,tb=hot
+hg2,hg2|None|lopo=LA92,Guarded v2 (exploratory),29878,29878,,,tb=mild
+hg2,hg2|None|lopo=LA92,Guarded v2 (exploratory),13242,11249,,,"sreg=(-1.0, 0.1]"
+hg2,hg2|None|lopo=LA92,Guarded v2 (exploratory),17575,17411,,,"sreg=(0.1, 0.3]"
+hg2,hg2|None|lopo=LA92,Guarded v2 (exploratory),30024,29983,,,"sreg=(0.3, 0.7]"
+hg2,hg2|None|lopo=LA92,Guarded v2 (exploratory),12004,12004,,,"sreg=(0.7, 0.9]"
+hg2,hg2|None|lopo=LA92,Guarded v2 (exploratory),4650,4650,,,"sreg=(0.9, 2.0]"
+hg2,hg2|None|lopo=LA92,Guarded v2 (exploratory),49670,48546,,,fam=anchor
+hg2,hg2|None|lopo=LA92,Guarded v2 (exploratory),27825,26751,,,fam=wake
+hg2,hg2|None|lopo=US06,SCP,33169,28157,6265.512604358403,3843.6894360598794,
+hg2,hg2|None|lopo=US06,SCP,14602,10870,,,tb=cold
+hg2,hg2|None|lopo=US06,SCP,6240,5000,,,tb=hot
+hg2,hg2|None|lopo=US06,SCP,12327,12287,,,tb=mild
+hg2,hg2|None|lopo=US06,SCP,8948,6377,,,"sreg=(-1.0, 0.1]"
+hg2,hg2|None|lopo=US06,SCP,6771,4798,,,"sreg=(0.1, 0.3]"
+hg2,hg2|None|lopo=US06,SCP,11414,10946,,,"sreg=(0.3, 0.7]"
+hg2,hg2|None|lopo=US06,SCP,4256,4256,,,"sreg=(0.7, 0.9]"
+hg2,hg2|None|lopo=US06,SCP,1780,1780,,,"sreg=(0.9, 2.0]"
+hg2,hg2|None|lopo=US06,SCP,21260,18926,,,fam=anchor
+hg2,hg2|None|lopo=US06,SCP,11909,9231,,,fam=wake
+hg2,hg2|None|lopo=US06,DEN-CP v2,33169,25023,4888.60832254444,3089.7676851461492,
+hg2,hg2|None|lopo=US06,DEN-CP v2,14602,11423,,,tb=cold
+hg2,hg2|None|lopo=US06,DEN-CP v2,6240,5000,,,tb=hot
+hg2,hg2|None|lopo=US06,DEN-CP v2,12327,8600,,,tb=mild
+hg2,hg2|None|lopo=US06,DEN-CP v2,8948,4863,,,"sreg=(-1.0, 0.1]"
+hg2,hg2|None|lopo=US06,DEN-CP v2,6771,4723,,,"sreg=(0.1, 0.3]"
+hg2,hg2|None|lopo=US06,DEN-CP v2,11414,9436,,,"sreg=(0.3, 0.7]"
+hg2,hg2|None|lopo=US06,DEN-CP v2,4256,4221,,,"sreg=(0.7, 0.9]"
+hg2,hg2|None|lopo=US06,DEN-CP v2,1780,1780,,,"sreg=(0.9, 2.0]"
+hg2,hg2|None|lopo=US06,DEN-CP v2,21260,17118,,,fam=anchor
+hg2,hg2|None|lopo=US06,DEN-CP v2,11909,7905,,,fam=wake
+hg2,hg2|None|lopo=US06,Guarded v2 (exploratory),33169,30427,5233.823985724257,4537.5838557939205,
+hg2,hg2|None|lopo=US06,Guarded v2 (exploratory),14602,13140,,,tb=cold
+hg2,hg2|None|lopo=US06,Guarded v2 (exploratory),6240,5000,,,tb=hot
+hg2,hg2|None|lopo=US06,Guarded v2 (exploratory),12327,12287,,,tb=mild
+hg2,hg2|None|lopo=US06,Guarded v2 (exploratory),8948,7386,,,"sreg=(-1.0, 0.1]"
+hg2,hg2|None|lopo=US06,Guarded v2 (exploratory),6771,5754,,,"sreg=(0.1, 0.3]"
+hg2,hg2|None|lopo=US06,Guarded v2 (exploratory),11414,11251,,,"sreg=(0.3, 0.7]"
+hg2,hg2|None|lopo=US06,Guarded v2 (exploratory),4256,4256,,,"sreg=(0.7, 0.9]"
+hg2,hg2|None|lopo=US06,Guarded v2 (exploratory),1780,1780,,,"sreg=(0.9, 2.0]"
+hg2,hg2|None|lopo=US06,Guarded v2 (exploratory),21260,19978,,,fam=anchor
+hg2,hg2|None|lopo=US06,Guarded v2 (exploratory),11909,10449,,,fam=wake
+a26,A002_DYN_10_N15,SCP,58753,55077,10954.146177404566,10105.255533383614,
+a26,A002_DYN_10_N15,SCP,58753,55077,,,tb=cold
+a26,A002_DYN_10_N15,SCP,19643,18616,,,"sreg=(0.1, 0.3]"
+a26,A002_DYN_10_N15,SCP,32280,29631,,,"sreg=(0.3, 0.7]"
+a26,A002_DYN_10_N15,SCP,6140,6140,,,"sreg=(0.7, 0.9]"
+a26,A002_DYN_10_N15,SCP,690,690,,,"sreg=(0.9, 2.0]"
+a26,A002_DYN_10_N15,SCP,37660,34443,,,fam=anchor
+a26,A002_DYN_10_N15,SCP,21093,20634,,,fam=wake
+a26,A002_DYN_10_N15,DEN-CP v2,58753,55379,14348.119018132515,13348.852932537822,
+a26,A002_DYN_10_N15,DEN-CP v2,58753,55379,,,tb=cold
+a26,A002_DYN_10_N15,DEN-CP v2,19643,17170,,,"sreg=(0.1, 0.3]"
+a26,A002_DYN_10_N15,DEN-CP v2,32280,31451,,,"sreg=(0.3, 0.7]"
+a26,A002_DYN_10_N15,DEN-CP v2,6140,6140,,,"sreg=(0.7, 0.9]"
+a26,A002_DYN_10_N15,DEN-CP v2,690,618,,,"sreg=(0.9, 2.0]"
+a26,A002_DYN_10_N15,DEN-CP v2,37660,36411,,,fam=anchor
+a26,A002_DYN_10_N15,DEN-CP v2,21093,18968,,,fam=wake
+a26,A002_DYN_10_N15,Guarded v2 (exploratory),58753,58753,15286.733260297631,15286.733260297631,
+a26,A002_DYN_10_N15,Guarded v2 (exploratory),58753,58753,,,tb=cold
+a26,A002_DYN_10_N15,Guarded v2 (exploratory),19643,19643,,,"sreg=(0.1, 0.3]"
+a26,A002_DYN_10_N15,Guarded v2 (exploratory),32280,32280,,,"sreg=(0.3, 0.7]"
+a26,A002_DYN_10_N15,Guarded v2 (exploratory),6140,6140,,,"sreg=(0.7, 0.9]"
+a26,A002_DYN_10_N15,Guarded v2 (exploratory),690,690,,,"sreg=(0.9, 2.0]"
+a26,A002_DYN_10_N15,Guarded v2 (exploratory),37660,37660,,,fam=anchor
+a26,A002_DYN_10_N15,Guarded v2 (exploratory),21093,21093,,,fam=wake
+a26,A002_DYN_15_N05,SCP,58753,57052,10817.16745508343,10448.122745761073,
+a26,A002_DYN_15_N05,SCP,58753,57052,,,tb=cold
+a26,A002_DYN_15_N05,SCP,19626,19468,,,"sreg=(0.1, 0.3]"
+a26,A002_DYN_15_N05,SCP,32297,30754,,,"sreg=(0.3, 0.7]"
+a26,A002_DYN_15_N05,SCP,6140,6140,,,"sreg=(0.7, 0.9]"
+a26,A002_DYN_15_N05,SCP,690,690,,,"sreg=(0.9, 2.0]"
+a26,A002_DYN_15_N05,SCP,37660,35959,,,fam=anchor
+a26,A002_DYN_15_N05,SCP,21093,21093,,,fam=wake
+a26,A002_DYN_15_N05,DEN-CP v2,58753,50326,12710.643376971893,10657.287493905002,
+a26,A002_DYN_15_N05,DEN-CP v2,58753,50326,,,tb=cold
+a26,A002_DYN_15_N05,DEN-CP v2,19626,17712,,,"sreg=(0.1, 0.3]"
+a26,A002_DYN_15_N05,DEN-CP v2,32297,26351,,,"sreg=(0.3, 0.7]"
+a26,A002_DYN_15_N05,DEN-CP v2,6140,5652,,,"sreg=(0.7, 0.9]"
+a26,A002_DYN_15_N05,DEN-CP v2,690,611,,,"sreg=(0.9, 2.0]"
+a26,A002_DYN_15_N05,DEN-CP v2,37660,32133,,,fam=anchor
+a26,A002_DYN_15_N05,DEN-CP v2,21093,18193,,,fam=wake
+a26,A002_DYN_15_N05,Guarded v2 (exploratory),58753,57368,14222.898763769048,13949.683612391973,
+a26,A002_DYN_15_N05,Guarded v2 (exploratory),58753,57368,,,tb=cold
+a26,A002_DYN_15_N05,Guarded v2 (exploratory),19626,19588,,,"sreg=(0.1, 0.3]"
+a26,A002_DYN_15_N05,Guarded v2 (exploratory),32297,30950,,,"sreg=(0.3, 0.7]"
+a26,A002_DYN_15_N05,Guarded v2 (exploratory),6140,6140,,,"sreg=(0.7, 0.9]"
+a26,A002_DYN_15_N05,Guarded v2 (exploratory),690,690,,,"sreg=(0.9, 2.0]"
+a26,A002_DYN_15_N05,Guarded v2 (exploratory),37660,36275,,,fam=anchor
+a26,A002_DYN_15_N05,Guarded v2 (exploratory),21093,21093,,,fam=wake
+a26,A002_DYN_15_N15,SCP,58753,56125,11788.745406232723,10112.66640039085,
+a26,A002_DYN_15_N15,SCP,58753,56125,,,tb=cold
+a26,A002_DYN_15_N15,SCP,19390,18538,,,"sreg=(0.1, 0.3]"
+a26,A002_DYN_15_N15,SCP,32503,30727,,,"sreg=(0.3, 0.7]"
+a26,A002_DYN_15_N15,SCP,6170,6170,,,"sreg=(0.7, 0.9]"
+a26,A002_DYN_15_N15,SCP,690,690,,,"sreg=(0.9, 2.0]"
+a26,A002_DYN_15_N15,SCP,37660,35341,,,fam=anchor
+a26,A002_DYN_15_N15,SCP,21093,20784,,,fam=wake
+a26,A002_DYN_15_N15,DEN-CP v2,58753,54175,15091.61675772726,14151.32541373943,
+a26,A002_DYN_15_N15,DEN-CP v2,58753,54175,,,tb=cold
+a26,A002_DYN_15_N15,DEN-CP v2,19390,17343,,,"sreg=(0.1, 0.3]"
+a26,A002_DYN_15_N15,DEN-CP v2,32503,30020,,,"sreg=(0.3, 0.7]"
+a26,A002_DYN_15_N15,DEN-CP v2,6170,6168,,,"sreg=(0.7, 0.9]"
+a26,A002_DYN_15_N15,DEN-CP v2,690,644,,,"sreg=(0.9, 2.0]"
+a26,A002_DYN_15_N15,DEN-CP v2,37660,34587,,,fam=anchor
+a26,A002_DYN_15_N15,DEN-CP v2,21093,19588,,,fam=wake
+a26,A002_DYN_15_N15,Guarded v2 (exploratory),58753,57256,16278.39765927833,15971.366167287972,
+a26,A002_DYN_15_N15,Guarded v2 (exploratory),58753,57256,,,tb=cold
+a26,A002_DYN_15_N15,Guarded v2 (exploratory),19390,19368,,,"sreg=(0.1, 0.3]"
+a26,A002_DYN_15_N15,Guarded v2 (exploratory),32503,31028,,,"sreg=(0.3, 0.7]"
+a26,A002_DYN_15_N15,Guarded v2 (exploratory),6170,6170,,,"sreg=(0.7, 0.9]"
+a26,A002_DYN_15_N15,Guarded v2 (exploratory),690,690,,,"sreg=(0.9, 2.0]"
+a26,A002_DYN_15_N15,Guarded v2 (exploratory),37660,36163,,,fam=anchor
+a26,A002_DYN_15_N15,Guarded v2 (exploratory),21093,21093,,,fam=wake
+a26,A002_DYN_20_N15,SCP,58753,57461,10848.894311959193,10410.405738612604,
+a26,A002_DYN_20_N15,SCP,58753,57461,,,tb=cold
+a26,A002_DYN_20_N15,SCP,19543,19310,,,"sreg=(0.1, 0.3]"
+a26,A002_DYN_20_N15,SCP,32380,31321,,,"sreg=(0.3, 0.7]"
+a26,A002_DYN_20_N15,SCP,6140,6140,,,"sreg=(0.7, 0.9]"
+a26,A002_DYN_20_N15,SCP,690,690,,,"sreg=(0.9, 2.0]"
+a26,A002_DYN_20_N15,SCP,37660,36470,,,fam=anchor
+a26,A002_DYN_20_N15,SCP,21093,20991,,,fam=wake
+a26,A002_DYN_20_N15,DEN-CP v2,58753,55327,15225.975564931614,14514.715411901225,
+a26,A002_DYN_20_N15,DEN-CP v2,58753,55327,,,tb=cold
+a26,A002_DYN_20_N15,DEN-CP v2,19543,17929,,,"sreg=(0.1, 0.3]"
+a26,A002_DYN_20_N15,DEN-CP v2,32380,30568,,,"sreg=(0.3, 0.7]"
+a26,A002_DYN_20_N15,DEN-CP v2,6140,6140,,,"sreg=(0.7, 0.9]"
+a26,A002_DYN_20_N15,DEN-CP v2,690,690,,,"sreg=(0.9, 2.0]"
+a26,A002_DYN_20_N15,DEN-CP v2,37660,36894,,,fam=anchor
+a26,A002_DYN_20_N15,DEN-CP v2,21093,18433,,,fam=wake
+a26,A002_DYN_20_N15,Guarded v2 (exploratory),58753,58654,16419.13661214959,16416.97967593755,
+a26,A002_DYN_20_N15,Guarded v2 (exploratory),58753,58654,,,tb=cold
+a26,A002_DYN_20_N15,Guarded v2 (exploratory),19543,19543,,,"sreg=(0.1, 0.3]"
+a26,A002_DYN_20_N15,Guarded v2 (exploratory),32380,32281,,,"sreg=(0.3, 0.7]"
+a26,A002_DYN_20_N15,Guarded v2 (exploratory),6140,6140,,,"sreg=(0.7, 0.9]"
+a26,A002_DYN_20_N15,Guarded v2 (exploratory),690,690,,,"sreg=(0.9, 2.0]"
+a26,A002_DYN_20_N15,Guarded v2 (exploratory),37660,37660,,,fam=anchor
+a26,A002_DYN_20_N15,Guarded v2 (exploratory),21093,20994,,,fam=wake
+a26,A002_DYN_50_P25,SCP,62029,61269,11407.936287128854,11275.046580210304,
+a26,A002_DYN_50_P25,SCP,62029,61269,,,tb=mild
+a26,A002_DYN_50_P25,SCP,15760,15760,,,"sreg=(0.1, 0.3]"
+a26,A002_DYN_50_P25,SCP,33963,33203,,,"sreg=(0.3, 0.7]"
+a26,A002_DYN_50_P25,SCP,10046,10046,,,"sreg=(0.7, 0.9]"
+a26,A002_DYN_50_P25,SCP,2260,2260,,,"sreg=(0.9, 2.0]"
+a26,A002_DYN_50_P25,SCP,39760,39000,,,fam=anchor
+a26,A002_DYN_50_P25,SCP,22269,22269,,,fam=wake
+a26,A002_DYN_50_P25,DEN-CP v2,62029,61933,27329.0857658856,27320.700980557056,
+a26,A002_DYN_50_P25,DEN-CP v2,62029,61933,,,tb=mild
+a26,A002_DYN_50_P25,DEN-CP v2,15760,15760,,,"sreg=(0.1, 0.3]"
+a26,A002_DYN_50_P25,DEN-CP v2,33963,33963,,,"sreg=(0.3, 0.7]"
+a26,A002_DYN_50_P25,DEN-CP v2,10046,10046,,,"sreg=(0.7, 0.9]"
+a26,A002_DYN_50_P25,DEN-CP v2,2260,2164,,,"sreg=(0.9, 2.0]"
+a26,A002_DYN_50_P25,DEN-CP v2,39760,39664,,,fam=anchor
+a26,A002_DYN_50_P25,DEN-CP v2,22269,22269,,,fam=wake
+a26,A002_DYN_50_P25,Guarded v2 (exploratory),62029,62029,28280.20715813963,28280.20715813963,
+a26,A002_DYN_50_P25,Guarded v2 (exploratory),62029,62029,,,tb=mild
+a26,A002_DYN_50_P25,Guarded v2 (exploratory),15760,15760,,,"sreg=(0.1, 0.3]"
+a26,A002_DYN_50_P25,Guarded v2 (exploratory),33963,33963,,,"sreg=(0.3, 0.7]"
+a26,A002_DYN_50_P25,Guarded v2 (exploratory),10046,10046,,,"sreg=(0.7, 0.9]"
+a26,A002_DYN_50_P25,Guarded v2 (exploratory),2260,2260,,,"sreg=(0.9, 2.0]"
+a26,A002_DYN_50_P25,Guarded v2 (exploratory),39760,39760,,,fam=anchor
+a26,A002_DYN_50_P25,Guarded v2 (exploratory),22269,22269,,,fam=wake
+a26,A002_UDDS_P25,SCP,13000,13000,2247.5993575390953,2247.5993575390953,
+a26,A002_UDDS_P25,SCP,13000,13000,,,tb=mild
+a26,A002_UDDS_P25,SCP,4034,4034,,,"sreg=(0.1, 0.3]"
+a26,A002_UDDS_P25,SCP,7846,7846,,,"sreg=(0.3, 0.7]"
+a26,A002_UDDS_P25,SCP,720,720,,,"sreg=(0.7, 0.9]"
+a26,A002_UDDS_P25,SCP,400,400,,,"sreg=(0.9, 2.0]"
+a26,A002_UDDS_P25,SCP,8330,8330,,,fam=anchor
+a26,A002_UDDS_P25,SCP,4670,4670,,,fam=wake
+a26,A002_UDDS_P25,DEN-CP v2,13000,13000,3152.0439849805207,3152.0439849805207,
+a26,A002_UDDS_P25,DEN-CP v2,13000,13000,,,tb=mild
+a26,A002_UDDS_P25,DEN-CP v2,4034,4034,,,"sreg=(0.1, 0.3]"
+a26,A002_UDDS_P25,DEN-CP v2,7846,7846,,,"sreg=(0.3, 0.7]"
+a26,A002_UDDS_P25,DEN-CP v2,720,720,,,"sreg=(0.7, 0.9]"
+a26,A002_UDDS_P25,DEN-CP v2,400,400,,,"sreg=(0.9, 2.0]"
+a26,A002_UDDS_P25,DEN-CP v2,8330,8330,,,fam=anchor
+a26,A002_UDDS_P25,DEN-CP v2,4670,4670,,,fam=wake
+a26,A002_UDDS_P25,Guarded v2 (exploratory),13000,13000,3404.8954223130527,3404.8954223130527,
+a26,A002_UDDS_P25,Guarded v2 (exploratory),13000,13000,,,tb=mild
+a26,A002_UDDS_P25,Guarded v2 (exploratory),4034,4034,,,"sreg=(0.1, 0.3]"
+a26,A002_UDDS_P25,Guarded v2 (exploratory),7846,7846,,,"sreg=(0.3, 0.7]"
+a26,A002_UDDS_P25,Guarded v2 (exploratory),720,720,,,"sreg=(0.7, 0.9]"
+a26,A002_UDDS_P25,Guarded v2 (exploratory),400,400,,,"sreg=(0.9, 2.0]"
+a26,A002_UDDS_P25,Guarded v2 (exploratory),8330,8330,,,fam=anchor
+a26,A002_UDDS_P25,Guarded v2 (exploratory),4670,4670,,,fam=wake
+a26,A002_UDDS_P35,SCP,13027,13027,2127.648919725507,2127.648919725507,
+a26,A002_UDDS_P35,SCP,13027,13027,,,tb=mild
+a26,A002_UDDS_P35,SCP,2497,2497,,,"sreg=(-1.0, 0.1]"
+a26,A002_UDDS_P35,SCP,4295,4295,,,"sreg=(0.1, 0.3]"
+a26,A002_UDDS_P35,SCP,5115,5115,,,"sreg=(0.3, 0.7]"
+a26,A002_UDDS_P35,SCP,730,730,,,"sreg=(0.7, 0.9]"
+a26,A002_UDDS_P35,SCP,390,390,,,"sreg=(0.9, 2.0]"
+a26,A002_UDDS_P35,SCP,8350,8350,,,fam=anchor
+a26,A002_UDDS_P35,SCP,4677,4677,,,fam=wake
+a26,A002_UDDS_P35,DEN-CP v2,13027,10688,3104.796649812094,2507.066234101177,
+a26,A002_UDDS_P35,DEN-CP v2,13027,10688,,,tb=mild
+a26,A002_UDDS_P35,DEN-CP v2,2497,158,,,"sreg=(-1.0, 0.1]"
+a26,A002_UDDS_P35,DEN-CP v2,4295,4295,,,"sreg=(0.1, 0.3]"
+a26,A002_UDDS_P35,DEN-CP v2,5115,5115,,,"sreg=(0.3, 0.7]"
+a26,A002_UDDS_P35,DEN-CP v2,730,730,,,"sreg=(0.7, 0.9]"
+a26,A002_UDDS_P35,DEN-CP v2,390,390,,,"sreg=(0.9, 2.0]"
+a26,A002_UDDS_P35,DEN-CP v2,8350,7188,,,fam=anchor
+a26,A002_UDDS_P35,DEN-CP v2,4677,3500,,,fam=wake
+a26,A002_UDDS_P35,Guarded v2 (exploratory),13027,13027,2890.768325812436,2890.768325812436,
+a26,A002_UDDS_P35,Guarded v2 (exploratory),13027,13027,,,tb=mild
+a26,A002_UDDS_P35,Guarded v2 (exploratory),2497,2497,,,"sreg=(-1.0, 0.1]"
+a26,A002_UDDS_P35,Guarded v2 (exploratory),4295,4295,,,"sreg=(0.1, 0.3]"
+a26,A002_UDDS_P35,Guarded v2 (exploratory),5115,5115,,,"sreg=(0.3, 0.7]"
+a26,A002_UDDS_P35,Guarded v2 (exploratory),730,730,,,"sreg=(0.7, 0.9]"
+a26,A002_UDDS_P35,Guarded v2 (exploratory),390,390,,,"sreg=(0.9, 2.0]"
+a26,A002_UDDS_P35,Guarded v2 (exploratory),8350,8350,,,fam=anchor
+a26,A002_UDDS_P35,Guarded v2 (exploratory),4677,4677,,,fam=wake
+a26,A003_DYN_25_P25,SCP,73932,46418,57364.98318233414,9212.378015767375,
+a26,A003_DYN_25_P25,SCP,73932,46418,,,tb=mild
+a26,A003_DYN_25_P25,SCP,29878,29878,,,"sreg=(-1.0, 0.1]"
+a26,A003_DYN_25_P25,SCP,13007,9822,,,"sreg=(0.1, 0.3]"
+a26,A003_DYN_25_P25,SCP,22177,1193,,,"sreg=(0.3, 0.7]"
+a26,A003_DYN_25_P25,SCP,7930,4585,,,"sreg=(0.7, 0.9]"
+a26,A003_DYN_25_P25,SCP,940,940,,,"sreg=(0.9, 2.0]"
+a26,A003_DYN_25_P25,SCP,47390,25865,,,fam=anchor
+a26,A003_DYN_25_P25,SCP,26542,20553,,,fam=wake
+a26,A003_DYN_25_P25,DEN-CP v2,73932,18746,76371.30392314229,3374.824339863629,
+a26,A003_DYN_25_P25,DEN-CP v2,73932,18746,,,tb=mild
+a26,A003_DYN_25_P25,DEN-CP v2,29878,17285,,,"sreg=(-1.0, 0.1]"
+a26,A003_DYN_25_P25,DEN-CP v2,13007,16,,,"sreg=(0.1, 0.3]"
+a26,A003_DYN_25_P25,DEN-CP v2,22177,274,,,"sreg=(0.3, 0.7]"
+a26,A003_DYN_25_P25,DEN-CP v2,7930,841,,,"sreg=(0.7, 0.9]"
+a26,A003_DYN_25_P25,DEN-CP v2,940,330,,,"sreg=(0.9, 2.0]"
+a26,A003_DYN_25_P25,DEN-CP v2,47390,9828,,,fam=anchor
+a26,A003_DYN_25_P25,DEN-CP v2,26542,8918,,,fam=wake
+a26,A003_DYN_25_P25,Guarded v2 (exploratory),73932,46695,57292.22936217135,9225.368571601051,
+a26,A003_DYN_25_P25,Guarded v2 (exploratory),73932,46695,,,tb=mild
+a26,A003_DYN_25_P25,Guarded v2 (exploratory),29878,29878,,,"sreg=(-1.0, 0.1]"
+a26,A003_DYN_25_P25,Guarded v2 (exploratory),13007,9822,,,"sreg=(0.1, 0.3]"
+a26,A003_DYN_25_P25,Guarded v2 (exploratory),22177,1193,,,"sreg=(0.3, 0.7]"
+a26,A003_DYN_25_P25,Guarded v2 (exploratory),7930,4862,,,"sreg=(0.7, 0.9]"
+a26,A003_DYN_25_P25,Guarded v2 (exploratory),940,940,,,"sreg=(0.9, 2.0]"
+a26,A003_DYN_25_P25,Guarded v2 (exploratory),47390,26142,,,fam=anchor
+a26,A003_DYN_25_P25,Guarded v2 (exploratory),26542,20553,,,fam=wake
+st,profile_1,SCP,29328,29328,24253.27273125987,24253.27273125987,
+st,profile_1,SCP,29328,29328,,,tb=mild
+st,profile_1,SCP,5580,5580,,,"sreg=(0.1, 0.3]"
+st,profile_1,SCP,20328,20328,,,"sreg=(0.3, 0.7]"
+st,profile_1,SCP,3420,3420,,,"sreg=(0.7, 0.9]"
+st,profile_1,SCP,18800,18800,,,fam=anchor
+st,profile_1,SCP,10528,10528,,,fam=wake
+st,profile_1,DEN-CP v2,29328,19583,46575.87417708203,15032.411848713473,
+st,profile_1,DEN-CP v2,29328,19583,,,tb=mild
+st,profile_1,DEN-CP v2,5580,2414,,,"sreg=(0.1, 0.3]"
+st,profile_1,DEN-CP v2,20328,13749,,,"sreg=(0.3, 0.7]"
+st,profile_1,DEN-CP v2,3420,3420,,,"sreg=(0.7, 0.9]"
+st,profile_1,DEN-CP v2,18800,11841,,,fam=anchor
+st,profile_1,DEN-CP v2,10528,7742,,,fam=wake
+st,profile_1,Guarded v2 (exploratory),29328,29328,24896.680807961013,24896.680807961013,
+st,profile_1,Guarded v2 (exploratory),29328,29328,,,tb=mild
+st,profile_1,Guarded v2 (exploratory),5580,5580,,,"sreg=(0.1, 0.3]"
+st,profile_1,Guarded v2 (exploratory),20328,20328,,,"sreg=(0.3, 0.7]"
+st,profile_1,Guarded v2 (exploratory),3420,3420,,,"sreg=(0.7, 0.9]"
+st,profile_1,Guarded v2 (exploratory),18800,18800,,,fam=anchor
+st,profile_1,Guarded v2 (exploratory),10528,10528,,,fam=wake
+st,profile_2,SCP,41375,41375,35463.089919424325,35463.089919424325,
+st,profile_2,SCP,41375,41375,,,tb=mild
+st,profile_2,SCP,19413,19413,,,"sreg=(0.1, 0.3]"
+st,profile_2,SCP,21962,21962,,,"sreg=(0.3, 0.7]"
+st,profile_2,SCP,26520,26520,,,fam=anchor
+st,profile_2,SCP,14855,14855,,,fam=wake
+st,profile_2,DEN-CP v2,41375,41243,31593.26388266948,31582.0335080492,
+st,profile_2,DEN-CP v2,41375,41243,,,tb=mild
+st,profile_2,DEN-CP v2,19413,19281,,,"sreg=(0.1, 0.3]"
+st,profile_2,DEN-CP v2,21962,21962,,,"sreg=(0.3, 0.7]"
+st,profile_2,DEN-CP v2,26520,26388,,,fam=anchor
+st,profile_2,DEN-CP v2,14855,14855,,,fam=wake
+st,profile_2,Guarded v2 (exploratory),41375,41375,37679.11001242457,37679.11001242457,
+st,profile_2,Guarded v2 (exploratory),41375,41375,,,tb=mild
+st,profile_2,Guarded v2 (exploratory),19413,19413,,,"sreg=(0.1, 0.3]"
+st,profile_2,Guarded v2 (exploratory),21962,21962,,,"sreg=(0.3, 0.7]"
+st,profile_2,Guarded v2 (exploratory),26520,26520,,,fam=anchor
+st,profile_2,Guarded v2 (exploratory),14855,14855,,,fam=wake
+st,profile_3,SCP,35132,17356,101677.16527191937,16082.976242156123,
+st,profile_3,SCP,35132,17356,,,tb=mild
+st,profile_3,SCP,3635,1269,,,"sreg=(-1.0, 0.1]"
+st,profile_3,SCP,8535,2881,,,"sreg=(0.1, 0.3]"
+st,profile_3,SCP,15462,5706,,,"sreg=(0.3, 0.7]"
+st,profile_3,SCP,5450,5450,,,"sreg=(0.7, 0.9]"
+st,profile_3,SCP,2050,2050,,,"sreg=(0.9, 2.0]"
+st,profile_3,SCP,22520,7397,,,fam=anchor
+st,profile_3,SCP,12612,9959,,,fam=wake
+st,profile_3,DEN-CP v2,35132,26169,44889.733134690694,24519.467248647245,
+st,profile_3,DEN-CP v2,35132,26169,,,tb=mild
+st,profile_3,DEN-CP v2,3635,1742,,,"sreg=(-1.0, 0.1]"
+st,profile_3,DEN-CP v2,8535,4112,,,"sreg=(0.1, 0.3]"
+st,profile_3,DEN-CP v2,15462,12815,,,"sreg=(0.3, 0.7]"
+st,profile_3,DEN-CP v2,5450,5450,,,"sreg=(0.7, 0.9]"
+st,profile_3,DEN-CP v2,2050,2050,,,"sreg=(0.9, 2.0]"
+st,profile_3,DEN-CP v2,22520,16425,,,fam=anchor
+st,profile_3,DEN-CP v2,12612,9744,,,fam=wake
+st,profile_3,Guarded v2 (exploratory),35132,28149,42405.94543063046,25770.394049160037,
+st,profile_3,Guarded v2 (exploratory),35132,28149,,,tb=mild
+st,profile_3,Guarded v2 (exploratory),3635,2528,,,"sreg=(-1.0, 0.1]"
+st,profile_3,Guarded v2 (exploratory),8535,4540,,,"sreg=(0.1, 0.3]"
+st,profile_3,Guarded v2 (exploratory),15462,13581,,,"sreg=(0.3, 0.7]"
+st,profile_3,Guarded v2 (exploratory),5450,5450,,,"sreg=(0.7, 0.9]"
+st,profile_3,Guarded v2 (exploratory),2050,2050,,,"sreg=(0.9, 2.0]"
+st,profile_3,Guarded v2 (exploratory),22520,16425,,,fam=anchor
+st,profile_3,Guarded v2 (exploratory),12612,11724,,,fam=wake
+st,profile_4,SCP,13946,13946,11288.075125309664,11288.075125309664,
+st,profile_4,SCP,13946,13946,,,tb=mild
+st,profile_4,SCP,7783,7783,,,"sreg=(0.1, 0.3]"
+st,profile_4,SCP,6163,6163,,,"sreg=(0.3, 0.7]"
+st,profile_4,SCP,8940,8940,,,fam=anchor
+st,profile_4,SCP,5006,5006,,,fam=wake
+st,profile_4,DEN-CP v2,13946,13862,9293.691887248317,9277.720690378257,
+st,profile_4,DEN-CP v2,13946,13862,,,tb=mild
+st,profile_4,DEN-CP v2,7783,7699,,,"sreg=(0.1, 0.3]"
+st,profile_4,DEN-CP v2,6163,6163,,,"sreg=(0.3, 0.7]"
+st,profile_4,DEN-CP v2,8940,8930,,,fam=anchor
+st,profile_4,DEN-CP v2,5006,4932,,,fam=wake
+st,profile_4,Guarded v2 (exploratory),13946,13946,12274.042298215194,12274.042298215194,
+st,profile_4,Guarded v2 (exploratory),13946,13946,,,tb=mild
+st,profile_4,Guarded v2 (exploratory),7783,7783,,,"sreg=(0.1, 0.3]"
+st,profile_4,Guarded v2 (exploratory),6163,6163,,,"sreg=(0.3, 0.7]"
+st,profile_4,Guarded v2 (exploratory),8940,8940,,,fam=anchor
+st,profile_4,Guarded v2 (exploratory),5006,5006,,,fam=wake
+st,profile_5,SCP,33904,33904,27592.539129258646,27592.539129258646,
+st,profile_5,SCP,33904,33904,,,tb=mild
+st,profile_5,SCP,20201,20201,,,"sreg=(0.1, 0.3]"
+st,profile_5,SCP,13703,13703,,,"sreg=(0.3, 0.7]"
+st,profile_5,SCP,21730,21730,,,fam=anchor
+st,profile_5,SCP,12174,12174,,,fam=wake
+st,profile_5,DEN-CP v2,33904,33334,22353.942723012435,22266.616550714527,
+st,profile_5,DEN-CP v2,33904,33334,,,tb=mild
+st,profile_5,DEN-CP v2,20201,19631,,,"sreg=(0.1, 0.3]"
+st,profile_5,DEN-CP v2,13703,13703,,,"sreg=(0.3, 0.7]"
+st,profile_5,DEN-CP v2,21730,21160,,,fam=anchor
+st,profile_5,DEN-CP v2,12174,12174,,,fam=wake
+st,profile_5,Guarded v2 (exploratory),33904,33904,29560.40171587366,29560.40171587366,
+st,profile_5,Guarded v2 (exploratory),33904,33904,,,tb=mild
+st,profile_5,Guarded v2 (exploratory),20201,20201,,,"sreg=(0.1, 0.3]"
+st,profile_5,Guarded v2 (exploratory),13703,13703,,,"sreg=(0.3, 0.7]"
+st,profile_5,Guarded v2 (exploratory),21730,21730,,,fam=anchor
+st,profile_5,Guarded v2 (exploratory),12174,12174,,,fam=wake
+st,profile_6,SCP,24133,23382,14408.198019862593,14368.226068504333,
+st,profile_6,SCP,24133,23382,,,tb=mild
+st,profile_6,SCP,12705,11954,,,"sreg=(0.3, 0.7]"
+st,profile_6,SCP,8348,8348,,,"sreg=(0.7, 0.9]"
+st,profile_6,SCP,3080,3080,,,"sreg=(0.9, 2.0]"
+st,profile_6,SCP,15470,14719,,,fam=anchor
+st,profile_6,SCP,8663,8663,,,fam=wake
+st,profile_6,DEN-CP v2,24133,24133,18920.329709894002,18920.329709894002,
+st,profile_6,DEN-CP v2,24133,24133,,,tb=mild
+st,profile_6,DEN-CP v2,12705,12705,,,"sreg=(0.3, 0.7]"
+st,profile_6,DEN-CP v2,8348,8348,,,"sreg=(0.7, 0.9]"
+st,profile_6,DEN-CP v2,3080,3080,,,"sreg=(0.9, 2.0]"
+st,profile_6,DEN-CP v2,15470,15470,,,fam=anchor
+st,profile_6,DEN-CP v2,8663,8663,,,fam=wake
+st,profile_6,Guarded v2 (exploratory),24133,24133,19607.641801106845,19607.641801106845,
+st,profile_6,Guarded v2 (exploratory),24133,24133,,,tb=mild
+st,profile_6,Guarded v2 (exploratory),12705,12705,,,"sreg=(0.3, 0.7]"
+st,profile_6,Guarded v2 (exploratory),8348,8348,,,"sreg=(0.7, 0.9]"
+st,profile_6,Guarded v2 (exploratory),3080,3080,,,"sreg=(0.9, 2.0]"
+st,profile_6,Guarded v2 (exploratory),15470,15470,,,fam=anchor
+st,profile_6,Guarded v2 (exploratory),8663,8663,,,fam=wake
+st,profile_7,SCP,14664,8167,40270.39642726155,7564.162788609213,
+st,profile_7,SCP,14664,8167,,,tb=mild
+st,profile_7,SCP,1060,265,,,"sreg=(-1.0, 0.1]"
+st,profile_7,SCP,4300,1385,,,"sreg=(0.1, 0.3]"
+st,profile_7,SCP,6272,3485,,,"sreg=(0.3, 0.7]"
+st,profile_7,SCP,2272,2272,,,"sreg=(0.7, 0.9]"
+st,profile_7,SCP,760,760,,,"sreg=(0.9, 2.0]"
+st,profile_7,SCP,9400,3933,,,fam=anchor
+st,profile_7,SCP,5264,4234,,,fam=wake
+st,profile_7,DEN-CP v2,14664,9607,25984.464455723406,9651.019017835857,
+st,profile_7,DEN-CP v2,14664,9607,,,tb=mild
+st,profile_7,DEN-CP v2,1060,145,,,"sreg=(-1.0, 0.1]"
+st,profile_7,DEN-CP v2,4300,1123,,,"sreg=(0.1, 0.3]"
+st,profile_7,DEN-CP v2,6272,5307,,,"sreg=(0.3, 0.7]"
+st,profile_7,DEN-CP v2,2272,2272,,,"sreg=(0.7, 0.9]"
+st,profile_7,DEN-CP v2,760,760,,,"sreg=(0.9, 2.0]"
+st,profile_7,DEN-CP v2,9400,6796,,,fam=anchor
+st,profile_7,DEN-CP v2,5264,2811,,,fam=wake
+st,profile_7,Guarded v2 (exploratory),14664,11030,20590.84841675871,10811.434212285174,
+st,profile_7,Guarded v2 (exploratory),14664,11030,,,tb=mild
+st,profile_7,Guarded v2 (exploratory),1060,363,,,"sreg=(-1.0, 0.1]"
+st,profile_7,Guarded v2 (exploratory),4300,1508,,,"sreg=(0.1, 0.3]"
+st,profile_7,Guarded v2 (exploratory),6272,6127,,,"sreg=(0.3, 0.7]"
+st,profile_7,Guarded v2 (exploratory),2272,2272,,,"sreg=(0.7, 0.9]"
+st,profile_7,Guarded v2 (exploratory),760,760,,,"sreg=(0.9, 2.0]"
+st,profile_7,Guarded v2 (exploratory),9400,6796,,,fam=anchor
+st,profile_7,Guarded v2 (exploratory),5264,4234,,,fam=wake
+pa,Cycle_1,SCP,60526,50063,34875.15346159778,19444.700465386726,
+pa,Cycle_1,SCP,29682,24218,,,tb=cold
+pa,Cycle_1,SCP,30844,25845,,,tb=mild
+pa,Cycle_1,SCP,7442,4933,,,"sreg=(-1.0, 0.1]"
+pa,Cycle_1,SCP,13346,6755,,,"sreg=(0.1, 0.3]"
+pa,Cycle_1,SCP,25757,24394,,,"sreg=(0.3, 0.7]"
+pa,Cycle_1,SCP,10561,10561,,,"sreg=(0.7, 0.9]"
+pa,Cycle_1,SCP,3420,3420,,,"sreg=(0.9, 2.0]"
+pa,Cycle_1,SCP,38790,33482,,,fam=anchor
+pa,Cycle_1,SCP,21736,16581,,,fam=wake
+pa,Cycle_1,DEN-CP v2,60526,46587,36534.14802439643,16427.20538588716,
+pa,Cycle_1,DEN-CP v2,29682,25008,,,tb=cold
+pa,Cycle_1,DEN-CP v2,30844,21579,,,tb=mild
+pa,Cycle_1,DEN-CP v2,7442,4631,,,"sreg=(-1.0, 0.1]"
+pa,Cycle_1,DEN-CP v2,13346,6505,,,"sreg=(0.1, 0.3]"
+pa,Cycle_1,DEN-CP v2,25757,21493,,,"sreg=(0.3, 0.7]"
+pa,Cycle_1,DEN-CP v2,10561,10540,,,"sreg=(0.7, 0.9]"
+pa,Cycle_1,DEN-CP v2,3420,3418,,,"sreg=(0.9, 2.0]"
+pa,Cycle_1,DEN-CP v2,38790,31335,,,fam=anchor
+pa,Cycle_1,DEN-CP v2,21736,15252,,,fam=wake
+pa,Cycle_1,Guarded v2 (exploratory),60526,51574,32643.5497305887,21660.063742434926,
+pa,Cycle_1,Guarded v2 (exploratory),29682,25729,,,tb=cold
+pa,Cycle_1,Guarded v2 (exploratory),30844,25845,,,tb=mild
+pa,Cycle_1,Guarded v2 (exploratory),7442,5288,,,"sreg=(-1.0, 0.1]"
+pa,Cycle_1,Guarded v2 (exploratory),13346,7249,,,"sreg=(0.1, 0.3]"
+pa,Cycle_1,Guarded v2 (exploratory),25757,25056,,,"sreg=(0.3, 0.7]"
+pa,Cycle_1,Guarded v2 (exploratory),10561,10561,,,"sreg=(0.7, 0.9]"
+pa,Cycle_1,Guarded v2 (exploratory),3420,3420,,,"sreg=(0.9, 2.0]"
+pa,Cycle_1,Guarded v2 (exploratory),38790,34241,,,fam=anchor
+pa,Cycle_1,Guarded v2 (exploratory),21736,17333,,,fam=wake
+pa,Cycle_2,SCP,58389,49669,33617.88657388371,18752.56913556745,
+pa,Cycle_2,SCP,29273,23482,,,tb=cold
+pa,Cycle_2,SCP,29116,26187,,,tb=mild
+pa,Cycle_2,SCP,8182,7213,,,"sreg=(-1.0, 0.1]"
+pa,Cycle_2,SCP,14813,10194,,,"sreg=(0.1, 0.3]"
+pa,Cycle_2,SCP,23148,20016,,,"sreg=(0.3, 0.7]"
+pa,Cycle_2,SCP,8556,8556,,,"sreg=(0.7, 0.9]"
+pa,Cycle_2,SCP,3690,3690,,,"sreg=(0.9, 2.0]"
+pa,Cycle_2,SCP,37420,32600,,,fam=anchor
+pa,Cycle_2,SCP,20969,17069,,,fam=wake
+pa,Cycle_2,DEN-CP v2,58389,45053,31385.85999814466,15982.713377602699,
+pa,Cycle_2,DEN-CP v2,29273,24654,,,tb=cold
+pa,Cycle_2,DEN-CP v2,29116,20399,,,tb=mild
+pa,Cycle_2,DEN-CP v2,8182,6535,,,"sreg=(-1.0, 0.1]"
+pa,Cycle_2,DEN-CP v2,14813,10463,,,"sreg=(0.1, 0.3]"
+pa,Cycle_2,DEN-CP v2,23148,16033,,,"sreg=(0.3, 0.7]"
+pa,Cycle_2,DEN-CP v2,8556,8482,,,"sreg=(0.7, 0.9]"
+pa,Cycle_2,DEN-CP v2,3690,3540,,,"sreg=(0.9, 2.0]"
+pa,Cycle_2,DEN-CP v2,37420,29389,,,fam=anchor
+pa,Cycle_2,DEN-CP v2,20969,15664,,,fam=wake
+pa,Cycle_2,Guarded v2 (exploratory),58389,51920,29562.11177273367,21035.652377768904,
+pa,Cycle_2,Guarded v2 (exploratory),29273,25733,,,tb=cold
+pa,Cycle_2,Guarded v2 (exploratory),29116,26187,,,tb=mild
+pa,Cycle_2,Guarded v2 (exploratory),8182,7418,,,"sreg=(-1.0, 0.1]"
+pa,Cycle_2,Guarded v2 (exploratory),14813,11233,,,"sreg=(0.1, 0.3]"
+pa,Cycle_2,Guarded v2 (exploratory),23148,21023,,,"sreg=(0.3, 0.7]"
+pa,Cycle_2,Guarded v2 (exploratory),8556,8556,,,"sreg=(0.7, 0.9]"
+pa,Cycle_2,Guarded v2 (exploratory),3690,3690,,,"sreg=(0.9, 2.0]"
+pa,Cycle_2,Guarded v2 (exploratory),37420,33719,,,fam=anchor
+pa,Cycle_2,Guarded v2 (exploratory),20969,18201,,,fam=wake
+pa,Cycle_3,SCP,55893,50323,25788.90170458511,18786.39885867839,
+pa,Cycle_3,SCP,25079,19509,,,tb=cold
+pa,Cycle_3,SCP,30814,30814,,,tb=mild
+pa,Cycle_3,SCP,3972,3244,,,"sreg=(-1.0, 0.1]"
+pa,Cycle_3,SCP,16476,13850,,,"sreg=(0.1, 0.3]"
+pa,Cycle_3,SCP,24977,23222,,,"sreg=(0.3, 0.7]"
+pa,Cycle_3,SCP,7918,7457,,,"sreg=(0.7, 0.9]"
+pa,Cycle_3,SCP,2550,2550,,,"sreg=(0.9, 2.0]"
+pa,Cycle_3,SCP,35820,32363,,,fam=anchor
+pa,Cycle_3,SCP,20073,17960,,,fam=wake
+pa,Cycle_3,DEN-CP v2,55893,52411,19308.338145530193,17512.90448033092,
+pa,Cycle_3,DEN-CP v2,25079,23345,,,tb=cold
+pa,Cycle_3,DEN-CP v2,30814,29066,,,tb=mild
+pa,Cycle_3,DEN-CP v2,3972,3497,,,"sreg=(-1.0, 0.1]"
+pa,Cycle_3,DEN-CP v2,16476,15210,,,"sreg=(0.1, 0.3]"
+pa,Cycle_3,DEN-CP v2,24977,23765,,,"sreg=(0.3, 0.7]"
+pa,Cycle_3,DEN-CP v2,7918,7488,,,"sreg=(0.7, 0.9]"
+pa,Cycle_3,DEN-CP v2,2550,2451,,,"sreg=(0.9, 2.0]"
+pa,Cycle_3,DEN-CP v2,35820,33126,,,fam=anchor
+pa,Cycle_3,DEN-CP v2,20073,19285,,,fam=wake
+pa,Cycle_3,Guarded v2 (exploratory),55893,54524,22996.725203666083,21629.083400609536,
+pa,Cycle_3,Guarded v2 (exploratory),25079,23710,,,tb=cold
+pa,Cycle_3,Guarded v2 (exploratory),30814,30814,,,tb=mild
+pa,Cycle_3,Guarded v2 (exploratory),3972,3777,,,"sreg=(-1.0, 0.1]"
+pa,Cycle_3,Guarded v2 (exploratory),16476,16286,,,"sreg=(0.1, 0.3]"
+pa,Cycle_3,Guarded v2 (exploratory),24977,24275,,,"sreg=(0.3, 0.7]"
+pa,Cycle_3,Guarded v2 (exploratory),7918,7636,,,"sreg=(0.7, 0.9]"
+pa,Cycle_3,Guarded v2 (exploratory),2550,2550,,,"sreg=(0.9, 2.0]"
+pa,Cycle_3,Guarded v2 (exploratory),35820,34586,,,fam=anchor
+pa,Cycle_3,Guarded v2 (exploratory),20073,19938,,,fam=wake
+pa,Cycle_4,SCP,61455,54402,34952.104057739576,20001.162013565743,
+pa,Cycle_4,SCP,28051,20998,,,tb=cold
+pa,Cycle_4,SCP,33404,33404,,,tb=mild
+pa,Cycle_4,SCP,8748,7429,,,"sreg=(-1.0, 0.1]"
+pa,Cycle_4,SCP,14282,11401,,,"sreg=(0.1, 0.3]"
+pa,Cycle_4,SCP,22949,20098,,,"sreg=(0.3, 0.7]"
+pa,Cycle_4,SCP,10436,10434,,,"sreg=(0.7, 0.9]"
+pa,Cycle_4,SCP,5040,5040,,,"sreg=(0.9, 2.0]"
+pa,Cycle_4,SCP,39390,35802,,,fam=anchor
+pa,Cycle_4,SCP,22065,18600,,,fam=wake
+pa,Cycle_4,DEN-CP v2,61455,57197,25013.05956254241,18361.899883073605,
+pa,Cycle_4,DEN-CP v2,28051,23798,,,tb=cold
+pa,Cycle_4,DEN-CP v2,33404,33399,,,tb=mild
+pa,Cycle_4,DEN-CP v2,8748,7959,,,"sreg=(-1.0, 0.1]"
+pa,Cycle_4,DEN-CP v2,14282,13129,,,"sreg=(0.1, 0.3]"
+pa,Cycle_4,DEN-CP v2,22949,20633,,,"sreg=(0.3, 0.7]"
+pa,Cycle_4,DEN-CP v2,10436,10436,,,"sreg=(0.7, 0.9]"
+pa,Cycle_4,DEN-CP v2,5040,5040,,,"sreg=(0.9, 2.0]"
+pa,Cycle_4,DEN-CP v2,39390,36811,,,fam=anchor
+pa,Cycle_4,DEN-CP v2,22065,20386,,,fam=wake
+pa,Cycle_4,Guarded v2 (exploratory),61455,57448,29222.23528697669,22684.779741563434,
+pa,Cycle_4,Guarded v2 (exploratory),28051,24044,,,tb=cold
+pa,Cycle_4,Guarded v2 (exploratory),33404,33404,,,tb=mild
+pa,Cycle_4,Guarded v2 (exploratory),8748,8005,,,"sreg=(-1.0, 0.1]"
+pa,Cycle_4,Guarded v2 (exploratory),14282,13157,,,"sreg=(0.1, 0.3]"
+pa,Cycle_4,Guarded v2 (exploratory),22949,20810,,,"sreg=(0.3, 0.7]"
+pa,Cycle_4,Guarded v2 (exploratory),10436,10436,,,"sreg=(0.7, 0.9]"
+pa,Cycle_4,Guarded v2 (exploratory),5040,5040,,,"sreg=(0.9, 2.0]"
+pa,Cycle_4,Guarded v2 (exploratory),39390,37021,,,fam=anchor
+pa,Cycle_4,Guarded v2 (exploratory),22065,20427,,,fam=wake
+pa,HWFET,SCP,44982,41894,17401.29377212052,15035.125881974021,
+pa,HWFET,SCP,22949,19861,,,tb=cold
+pa,HWFET,SCP,22033,22033,,,tb=mild
+pa,HWFET,SCP,5171,4565,,,"sreg=(-1.0, 0.1]"
+pa,HWFET,SCP,10475,8595,,,"sreg=(0.1, 0.3]"
+pa,HWFET,SCP,19052,18450,,,"sreg=(0.3, 0.7]"
+pa,HWFET,SCP,6904,6904,,,"sreg=(0.7, 0.9]"
+pa,HWFET,SCP,3380,3380,,,"sreg=(0.9, 2.0]"
+pa,HWFET,SCP,28830,27215,,,fam=anchor
+pa,HWFET,SCP,16152,14679,,,fam=wake
+pa,HWFET,DEN-CP v2,44982,44766,14497.966888395917,14434.782113465735,
+pa,HWFET,DEN-CP v2,22949,22733,,,tb=cold
+pa,HWFET,DEN-CP v2,22033,22033,,,tb=mild
+pa,HWFET,DEN-CP v2,5171,5026,,,"sreg=(-1.0, 0.1]"
+pa,HWFET,DEN-CP v2,10475,10441,,,"sreg=(0.1, 0.3]"
+pa,HWFET,DEN-CP v2,19052,19015,,,"sreg=(0.3, 0.7]"
+pa,HWFET,DEN-CP v2,6904,6904,,,"sreg=(0.7, 0.9]"
+pa,HWFET,DEN-CP v2,3380,3380,,,"sreg=(0.9, 2.0]"
+pa,HWFET,DEN-CP v2,28830,28685,,,fam=anchor
+pa,HWFET,DEN-CP v2,16152,16081,,,fam=wake
+pa,HWFET,Guarded v2 (exploratory),44982,44776,17492.863633199395,17429.945026926864,
+pa,HWFET,Guarded v2 (exploratory),22949,22743,,,tb=cold
+pa,HWFET,Guarded v2 (exploratory),22033,22033,,,tb=mild
+pa,HWFET,Guarded v2 (exploratory),5171,5026,,,"sreg=(-1.0, 0.1]"
+pa,HWFET,Guarded v2 (exploratory),10475,10441,,,"sreg=(0.1, 0.3]"
+pa,HWFET,Guarded v2 (exploratory),19052,19025,,,"sreg=(0.3, 0.7]"
+pa,HWFET,Guarded v2 (exploratory),6904,6904,,,"sreg=(0.7, 0.9]"
+pa,HWFET,Guarded v2 (exploratory),3380,3380,,,"sreg=(0.9, 2.0]"
+pa,HWFET,Guarded v2 (exploratory),28830,28695,,,fam=anchor
+pa,HWFET,Guarded v2 (exploratory),16152,16081,,,fam=wake
+pa,LA92,SCP,72727,69096,28189.86328508411,24907.69898682805,
+pa,LA92,SCP,31820,28189,,,tb=cold
+pa,LA92,SCP,40907,40907,,,tb=mild
+pa,LA92,SCP,8655,7919,,,"sreg=(-1.0, 0.1]"
+pa,LA92,SCP,17402,14850,,,"sreg=(0.1, 0.3]"
+pa,LA92,SCP,30318,29975,,,"sreg=(0.3, 0.7]"
+pa,LA92,SCP,11212,11212,,,"sreg=(0.7, 0.9]"
+pa,LA92,SCP,5140,5140,,,"sreg=(0.9, 2.0]"
+pa,LA92,SCP,46610,44744,,,fam=anchor
+pa,LA92,SCP,26117,24352,,,fam=wake
+pa,LA92,DEN-CP v2,72727,69382,23346.19458394214,22548.19399528907,
+pa,LA92,DEN-CP v2,31820,31361,,,tb=cold
+pa,LA92,DEN-CP v2,40907,38021,,,tb=mild
+pa,LA92,DEN-CP v2,8655,7891,,,"sreg=(-1.0, 0.1]"
+pa,LA92,DEN-CP v2,17402,15634,,,"sreg=(0.1, 0.3]"
+pa,LA92,DEN-CP v2,30318,30163,,,"sreg=(0.3, 0.7]"
+pa,LA92,DEN-CP v2,11212,10820,,,"sreg=(0.7, 0.9]"
+pa,LA92,DEN-CP v2,5140,4874,,,"sreg=(0.9, 2.0]"
+pa,LA92,DEN-CP v2,46610,44482,,,fam=anchor
+pa,LA92,DEN-CP v2,26117,24900,,,fam=wake
+pa,LA92,Guarded v2 (exploratory),72727,72302,28491.97006819157,28315.432400140493,
+pa,LA92,Guarded v2 (exploratory),31820,31395,,,tb=cold
+pa,LA92,Guarded v2 (exploratory),40907,40907,,,tb=mild
+pa,LA92,Guarded v2 (exploratory),8655,8582,,,"sreg=(-1.0, 0.1]"
+pa,LA92,Guarded v2 (exploratory),17402,17124,,,"sreg=(0.1, 0.3]"
+pa,LA92,Guarded v2 (exploratory),30318,30244,,,"sreg=(0.3, 0.7]"
+pa,LA92,Guarded v2 (exploratory),11212,11212,,,"sreg=(0.7, 0.9]"
+pa,LA92,Guarded v2 (exploratory),5140,5140,,,"sreg=(0.9, 2.0]"
+pa,LA92,Guarded v2 (exploratory),46610,46278,,,fam=anchor
+pa,LA92,Guarded v2 (exploratory),26117,26024,,,fam=wake
+pa,NN,SCP,57998,49478,33695.29747934328,19099.705436606557,
+pa,NN,SCP,24129,15609,,,tb=cold
+pa,NN,SCP,33869,33869,,,tb=mild
+pa,NN,SCP,7150,5336,,,"sreg=(-1.0, 0.1]"
+pa,NN,SCP,13418,10253,,,"sreg=(0.1, 0.3]"
+pa,NN,SCP,24922,21590,,,"sreg=(0.3, 0.7]"
+pa,NN,SCP,8968,8759,,,"sreg=(0.7, 0.9]"
+pa,NN,SCP,3540,3540,,,"sreg=(0.9, 2.0]"
+pa,NN,SCP,37170,32403,,,fam=anchor
+pa,NN,SCP,20828,17075,,,fam=wake
+pa,NN,DEN-CP v2,57998,48358,22553.646707693002,16710.49839901854,
+pa,NN,DEN-CP v2,24129,19662,,,tb=cold
+pa,NN,DEN-CP v2,33869,28696,,,tb=mild
+pa,NN,DEN-CP v2,7150,5773,,,"sreg=(-1.0, 0.1]"
+pa,NN,DEN-CP v2,13418,9237,,,"sreg=(0.1, 0.3]"
+pa,NN,DEN-CP v2,24922,21348,,,"sreg=(0.3, 0.7]"
+pa,NN,DEN-CP v2,8968,8744,,,"sreg=(0.7, 0.9]"
+pa,NN,DEN-CP v2,3540,3256,,,"sreg=(0.9, 2.0]"
+pa,NN,DEN-CP v2,37170,30438,,,fam=anchor
+pa,NN,DEN-CP v2,20828,17920,,,fam=wake
+pa,NN,Guarded v2 (exploratory),57998,53586,25582.82314184449,21424.794428016336,
+pa,NN,Guarded v2 (exploratory),24129,19717,,,tb=cold
+pa,NN,Guarded v2 (exploratory),33869,33869,,,tb=mild
+pa,NN,Guarded v2 (exploratory),7150,6480,,,"sreg=(-1.0, 0.1]"
+pa,NN,Guarded v2 (exploratory),13418,11615,,,"sreg=(0.1, 0.3]"
+pa,NN,Guarded v2 (exploratory),24922,22983,,,"sreg=(0.3, 0.7]"
+pa,NN,Guarded v2 (exploratory),8968,8968,,,"sreg=(0.7, 0.9]"
+pa,NN,Guarded v2 (exploratory),3540,3540,,,"sreg=(0.9, 2.0]"
+pa,NN,Guarded v2 (exploratory),37170,34252,,,fam=anchor
+pa,NN,Guarded v2 (exploratory),20828,19334,,,fam=wake
+pa,UDDS,SCP,117123,116648,42111.742786244125,42018.15170424376,
+pa,UDDS,SCP,50102,49627,,,tb=cold
+pa,UDDS,SCP,67021,67021,,,tb=mild
+pa,UDDS,SCP,13814,13814,,,"sreg=(-1.0, 0.1]"
+pa,UDDS,SCP,28228,27901,,,"sreg=(0.1, 0.3]"
+pa,UDDS,SCP,49189,49041,,,"sreg=(0.3, 0.7]"
+pa,UDDS,SCP,18052,18052,,,"sreg=(0.7, 0.9]"
+pa,UDDS,SCP,7840,7840,,,"sreg=(0.9, 2.0]"
+pa,UDDS,SCP,75070,74823,,,fam=anchor
+pa,UDDS,SCP,42053,41825,,,fam=wake
+pa,UDDS,DEN-CP v2,117123,116757,38585.17251131368,38476.00641376808,
+pa,UDDS,DEN-CP v2,50102,49773,,,tb=cold
+pa,UDDS,DEN-CP v2,67021,66984,,,tb=mild
+pa,UDDS,DEN-CP v2,13814,13485,,,"sreg=(-1.0, 0.1]"
+pa,UDDS,DEN-CP v2,28228,28228,,,"sreg=(0.1, 0.3]"
+pa,UDDS,DEN-CP v2,49189,49189,,,"sreg=(0.3, 0.7]"
+pa,UDDS,DEN-CP v2,18052,18052,,,"sreg=(0.7, 0.9]"
+pa,UDDS,DEN-CP v2,7840,7803,,,"sreg=(0.9, 2.0]"
+pa,UDDS,DEN-CP v2,75070,74902,,,fam=anchor
+pa,UDDS,DEN-CP v2,42053,41855,,,fam=wake
+pa,UDDS,Guarded v2 (exploratory),117123,117123,48032.1901877287,48032.1901877287,
+pa,UDDS,Guarded v2 (exploratory),50102,50102,,,tb=cold
+pa,UDDS,Guarded v2 (exploratory),67021,67021,,,tb=mild
+pa,UDDS,Guarded v2 (exploratory),13814,13814,,,"sreg=(-1.0, 0.1]"
+pa,UDDS,Guarded v2 (exploratory),28228,28228,,,"sreg=(0.1, 0.3]"
+pa,UDDS,Guarded v2 (exploratory),49189,49189,,,"sreg=(0.3, 0.7]"
+pa,UDDS,Guarded v2 (exploratory),18052,18052,,,"sreg=(0.7, 0.9]"
+pa,UDDS,Guarded v2 (exploratory),7840,7840,,,"sreg=(0.9, 2.0]"
+pa,UDDS,Guarded v2 (exploratory),75070,75070,,,fam=anchor
+pa,UDDS,Guarded v2 (exploratory),42053,42053,,,fam=wake
+pa,US06,SCP,26684,18145,37881.86841846624,8251.001928751513,
+pa,US06,SCP,13530,6714,,,tb=cold
+pa,US06,SCP,13154,11431,,,tb=mild
+pa,US06,SCP,3009,1733,,,"sreg=(-1.0, 0.1]"
+pa,US06,SCP,6444,3179,,,"sreg=(0.1, 0.3]"
+pa,US06,SCP,11231,7846,,,"sreg=(0.3, 0.7]"
+pa,US06,SCP,4280,3667,,,"sreg=(0.7, 0.9]"
+pa,US06,SCP,1720,1720,,,"sreg=(0.9, 2.0]"
+pa,US06,SCP,17100,12134,,,fam=anchor
+pa,US06,SCP,9584,6011,,,fam=wake
+pa,US06,DEN-CP v2,26684,15215,32070.625059115602,7275.451775324317,
+pa,US06,DEN-CP v2,13530,7069,,,tb=cold
+pa,US06,DEN-CP v2,13154,8146,,,tb=mild
+pa,US06,DEN-CP v2,3009,1523,,,"sreg=(-1.0, 0.1]"
+pa,US06,DEN-CP v2,6444,2753,,,"sreg=(0.1, 0.3]"
+pa,US06,DEN-CP v2,11231,6167,,,"sreg=(0.3, 0.7]"
+pa,US06,DEN-CP v2,4280,3149,,,"sreg=(0.7, 0.9]"
+pa,US06,DEN-CP v2,1720,1623,,,"sreg=(0.9, 2.0]"
+pa,US06,DEN-CP v2,17100,9609,,,fam=anchor
+pa,US06,DEN-CP v2,9584,5606,,,fam=wake
+pa,US06,Guarded v2 (exploratory),26684,18853,30512.08245402864,9203.381293706358,
+pa,US06,Guarded v2 (exploratory),13530,7413,,,tb=cold
+pa,US06,Guarded v2 (exploratory),13154,11440,,,tb=mild
+pa,US06,Guarded v2 (exploratory),3009,1742,,,"sreg=(-1.0, 0.1]"
+pa,US06,Guarded v2 (exploratory),6444,3187,,,"sreg=(0.1, 0.3]"
+pa,US06,Guarded v2 (exploratory),11231,8365,,,"sreg=(0.3, 0.7]"
+pa,US06,Guarded v2 (exploratory),4280,3839,,,"sreg=(0.7, 0.9]"
+pa,US06,Guarded v2 (exploratory),1720,1720,,,"sreg=(0.9, 2.0]"
+pa,US06,Guarded v2 (exploratory),17100,12280,,,fam=anchor
+pa,US06,Guarded v2 (exploratory),9584,6573,,,fam=wake

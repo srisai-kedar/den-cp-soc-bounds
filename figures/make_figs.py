@@ -111,6 +111,53 @@ def fig_mechanism():
     save(fig, 'fig3_mechanism')
 
 
+
+
+CELLS = [('a123', 'CALCE\nA123'), ('um', 'UM\n18650'), ('hg2', 'LG\nHG2'), ('a26', 'A123\n26650'), ('st', 'Stanf.\n49Ah'), ('pa', 'Pana.\n18650PF')]
+
+
+def fig_validity():
+    P = pd.read_csv(f'{ROOT}/results/paper_main_table.csv')
+    sty = {'EKF': (C['magenta'], 'v', 'EKF $\\pm1.645\\sqrt{P}$'), 'CQR': (C['yellow'], 'D', 'CQR'), 'SCP': (C['orange'], 's', 'SCP'),
+           'Mondrian-SOC': (C['aqua'], '^', 'Mondrian-SOC'), 'DEN-CP v2': (C['blue'], 'o', 'DEN-CP v2')}
+    fig, ax = plt.subplots(figsize=(3.5, 2.3))
+    off = dict(zip(sty, np.linspace(-0.24, 0.24, len(sty))))
+    for m, (col, mk, lab) in sty.items():
+        y = [P[(P.cell == k) & (P.method == m)]['cov'].iloc[0] * 100 for k, _ in CELLS]
+        ax.plot(np.arange(len(CELLS)) + off[m], y, ls='none', marker=mk, color=col, ms=4.5, label=lab)
+    ax.axhline(90, color=TXT, lw=0.7, ls=':'); ax.axhspan(88, 92, color='#efefef', zorder=0)
+    ax.axvline(2.5, color='#999999', lw=0.6, ls='--')
+    ax.text(1.0, 6, 'development', ha='center', fontsize=6.5, color='#666666'); ax.text(4.0, 6, 'confirmatory (v2)', ha='center', fontsize=6.5, color='#666666')
+    ax.set_xticks(range(len(CELLS))); ax.set_xticklabels([c[1] for c in CELLS], fontsize=6.5)
+    ax.set_ylabel('marginal coverage (%)'); ax.set_ylim(0, 102)
+    ax.legend(ncol=3, frameon=False, fontsize=6, loc='upper center', bbox_to_anchor=(0.5, 1.25), handlelength=1.2)
+    save(fig, 'fig4_validity')
+
+
+def fig_segments():
+    import pickle
+    U = pd.read_csv(f'{ROOT}/results/exploratory_guard_units.csv')
+    u = U.groupby(['set', 'seg', 'method']).wink.mean().unstack('method')
+    g = ((u['SCP'] - u['DEN-CP v2']) / u['SCP'] * 100).rename('gain').reset_index()
+    fig, ax = plt.subplots(figsize=(3.5, 2.1))
+    rng = np.random.default_rng(0)
+    for i, (k, lab) in enumerate(CELLS):
+        y = g[g.set == k].gain.values
+        x = i + rng.uniform(-0.18, 0.18, len(y))
+        keep = ~g[g.set == k].seg.str.contains('A003').values
+        ax.plot(x[keep], np.clip(y[keep], -150, 100), ls='none', marker='o', ms=2.8, color=C['blue'], alpha=0.75)
+        ax.plot([i - 0.25, i + 0.25], [np.median(y)] * 2, color=TXT, lw=1.4)
+    a003 = g[g.seg.str.contains('A003')].gain.iloc[0]
+    ax.plot([3], [a003], ls='none', marker='D', ms=5, mfc='white', mec=C['orange'], mew=1.4, zorder=5)
+    ax.annotate('A003 (2nd cell): capacity\n24 % below table,\ncoverage 25 %', xy=(3, a003), xytext=(2.62, 48), fontsize=6,
+                color='#333333', arrowprops=dict(arrowstyle='-', color='#666666', lw=0.6))
+    ax.text(-0.45, -146, 'points below -150 % clipped', fontsize=5.5, color='#666666')
+    ax.axhline(0, color='#999999', lw=0.6); ax.axvline(2.5, color='#999999', lw=0.6, ls='--')
+    ax.set_xticks(range(len(CELLS))); ax.set_xticklabels([c[1] for c in CELLS], fontsize=6.5)
+    ax.set_ylabel('Winkler gain over SCP (%)'); ax.set_ylim(-155, 100)
+    save(fig, 'fig5_segments')
+
+
 if __name__ == '__main__':
     for f in sys.argv[1:] or ['fig_motivation', 'fig_coverage', 'fig_mechanism']:
         globals()[f](); print('done', f)
