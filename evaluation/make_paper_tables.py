@@ -2,7 +2,7 @@
 import pandas as pd
 P = pd.read_csv('results/paper_main_table.csv')
 CELLS = ['a123', 'um', 'hg2', 'a26', 'st', 'pa']
-ROWS = [('EKF', r'EKF $\pm1.645\sqrt{P}$'), ('CQR', r'CQR~\cite{romano2019}'), ('SCP', 'SCP'), ('Mondrian-SOC', 'Mondrian-SOC'),
+ROWS = [('EKF', r'EKF $\pm1.645\sqrt{P}$'), ('Sage-Husa AEKF', r'AEKF$^{\ddagger}$'), ('CQR', r'CQR~\cite{romano2019}'), ('SCP', 'SCP'), ('Mondrian-SOC', 'Mondrian-SOC'),
         ('DEN-CP v1', 'DEN-CP v1'), ('DEN-CP v2', r'\textbf{DEN-CP v2}'), ('Guarded v2 (expl.)', r'Guarded v2$^{\dagger}$')]
 L = []
 for m, lab in ROWS:

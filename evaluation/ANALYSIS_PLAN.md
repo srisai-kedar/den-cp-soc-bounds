@@ -159,3 +159,62 @@ Co-primary 2 (efficiency): Panasonic: v2 better than SCP (-17 %, Holm p = 0.030)
 v1 (-6 %, < 0.001); tie with SCP x Mondrian(T,start,SOC3) (+3 %, 0.21). A123 26650: v2 worse than SCP (+43 %,
 0.048). Pooled over the three sets: v2 vs SCP -15 % (Holm p = 0.097, n.s.).
 Conclusion: the pre-registered v2 claim is NOT confirmed on the LFP cells.
+
+## Amendment 8 — added baseline (2026-12-05T17:46:25+05:30), after all confirmatory scoring; reported as a late addition
+Sage-Husa adaptive EKF (AEKF), interval = AEKF SOC estimate +- 1.645 sqrt(P_soc). Added in response to the internal
+review ("only a plain EKF was compared"). Fixed before running: forgetting factor b = 0.98; adaptive measurement noise
+R_k = (1-d_k) R_{k-1} + d_k (nu_k^2 - H P^- H^T) clipped to >= 1e-6 V^2; adaptive SOC process noise
+Q_k = (1-d_k) Q_{k-1} + d_k K_soc^2 nu_k^2 clipped to [1e-12, 1e-4]; d_k = (1-b)/(1-b^(k+1)); initial R, Q = the tuned
+EKF values. Same corrupted measurements (identical RNG replay), same test runs (odd index) and metrics as Table I.
+No change to any frozen method.
+
+## Amendment 8 — GUARDED v2 PRE-REGISTRATION (2026-12-05T17:48:08+05:30); new datasets not yet downloaded or loaded
+Method under test ("DEN-CP-G"): half-width = max(DEN-CP v2 half-width, pooled SCP half-width), both calibrated on the
+same calibration set; interval clipped to [0, 1]. Code: evaluation/exploratory_guard.py::guard (unchanged since
+results/exploratory_guard_*.csv were produced). No parameter is changed.
+Confirmatory data (never loaded by any code before this amendment):
+ (1) CALCE INR 18650-20R (NMC), DST/FUDS/US06/BJDST at 0/25/45 C, starts at 80 % and 50 % SOC;
+ (2) Samsung INR21700 30T (NMC), Kollmeyer, Mendeley 9xyvy2njj3.
+No fresh public LFP drive dataset remains; the claim is limited to these two cells.
+Protocol: identical to Amendment 5 (characterisation-only estimators, EKF tuning grid, sensor spec scaled with
+capacity, 20 anchor + 20 wake runs, leave-one-profile-out folds). Dataset-specific format choices are declared in a
+further amendment after format inspection and before any estimator run.
+Endpoints (alpha = 0.10), per dataset and pooled over both:
+ Co-primary 1 (validity): marginal coverage >= 88 % and worst-group coverage >= 80 % (true-SOC region, temperature
+   band, start type).
+ Co-primary 2 (efficiency): segment-level Winkler score of DEN-CP-G vs SCP (primary comparator); two-sided sign-flip
+   test; Holm over the comparator family {SCP, Mondrian-SOC, SCP x Mondrian(T,start,SOC3), DEN-CP v2, EKF,
+   Sage-Husa AEKF, CQR}.
+ Claim is CONFIRMED only if DEN-CP-G passes co-primary 1 on both datasets and beats SCP in the pooled test at
+ Holm-adjusted p < 0.05. Otherwise it is reported as not confirmed. No method change after scoring.
+Baseline addition (declared now, after the v2 confirmatory test): Sage-Husa adaptive EKF (+-1.645 sqrt(P)), run on
+all cells with the same sensor corruptions; labelled in the paper as a late-added baseline.
+fe4d6bb43543cb64353bd0ba7cde920ee9566c12087b851ae50ef14f5d3ea418  evaluation/exploratory_guard.py
+2d10c00793a1d72b899f4afb5bbdb632a308b47895dec079f0fa6e53d58dcd47  evaluation/methods.py
+9be3026951d21168f56e4c4ca06c724eca5c81a26f92bc023602b179df55dacf  src/sim.py
+437e3b020f5fd4e0664a9ddeea43c9529adbf521f5224638870897024265b68d  src/ecm.py
+
+## Amendment 9 — declared choices for the guarded-method confirmatory data (2026-12-05T17:58:08+05:30), before any estimator run
+CALCE INR 18650-20R: drive cell SP2, 24 records (4 profiles x {80, 50 % start} x {0, 25, 45 C}); drive = protocol step 7
+onward to cut-off; reference SOC = 1 - Ah since the start of the 1-A pre-discharge (step 5, after the full charge) /
+Ah from there to cut-off; anchor runs start at the recorded start SOC (0.50-0.81). Characterisation: SP1 low-current
+OCV (discharge branch) and Q_hat (its discharged Ah) at the same temperature; SP3 incremental-current OCV test (1-A
+pulses, 2-h rests) for ECM, model-error map and EKF tuning. LOPO folds over the 4 profiles (both start levels of the
+held-out profile are tested). Sensor spec scaled to 2.0 Ah.
+Samsung 30T: HG2 rules (1C-capacity Q, C/20 OCV, HPPC cut at deepest discharge, files must start >= 4.15 V, which
+excludes Mixed4 at all six temperatures and Mixed8 at -20/-10/0/10 C: 62 records). LOPO over the 4 standard profiles
+(UDDS, HWFET, LA92, US06), Mixed files always in calibration... (as for HG2, the held-out fold tests only its own
+profile; Mixed records are calibration-only). Sensor spec scaled to 3.0 Ah.
+- Clarification of the Samsung fold sentence above (typo, no change of meaning): folds hold out one of UDDS, HWFET,
+  LA92, US06 in turn (odd runs tested); calibration = all other records incl. the Mixed ones (even runs).
+
+## Confirmatory outcome for DEN-CP-G (2026-12-05T18:14:50+05:30) — recorded as observed, no method change follows
+Co-primary 1 (validity): PASSED on both sets (INR 95.3 % / worst 88.4 %; Samsung 30T 97.6 % / 94.5 %).
+Co-primary 2 (efficiency, primary comparator SCP, pooled over 48 segments): mean interval score 21.8 % lower than SCP,
+Holm-adjusted p = 0.104 (unadjusted 0.052); median segment gain 0 %, better in 29 % of segments.
+Conclusion per the pre-registered rule: the guarded claim is NOT confirmed (validity yes, efficiency gain not
+significant; the guard is conservative, 95-98 % coverage).
+Secondary observations (comparators, not hypotheses): DEN-CP v2 passed validity on both NMC sets (88.0/81.3;
+93.9/90.7) with interval scores 11.6 and 21.0 vs SCP 18.3 and 36.8; SCP failed worst-group validity on INR (75.7);
+CQR was valid on INR (best score, 5.8) and invalid on Samsung (68.0 %); EKF (14-28 %) and Sage-Husa AEKF (3-15 %)
+covered far below nominal.

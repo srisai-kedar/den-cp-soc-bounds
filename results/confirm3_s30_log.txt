@@ -1,0 +1,69 @@
+s30 -20 Q=2.479 R0=64.8 R1=26.7 tau1=40 fit=69.1mV EKF r=320mV q=1e-07 charRMSE=6.51%
+s30 -10 Q=2.586 R0=37.0 R1=15.4 tau1=40 fit=48.7mV EKF r=320mV q=1e-07 charRMSE=5.50%
+s30 0 Q=2.695 R0=22.5 R1=5.6 tau1=5 fit=34.9mV EKF r=20mV q=1e-09 charRMSE=3.13%
+s30 10 Q=2.802 R0=13.5 R1=5.0 tau1=5 fit=33.0mV EKF r=40mV q=1e-07 charRMSE=3.66%
+s30 25 Q=2.943 R0=9.4 R1=4.4 tau1=5 fit=20.3mV EKF r=40mV q=1e-07 charRMSE=1.89%
+s30 40 Q=3.018 R0=7.7 R1=3.2 tau1=5 fit=13.5mV EKF r=20mV q=1e-07 charRMSE=1.34%
+s30 -20 UDDS 40
+s30 -20 HWFET 40
+s30 -20 LA92 40
+s30 -20 US06 40
+s30 -20 Mixed1 40
+s30 -20 Mixed2 40
+s30 -20 Mixed3 40
+s30 -20 Mixed5 40
+s30 -20 Mixed6 40
+s30 -20 Mixed7 40
+s30 -10 UDDS 40
+s30 -10 HWFET 40
+s30 -10 LA92 40
+s30 -10 US06 40
+s30 -10 Mixed1 40
+s30 -10 Mixed2 40
+s30 -10 Mixed3 40
+s30 -10 Mixed5 40
+s30 -10 Mixed6 40
+s30 -10 Mixed7 40
+s30 0 UDDS 40
+s30 0 HWFET 40
+s30 0 LA92 40
+s30 0 US06 40
+s30 0 Mixed1 40
+s30 0 Mixed2 40
+s30 0 Mixed3 40
+s30 0 Mixed5 40
+s30 0 Mixed6 40
+s30 0 Mixed7 40
+s30 10 UDDS 40
+s30 10 HWFET 40
+s30 10 LA92 40
+s30 10 US06 40
+s30 10 Mixed1 40
+s30 10 Mixed2 40
+s30 10 Mixed3 40
+s30 10 Mixed5 40
+s30 10 Mixed6 40
+s30 10 Mixed7 40
+s30 25 UDDS 40
+s30 25 HWFET 40
+s30 25 LA92 40
+s30 25 US06 40
+s30 25 Mixed1 40
+s30 25 Mixed2 40
+s30 25 Mixed3 40
+s30 25 Mixed5 40
+s30 25 Mixed6 40
+s30 25 Mixed7 40
+s30 25 Mixed8 40
+s30 40 UDDS 40
+s30 40 HWFET 40
+s30 40 LA92 40
+s30 40 US06 40
+s30 40 Mixed1 40
+s30 40 Mixed2 40
+s30 40 Mixed3 40
+s30 40 Mixed5 40
+s30 40 Mixed6 40
+s30 40 Mixed7 40
+s30 40 Mixed8 40
+s30 runs 2480

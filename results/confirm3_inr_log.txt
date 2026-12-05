@@ -1,0 +1,28 @@
+inr 0 Q=1.882 R0=36.0 R1=105.1 tau1=5 fit=52.5mV EKF r=320mV q=1e-09 charRMSE=8.04%
+inr 25 Q=2.157 R0=47.7 R1=70.0 tau1=5 fit=35.1mV EKF r=320mV q=1e-08 charRMSE=6.38%
+inr 45 Q=2.022 R0=0.0 R1=93.5 tau1=5 fit=53.9mV EKF r=320mV q=1e-09 charRMSE=7.68%
+inr 0 BJDST_80 40
+inr 0 BJDST_50 40
+inr 0 DST_50 40
+inr 0 DST_80 40
+inr 0 FUDS_50 40
+inr 0 FUDS_80 40
+inr 0 US06_50 40
+inr 0 US06_80 40
+inr 25 BJDST_80 40
+inr 25 BJDST_50 40
+inr 25 DST_50 40
+inr 25 DST_80 40
+inr 25 FUDS_80 40
+inr 25 FUDS_50 40
+inr 25 US06_50 40
+inr 25 US06_80 40
+inr 45 BJDST_50 40
+inr 45 BJDST_80 40
+inr 45 DST_50 40
+inr 45 DST_80 40
+inr 45 FUDS_50 40
+inr 45 FUDS_80 40
+inr 45 US06_50 40
+inr 45 US06_80 40
+inr runs 960
