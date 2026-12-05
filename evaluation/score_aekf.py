@@ -3,10 +3,13 @@ import sys, os, pickle, numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
 from evaluate import load_frame
 RUNS = {'a123': ['results/runs_A123-007_to_A123-008.pkl', 'results/runs_A123-008_to_A123-007.pkl'], 'um': ['results/confirm_runs_um.pkl'],
-        'hg2': ['results/confirm_runs_hg2.pkl'], 'a26': ['results/confirm2_runs_a26.pkl'], 'st': ['results/confirm2_runs_st.pkl'], 'pa': ['results/confirm2_runs_pa.pkl']}
+        'hg2': ['results/confirm_runs_hg2.pkl'], 'a26': ['results/confirm2_runs_a26.pkl'], 'st': ['results/confirm2_runs_st.pkl'], 'pa': ['results/confirm2_runs_pa.pkl'],
+        'inr': ['results/confirm3_runs_inr.pkl'], 's30': ['results/confirm3_runs_s30.pkl']}
 rows = []
+PREFIX = os.environ.get('KF', 'aekf')
+NAME = {'aekf': 'Sage-Husa AEKF', 'baekf': 'Bias-augmented EKF'}[PREFIX]
 for key in sys.argv[1:] or list(RUNS):
-    A = pickle.load(open(f'results/aekf_runs_{key}.pkl', 'rb'))
+    A = pickle.load(open(f'results/{PREFIX}_runs_{key}.pkl', 'rb'))
     amap = {(a['seg'], a['run'], a.get('model_cell')): a for a in A}
     f = load_frame(RUNS[key]); f = f[f.run_idx % 2 == 1]
     parts = []
@@ -20,7 +23,7 @@ for key in sys.argv[1:] or list(RUNS):
     tb = np.where(d.temp <= 0, 'cold', np.where(d.temp >= 40, 'hot', 'mild'))
     c = pd.Series(cov)
     worst = min(c.groupby(tb).mean().min(), c.groupby(pd.cut(y, [-1, .1, .3, .7, .9, 2])).mean().min(), c.groupby(d.fam.values).mean().min())
-    rows.append(dict(cell=key, method='Sage-Husa AEKF', n_points=len(d), cov=cov.mean(), worst=worst, width=(u - l).mean(), wink=wink.mean(),
+    rows.append(dict(cell=key, method=NAME, n_points=len(d), cov=cov.mean(), worst=worst, width=(u - l).mean(), wink=wink.mean(),
                      rmse_aekf=np.sqrt(np.mean((d.a - y) ** 2)), rmse_ekf=np.sqrt(np.mean((d.e - y) ** 2))))
     print(rows[-1], flush=True)
-pd.DataFrame(rows).to_csv('results/aekf_scores.csv', index=False)
+pd.DataFrame(rows).to_csv(f'results/{PREFIX}_scores.csv', index=False)

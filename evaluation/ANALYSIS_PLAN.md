@@ -228,3 +228,11 @@ widened tolerance raised the median envelope only from 0.020 to 0.034 because th
 contract z, pull toward a wrong SOC (model mismatch of a different, likely aged cell), so coverage stayed 30 %.
 Pooled efficiency vs SCP: SA-v2 -34.4 % (v2 -28.4 %). Decision: the idea does not fix the failure it targets; no
 confirmatory test is run and CALB data are not used. The submitted paper is draft v2.
+
+## Amendment 11 — reporting fixes after an external review of draft v2 (2026-12-05T20:41:13+05:30); no method change
+Late-added baseline: bias-augmented EKF (offset state, prior variance B_MAX^2/3, q_b = 1e-10 A^2/step), same seeds and
+corruptions, scored on the test runs of all eight groups: coverage 4.8-80.7 %, worst group 0-38 %.
+Sensitivity (descriptive): DEN-CP v2 with the envelope spec x0.5 / x2 (stored z_half / z_double) on all eight groups:
+coverage change <= 0.9 points, interval-score change <= 1.2 points; valid on 5 / 4 groups (x1: 5).
+Spearman rho(z, |e|) added for INR (0.71; sqrt(P) 0.71) and Samsung 30T (0.83; 0.36).
+Uniform validity bar (cov >= 88 %, worst >= 80 %) applied to every method and round in the manuscript.
