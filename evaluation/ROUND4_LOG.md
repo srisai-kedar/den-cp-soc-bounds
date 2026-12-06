@@ -40,8 +40,8 @@ Script: `evaluation/round4_p2_adaptive.py`, report `evaluation/round4_p2_report.
 the reference rows reproduce the paper (nominal validity SCP 2, Group-SCP 4, v2 5, guard 7; v2 on INR at 2x
 offset 67.9%).
 
-Validity counts (nominal / drift / off2x): SCP 2/2/1, Group-SCP 4/4/1, v2 5/5/2, guard 7/7/6, AdaZ 4/4/1,
-ACI-run(Group-SCP) 5/5/4, ACI-run(AdaZ) 5/5/2.
+[Superseded, see the correction below.] First-run validity counts (nominal / drift / off2x): SCP 2/2/1,
+Group-SCP 4/4/1, v2 5/5/2, guard 7/7/6, AdaZ 4/4/1, ACI-run(Group-SCP) 5/5/4, ACI-run(AdaZ) 5/5/2.
 
 Mean Winkler gain over groups vs Group-SCP, nominal (groups worse by more than 5%): v2 +6.3% (1), guard -5.4% (4),
 AdaZ +5.7% (1), ACI-run(Group-SCP) +11.8% (0), ACI-run(AdaZ) +17.6% (1). At 2x offset: +6.1, +3.5, +3.8, +13.1, +17.0.
@@ -53,3 +53,42 @@ AdaZ +5.7% (1), ACI-run(Group-SCP) +11.8% (0), ACI-run(AdaZ) +17.6% (1). At 2x o
   rate of each finished drive (true SOC known afterwards). A comparison must state this.
 - Stanford fails the worst-group bar for every method except the guard (62% worst group); Group-SCP's worst
   group there is 9%. The Stanford problem is model mismatch (A5), not interval construction.
+
+### Correction (2026-12-06)
+
+Bug: the per-drive ACI keyed drives by (segment, run_idx), which merged each anchor run with the wake run of
+the same index into one "drive". Fixed to (segment, start type, run_idx); both scripts re-run on all eight
+groups. Rows not using ACI are unchanged. Corrected ACI rows:
+ACI-run(Group-SCP) validity 4/5/2 (was 5/5/4), mean Winkler gain vs Group-SCP +15.0% nominal, +15.3% at 2x,
+no group worse by more than 5%. ACI-run(AdaZ) 5/5/1 (was 5/5/2), +19.4% / +18.2%, Stanford -14.4%.
+The earlier claim that ACI raises validity at 2x offset from 1 to 4 groups is withdrawn (corrected: 1 to 2).
+
+## Phase 2b: guarded and per-subgroup per-drive ACI (2026-12-06)
+
+Script: `evaluation/round4_p2b_guarded_aci.py`, report `evaluation/round4_p2b_report.py`
+(`results/r4_p2b_*.csv`, `results/r4_p2b_report.txt`).
+
+Validity (nominal / drift / off2x): guard 7/7/6; ACIsub(Group-SCP) 6/6/3; ACIsub(AdaZ) 5/5/2;
+G-ACI-run(Group-SCP), G-ACI-run(AdaZ), G-ACIsub(Group-SCP), G-ACIsub(AdaZ) all 7/7/6.
+
+Mean Winkler gain vs the guard DEN-CP-G (groups worse by more than 5%), nominal / off2x:
+G-ACI-run(Group-SCP) +5.7% (1) / +3.5% (1); G-ACI-run(AdaZ) +6.2% (1) / +4.7% (1, Stanford -21.7%);
+ACIsub(Group-SCP) +16.6% (0) / +9.8% (1); ACI-run(Group-SCP) +19.0% (0) / +10.7% (1).
+
+- Guarding the per-drive ACI keeps the guard's validity (7/7/6) and is about 4-6% narrower on average.
+- ACIsub(Group-SCP) passes 6 of 8 nominal (fails A123 26650 and Stanford), is never worse than Group-SCP by
+  more than 5% and is 16.6% narrower than the guard, but holds only 3 groups at 2x offset.
+- Adding the adaptive envelope on top of ACI gains about 4-5% more on seven groups and loses about 15-20% on
+  Stanford. The envelope's contribution stays secondary to the per-drive correction.
+
+## A5: Stanford model mismatch (2026-12-06)
+
+The Stanford EKF diverges upward during discharge (end of drive: true 3% / estimate 77% on profile 3; 7% / 97%
+on profile 7). The 2-RC model identified on the GITT test predicts a voltage 40-275 mV below the measured drive
+voltage (rms 44-247 mV on the seven records), mostly through the slow branch (R2 = 16 mOhm, tau2 = 2400 s).
+Re-identifying R0, R1, R2, tau1, tau2 on the other drive profiles (same OCV, leave-one-profile-out) gives
+5-24 mV rms on the held-out profile; R2 falls to about 1.4 mOhm. The same leave-one-profile-out refit on the
+other groups: median rms UM 6 -> 6, HG2 52 -> 45, A123 26650 57 -> 56, Panasonic 81 -> 57, INR 55 -> 32,
+30T 73 -> 53 mV, so the other groups' remaining mismatch is mostly not in the resistances.
+Implication: the Stanford results in all rounds reflect a badly identified model; fixing it needs per-fold
+model identification and regenerated runs.

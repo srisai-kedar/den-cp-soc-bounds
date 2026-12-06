@@ -88,9 +88,9 @@ def select(cal):
 
 def aci(te, cells):
     order = te.reset_index(drop=True)
-    keys = (order.seg + '#' + order.run_idx.astype(str)).values
+    keys = (order.seg + '#' + order.family + '#' + order.run_idx.astype(str)).values
     runs = pd.Series(np.arange(len(order))).groupby(keys, sort=False).apply(np.array)
-    runs = runs.loc[sorted(runs.index, key=lambda k: (k.split('#')[0], int(k.split('#')[1])))]
+    runs = runs.loc[sorted(runs.index, key=lambda k: (k.split('#')[0], int(k.split('#')[2]), k.split('#')[1]))]
     h = np.empty(len(order)); a = ALPHA; y = order.s_true.values; s = order.s_hat.values
     for rows in runs.values:
         hr = cells.half(a, rows); h[rows] = hr
