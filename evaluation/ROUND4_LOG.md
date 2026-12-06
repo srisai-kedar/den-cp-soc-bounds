@@ -211,3 +211,14 @@ Structural rules fixed from this check, before any estimator run on fresh data:
 - LG M50LT (secondary): 60 records (12 cycles x 5 temperatures, three cells), 1 s bin means of the 10 Hz files;
   pseudo-OCV = mean of the 1C CC-charge and 1C discharge curves of each cell's 25 degC capacity test.
 Primary fresh data: 82 records (Turnigy 57, Panasonic 20, Murata 5).
+
+## Phase 4, step 2: confirmatory pipeline and plan (2026-12-06)
+
+Scripts: `experiments/r4_confirm_runs.py`, `evaluation/r4_confirm_eval.py`, `evaluation/r4_confirm_tests.py`,
+`evaluation/r4_confirm_pooled.py`. Plan: `evaluation/ANALYSIS_PLAN.round4.md`, hashes of every frozen file:
+`evaluation/ANALYSIS_PLAN.round4.sha256`.
+Dry run on the old UM group only: the run generator reproduces `experiments/r4_drivefit_all.py` bit for bit (all 3,000
+runs identical in s_hat and z); the evaluation reproduces the exploratory UM row of G-ACI-run(AdaZ) (coverage 96.6%,
+worst subgroup 91.7%); the test script runs end to end (`results/r4c_tests_dryrun.json`; old data, no meaning).
+Dry-run outputs: `results/r4c_eval_um.csv`, `results/r4c_units_um.csv`, `results/r4c_um_log*.txt`.
+Nothing has been run on the fresh drive data.

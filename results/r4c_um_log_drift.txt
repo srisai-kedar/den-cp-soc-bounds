@@ -1,0 +1,30 @@
+T=5 excl=('DST',) n=4 R0=18.2 R1=26.4 tau1=10 R2=110.3 tau2=2400 fit=54.9mV
+fold=DST T=5 tune r=80mV q=1e-07
+T=25 excl=('DST',) n=4 R0=14.2 R1=13.2 tau1=20 R2=27.8 tau2=2400 fit=5.7mV
+fold=DST T=25 tune r=20mV q=1e-07
+T=45 excl=('DST',) n=4 R0=16.9 R1=8.9 tau1=20 R2=21.1 tau2=2400 fit=4.1mV
+fold=DST T=45 tune r=20mV q=1e-07
+T=5 excl=('FUDS',) n=4 R0=22.5 R1=30.7 tau1=20 R2=99.0 tau2=2400 fit=49.9mV
+fold=FUDS T=5 tune r=40mV q=1e-07
+T=25 excl=('FUDS',) n=4 R0=14.4 R1=13.0 tau1=20 R2=28.6 tau2=2400 fit=5.9mV
+fold=FUDS T=25 tune r=20mV q=1e-07
+T=45 excl=('FUDS',) n=4 R0=17.2 R1=8.6 tau1=20 R2=22.2 tau2=2400 fit=4.1mV
+fold=FUDS T=45 tune r=20mV q=1e-07
+T=5 excl=('UDDS',) n=4 R0=18.1 R1=27.2 tau1=10 R2=108.8 tau2=2400 fit=53.8mV
+fold=UDDS T=5 tune r=80mV q=1e-07
+T=25 excl=('UDDS',) n=4 R0=14.2 R1=13.1 tau1=20 R2=27.7 tau2=2400 fit=5.8mV
+fold=UDDS T=25 tune r=20mV q=1e-07
+T=45 excl=('UDDS',) n=4 R0=16.9 R1=8.9 tau1=20 R2=20.9 tau2=2400 fit=4.1mV
+fold=UDDS T=45 tune r=20mV q=1e-07
+T=5 excl=('US06',) n=4 R0=21.7 R1=32.2 tau1=20 R2=97.6 tau2=2400 fit=47.0mV
+fold=US06 T=5 tune r=40mV q=1e-07
+T=25 excl=('US06',) n=4 R0=14.1 R1=13.2 tau1=20 R2=29.8 tau2=2400 fit=5.6mV
+fold=US06 T=25 tune r=20mV q=1e-07
+T=45 excl=('US06',) n=4 R0=16.9 R1=9.0 tau1=20 R2=22.7 tau2=2400 fit=4.1mV
+fold=US06 T=45 tune r=20mV q=1e-07
+T=5 excl=('WLTS',) n=4 R0=18.0 R1=26.6 tau1=10 R2=109.6 tau2=2400 fit=54.6mV
+fold=WLTS T=5 tune r=80mV q=1e-07
+T=25 excl=('WLTS',) n=4 R0=14.1 R1=13.1 tau1=20 R2=27.9 tau2=2400 fit=5.8mV
+fold=WLTS T=25 tune r=20mV q=1e-07
+T=45 excl=('WLTS',) n=4 R0=16.8 R1=8.8 tau1=20 R2=21.2 tau2=2400 fit=4.2mV
+fold=WLTS T=45 tune r=20mV q=1e-07

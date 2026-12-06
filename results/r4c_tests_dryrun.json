@@ -1,0 +1,78 @@
+{
+ "dry_run": {
+  "set": "dry_run",
+  "groups": [
+   "um"
+  ],
+  "H1_groups_valid": 1,
+  "H1_group_detail": {
+   "um": {
+    "cov": 96.62,
+    "worst": 91.65,
+    "valid": true
+   }
+  },
+  "H2_n": 15,
+  "H2_mean_rel_gain": 0.13970556392600716,
+  "H2_p": 0.03154968450315497,
+  "H3_n": 15,
+  "H3_mean_rel_gain": 0.07006242333186648,
+  "H3_p": 0.002099979000209998,
+  "secondary": {
+   "valid_count_nominal": {
+    "ACI-run(AdaZ)": 1,
+    "ACI-run(Group-SCP)": 1,
+    "ACIsub(AdaZ)": 1,
+    "ACIsub(Group-SCP)": 1,
+    "AdaZ": 1,
+    "DEN-CP v2": 1,
+    "DEN-CP-G": 1,
+    "EKF": 0,
+    "G-ACI-run(AdaZ)": 1,
+    "G-ACI-run(Group-SCP)": 1,
+    "G-ACIsub(AdaZ)": 1,
+    "G-ACIsub(Group-SCP)": 1,
+    "Group-SCP": 1,
+    "SCP": 0
+   },
+   "mean_rel_gain_vs_guard_nominal": {
+    "G-ACI-run(AdaZ)": 0.20774497555192503,
+    "G-ACI-run(Group-SCP)": 0.14133900365905727,
+    "Group-SCP": 0.20606777845627888,
+    "SCP": 0.05392531760996495
+   },
+   "valid_count_drift": {
+    "ACI-run(AdaZ)": 1,
+    "ACI-run(Group-SCP)": 1,
+    "ACIsub(AdaZ)": 1,
+    "ACIsub(Group-SCP)": 1,
+    "AdaZ": 1,
+    "DEN-CP v2": 1,
+    "DEN-CP-G": 1,
+    "EKF": 0,
+    "G-ACI-run(AdaZ)": 1,
+    "G-ACI-run(Group-SCP)": 1,
+    "G-ACIsub(AdaZ)": 1,
+    "G-ACIsub(Group-SCP)": 1,
+    "Group-SCP": 1,
+    "SCP": 0
+   },
+   "mean_rel_gain_vs_guard_drift": {
+    "G-ACI-run(AdaZ)": 0.2188090426443112,
+    "G-ACI-run(Group-SCP)": 0.1424182687605643,
+    "Group-SCP": 0.26012113342300264,
+    "SCP": 0.05733375361020929
+   }
+  },
+  "H1_pooled": {
+   "cov": 96.62,
+   "worst": 91.65,
+   "width": 10.45,
+   "wink": 10.93,
+   "valid": true
+  },
+  "H1_pass": true,
+  "H2_pass": true,
+  "H3_pass": true
+ }
+}
