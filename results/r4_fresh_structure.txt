@@ -1,0 +1,165 @@
+TURNIGY
+  T= 40 Q=4.738Ah OCV range 2.800-4.192 V  HPPC 4.6 h
+  T= 25 Q=4.710Ah OCV range 2.800-4.196 V  HPPC 4.6 h
+  T= 10 Q=4.597Ah OCV range 2.800-4.196 V  HPPC 4.4 h
+  T=  0 Q=4.391Ah OCV range 2.800-4.194 V  HPPC 4.8 h
+  T=-10 Q=4.003Ah OCV range 2.800-4.192 V  HPPC 4.2 h
+   40 UDDS    dur  8.21 h  V0 4.194  Imax|7.8| A  Ah out 4.49
+   40 HWFET   dur  2.76 h  V0 4.194  Imax|6.7| A  Ah out 4.50
+   40 LA92    dur  4.16 h  V0 4.193  Imax|15.7| A  Ah out 3.44
+   40 US06    dur  2.07 h  V0 4.192  Imax|13.8| A  Ah out 4.48
+   40 Mixed1  dur  4.32 h  V0 4.194  Imax|15.8| A  Ah out 4.48
+   40 Mixed2  dur  4.41 h  V0 4.194  Imax|15.0| A  Ah out 4.49
+   40 Mixed3  dur  3.91 h  V0 4.194  Imax|15.2| A  Ah out 4.48
+   40 Mixed4  dur  4.20 h  V0 4.191  Imax|15.3| A  Ah out 4.49
+   40 Mixed5  dur  4.20 h  V0 4.193  Imax|15.4| A  Ah out 4.48
+   40 Mixed6  dur  3.99 h  V0 4.194  Imax|15.5| A  Ah out 4.48
+   40 Mixed7  dur  3.82 h  V0 4.194  Imax|15.5| A  Ah out 4.48
+   40 Mixed8  dur  4.37 h  V0 4.192  Imax|15.5| A  Ah out 4.49
+   25 UDDS    dur  6.68 h  V0 4.198  Imax|7.4| A  Ah out 3.72
+   25 HWFET   dur  2.73 h  V0 4.198  Imax|6.6| A  Ah out 4.24
+   25 LA92    dur  4.16 h  V0 4.198  Imax|13.8| A  Ah out 3.46
+   25 US06    dur  2.06 h  V0 4.198  Imax|14.2| A  Ah out 4.46
+   25 Mixed1  dur  4.30 h  V0 4.198  Imax|14.7| A  Ah out 5.08
+   25 Mixed2  dur  1.48 h  V0 4.198  Imax|13.6| A  Ah out 1.47
+   25 Mixed3  dur  3.89 h  V0 4.198  Imax|16.1| A  Ah out 4.46
+   25 Mixed4  dur  4.19 h  V0 4.194  Imax|15.6| A  Ah out 4.47
+   25 Mixed5  dur  4.17 h  V0 4.198  Imax|15.7| A  Ah out 4.47
+   25 Mixed6  dur  3.98 h  V0 4.198  Imax|16.2| A  Ah out 4.46
+   25 Mixed7  dur  3.82 h  V0 4.198  Imax|15.5| A  Ah out 4.46
+   25 Mixed8  dur  4.35 h  V0 4.196  Imax|15.4| A  Ah out 4.47
+   10 UDDS    dur  7.85 h  V0 4.201  Imax|7.8| A  Ah out 4.37
+   10 HWFET   dur  2.65 h  V0 4.201  Imax|6.5| A  Ah out 4.37
+   10 LA92    dur  4.16 h  V0 4.200  Imax|14.0| A  Ah out 3.51
+   10 US06    dur  1.95 h  V0 4.200  Imax|15.6| A  Ah out 4.36
+   10 Mixed1  dur  4.23 h  V0 4.200  Imax|15.6| A  Ah out 4.36
+   10 Mixed2  dur  4.23 h  V0 4.201  Imax|15.0| A  Ah out 4.36
+   10 Mixed3  dur  3.82 h  V0 4.200  Imax|15.4| A  Ah out 4.36
+   10 Mixed4  dur  3.92 h  V0 4.194  Imax|15.1| A  Ah out 4.35
+   10 Mixed5  dur  3.98 h  V0 4.200  Imax|15.6| A  Ah out 4.35
+   10 Mixed6  dur  3.94 h  V0 4.200  Imax|15.7| A  Ah out 4.35
+   10 Mixed7  dur  3.73 h  V0 4.200  Imax|15.7| A  Ah out 4.36
+   10 Mixed8  dur  4.16 h  V0 4.196  Imax|15.8| A  Ah out 4.34
+    0 UDDS    dur  7.47 h  V0 4.201  Imax|7.9| A  Ah out 4.15
+    0 HWFET   dur  2.56 h  V0 4.200  Imax|6.5| A  Ah out 4.17
+    0 LA92    dur  4.16 h  V0 4.201  Imax|10.6| A  Ah out 3.56
+    0 US06    dur  1.90 h  V0 4.199  Imax|13.9| A  Ah out 4.18
+    0 Mixed1  dur  3.75 h  V0 4.196  Imax|14.9| A  Ah out 4.18
+    0 Mixed3  dur  3.66 h  V0 4.202  Imax|14.6| A  Ah out 4.13
+    0 Mixed4  dur  3.66 h  V0 4.191  Imax|14.5| A  Ah out 4.13
+    0 Mixed5  dur  3.67 h  V0 4.202  Imax|15.0| A  Ah out 4.13
+    0 Mixed6  dur  3.62 h  V0 4.202  Imax|14.3| A  Ah out 4.12
+    0 Mixed7  dur  3.65 h  V0 4.202  Imax|15.8| A  Ah out 4.13
+    0 Mixed8  dur  3.64 h  V0 4.195  Imax|17.4| A  Ah out 4.12
+  -10 UDDS    dur  6.67 h  V0 4.201  Imax|8.5| A  Ah out 3.80
+  -10 HWFET   dur  2.25 h  V0 4.202  Imax|6.5| A  Ah out 3.81
+  -10 LA92    dur  4.12 h  V0 4.202  Imax|12.7| A  Ah out 3.80
+  -10 US06    dur  1.62 h  V0 4.202  Imax|16.3| A  Ah out 3.80
+  -10 Mixed1  dur  3.18 h  V0 4.202  Imax|16.0| A  Ah out 3.81
+  -10 Mixed2  dur  3.32 h  V0 4.202  Imax|16.1| A  Ah out 3.80
+  -10 Mixed3  dur  2.92 h  V0 4.199  Imax|17.2| A  Ah out 3.67
+  -10 Mixed4  dur  3.21 h  V0 4.177  Imax|16.2| A  Ah out 3.67
+  -10 Mixed5  dur  0.14 h  V0 4.201  Imax|9.7| A  Ah out 0.15
+  -10 Mixed6  dur  3.21 h  V0 4.201  Imax|16.4| A  Ah out 3.67
+  -10 Mixed7  dur  3.08 h  V0 4.201  Imax|15.8| A  Ah out 3.67
+  -10 Mixed8  dur  3.41 h  V0 4.187  Imax|15.5| A  Ah out 3.67
+records 59 full-start (V0>=4.15): 59
+PANA
+  T= 45 Q=2.826Ah OCV 3.190-4.188 V HPPC 48957 rows
+  T= 25 Q=2.795Ah OCV 3.227-4.155 V HPPC 60000 rows
+  T=  5 Q=2.345Ah OCV 3.402-4.146 V HPPC 47645 rows
+  T= -5 Q=2.128Ah OCV 3.287-4.086 V HPPC 46291 rows
+   45 DST   dur  7.00 h  V0 4.168  Imax|3.00| A  Ah out 2.89  dt median 1.0s
+   45 FUDS  dur  5.59 h  V0 4.171  Imax|4.01| A  Ah out 2.92  dt median 1.0s
+   45 UDDS  dur  6.87 h  V0 4.171  Imax|3.00| A  Ah out 2.90  dt median 1.0s
+   45 WLTS  dur  6.99 h  V0 4.170  Imax|2.95| A  Ah out 2.89  dt median 1.0s
+   45 US06  dur  4.49 h  V0 4.171  Imax|3.89| A  Ah out 2.89  dt median 1.0s
+   25 DST   dur  6.80 h  V0 4.154  Imax|3.00| A  Ah out 2.80  dt median 1.0s
+   25 FUDS  dur  5.37 h  V0 4.163  Imax|4.01| A  Ah out 2.79  dt median 1.0s
+   25 UDDS  dur  6.74 h  V0 4.158  Imax|3.00| A  Ah out 2.85  dt median 1.0s
+   25 WLTS  dur  6.74 h  V0 4.154  Imax|2.95| A  Ah out 2.79  dt median 1.0s
+   25 US06  dur  4.38 h  V0 4.164  Imax|3.89| A  Ah out 2.82  dt median 1.0s
+    5 DST   dur  5.81 h  V0 4.129  Imax|3.00| A  Ah out 2.37  dt median 1.0s
+    5 FUDS  dur  4.59 h  V0 4.237  Imax|4.01| A  Ah out 2.33  dt median 1.0s
+    5 UDDS  dur  5.76 h  V0 4.135  Imax|3.00| A  Ah out 2.43  dt median 1.0s
+    5 WLTS  dur  5.99 h  V0 4.135  Imax|2.95| A  Ah out 2.47  dt median 1.0s
+    5 US06  dur  3.69 h  V0 4.097  Imax|3.89| A  Ah out 2.39  dt median 1.0s
+   -5 DST   dur  4.93 h  V0 4.105  Imax|3.00| A  Ah out 2.00  dt median 1.0s
+   -5 FUDS  dur  3.80 h  V0 4.273  Imax|4.01| A  Ah out 1.94  dt median 1.0s
+   -5 UDDS  dur  4.89 h  V0 4.111  Imax|2.95| A  Ah out 2.02  dt median 1.0s
+   -5 WLTS  dur  3.09 h  V0 4.060  Imax|3.89| A  Ah out 2.00  dt median 1.0s
+   -5 US06  dur  5.00 h  V0 4.110  Imax|3.00| A  Ah out 2.11  dt median 1.0s
+records 20
+MURATA
+  T= -5 Q=2.099Ah OCV 3.032-4.151 V HPPC 52345 rows
+   -5 DST   dur  5.06 h  V0 4.156  Imax|3.00| A  Ah out 2.10  dt median 1.0s
+   -5 FUDS  dur  4.08 h  V0 4.160  Imax|4.01| A  Ah out 2.12  dt median 1.0s
+   -5 UDDS  dur  5.00 h  V0 4.160  Imax|3.00| A  Ah out 2.10  dt median 1.0s
+   -5 WLTS  dur  5.08 h  V0 4.160  Imax|2.95| A  Ah out 2.10  dt median 1.0s
+   -5 US06  dur  3.26 h  V0 4.160  Imax|3.89| A  Ah out 2.10  dt median 1.0s
+records 5
+M50LT
+  NMC063 Q=4.707Ah pseudo-OCV 2.784..3.691..4.127 V monotone=True
+  NMC068 Q=4.713Ah pseudo-OCV 2.835..3.690..4.120 V monotone=True
+  NMC069 Q=4.696Ah pseudo-OCV 2.795..3.691..4.122 V monotone=True
+  45 M50LT-NMC069  PDTCB   dur  6.52 h V0 4.184 Q 4.780 Imax 9.5
+  45 M50LT-NMC069  PDMHC   dur  2.51 h V0 4.184 Q 4.754 Imax 9.5
+  45 M50LT-NMC069  OCTBC   dur  4.62 h V0 4.184 Q 4.751 Imax 10.2
+  45 M50LT-NMC063  BCDC    dur  6.27 h V0 4.188 Q 4.778 Imax 8.2
+  45 M50LT-NMC063  LA92    dur  5.04 h V0 4.184 Q 4.757 Imax 10.2
+  45 M50LT-NMC063  HHDDT   dur  2.82 h V0 4.184 Q 4.759 Imax 9.8
+  45 M50LT-NMC068  CSHVC   dur  5.11 h V0 4.189 Q 4.791 Imax 10.2
+  45 M50LT-NMC068  FTP-72  dur  6.15 h V0 4.185 Q 4.793 Imax 9.8
+  45 M50LT-NMC068  FTP-75  dur  5.42 h V0 4.184 Q 4.806 Imax 10.2
+  45 M50LT-NMC068  HWFET   dur  1.77 h V0 4.185 Q 4.795 Imax 9.4
+  45 M50LT-NMC063  IM      dur  3.32 h V0 4.184 Q 4.758 Imax 10.2
+  45 M50LT-NMC069  US06    dur  3.56 h V0 4.189 Q 4.786 Imax 9.9
+  35 M50LT-NMC069  PDTCB   dur  6.51 h V0 4.183 Q 4.770 Imax 9.6
+  35 M50LT-NMC069  PDMHC   dur  2.49 h V0 4.183 Q 4.691 Imax 10.1
+  35 M50LT-NMC069  OCTBC   dur  4.57 h V0 4.183 Q 4.709 Imax 9.8
+  35 M50LT-NMC063  BCDC    dur  6.20 h V0 4.182 Q 4.743 Imax 7.8
+  35 M50LT-NMC063  LA92    dur  5.02 h V0 4.183 Q 4.689 Imax 10.2
+  35 M50LT-NMC063  HHDDT   dur  2.81 h V0 4.183 Q 4.737 Imax 9.9
+  35 M50LT-NMC068  CSHVC   dur  5.08 h V0 4.183 Q 4.724 Imax 10.1
+  35 M50LT-NMC068  FTP-72  dur  6.15 h V0 4.183 Q 4.779 Imax 9.8
+  35 M50LT-NMC068  FTP-75  dur  5.34 h V0 4.183 Q 4.738 Imax 10.2
+  35 M50LT-NMC068  HWFET   dur  1.76 h V0 4.183 Q 4.763 Imax 9.3
+  35 M50LT-NMC063  IM      dur  3.31 h V0 4.183 Q 4.714 Imax 10.2
+  35 M50LT-NMC069  US06    dur  3.53 h V0 4.182 Q 4.764 Imax 10.1
+  25 M50LT-NMC069  PDTCB   dur  6.25 h V0 4.180 Q 4.715 Imax 9.8
+  25 M50LT-NMC069  PDMHC   dur  2.46 h V0 4.180 Q 4.597 Imax 9.8
+  25 M50LT-NMC069  OCTBC   dur  4.42 h V0 4.180 Q 4.577 Imax 9.5
+  25 M50LT-NMC063  BCDC    dur  6.02 h V0 4.179 Q 4.639 Imax 8.4
+  25 M50LT-NMC063  LA92    dur  4.90 h V0 4.180 Q 4.616 Imax 9.8
+  25 M50LT-NMC063  HHDDT   dur  2.76 h V0 4.180 Q 4.600 Imax 9.9
+  25 M50LT-NMC068  CSHVC   dur  4.95 h V0 4.180 Q 4.630 Imax 9.6
+  25 M50LT-NMC068  FTP-72  dur  6.04 h V0 4.180 Q 4.744 Imax 10.2
+  25 M50LT-NMC068  FTP-75  dur  5.27 h V0 4.180 Q 4.657 Imax 10.2
+  25 M50LT-NMC068  HWFET   dur  1.68 h V0 4.180 Q 4.624 Imax 10.0
+  25 M50LT-NMC063  IM      dur  3.18 h V0 4.180 Q 4.574 Imax 10.2
+  25 M50LT-NMC069  US06    dur  3.40 h V0 4.179 Q 4.595 Imax 9.6
+  15 M50LT-NMC069  PDTCB   dur  5.89 h V0 4.175 Q 4.359 Imax 10.2
+  15 M50LT-NMC069  PDMHC   dur  2.40 h V0 4.175 Q 4.395 Imax 10.2
+  15 M50LT-NMC069  OCTBC   dur  4.29 h V0 4.175 Q 4.443 Imax 10.1
+  15 M50LT-NMC063  BCDC    dur  5.86 h V0 4.175 Q 4.508 Imax 8.9
+  15 M50LT-NMC063  LA92    dur  4.63 h V0 4.175 Q 4.364 Imax 10.2
+  15 M50LT-NMC063  HHDDT   dur  2.71 h V0 4.175 Q 4.417 Imax 10.1
+  15 M50LT-NMC068  CSHVC   dur  4.69 h V0 4.174 Q 4.457 Imax 10.2
+  15 M50LT-NMC068  FTP-72  dur  5.77 h V0 4.174 Q 4.518 Imax 10.2
+  15 M50LT-NMC068  FTP-75  dur  5.13 h V0 4.175 Q 4.498 Imax 10.1
+  15 M50LT-NMC068  HWFET   dur  1.60 h V0 4.175 Q 4.389 Imax 10.0
+  15 M50LT-NMC063  IM      dur  3.06 h V0 4.175 Q 4.414 Imax 10.2
+  15 M50LT-NMC069  US06    dur  3.31 h V0 4.175 Q 4.483 Imax 9.5
+   5 M50LT-NMC069  PDTCB   dur  5.44 h V0 4.167 Q 4.327 Imax 9.7
+   5 M50LT-NMC069  PDMHC   dur  2.33 h V0 4.167 Q 4.288 Imax 9.2
+   5 M50LT-NMC069  OCTBC   dur  3.76 h V0 4.167 Q 4.247 Imax 10.1
+   5 M50LT-NMC063  BCDC    dur  5.19 h V0 4.167 Q 4.357 Imax 8.7
+   5 M50LT-NMC063  LA92    dur  4.23 h V0 4.167 Q 4.208 Imax 10.2
+   5 M50LT-NMC063  HHDDT   dur  2.65 h V0 4.167 Q 4.238 Imax 9.3
+   5 M50LT-NMC068  CSHVC   dur  4.13 h V0 4.165 Q 4.195 Imax 10.2
+   5 M50LT-NMC068  FTP-72  dur  5.01 h V0 4.166 Q 4.184 Imax 10.2
+   5 M50LT-NMC068  FTP-75  dur  4.61 h V0 4.166 Q 4.296 Imax 10.1
+   5 M50LT-NMC068  HWFET   dur  1.55 h V0 4.166 Q 4.328 Imax 9.5
+   5 M50LT-NMC063  IM      dur  2.78 h V0 4.167 Q 4.249 Imax 10.2
+   5 M50LT-NMC069  US06    dur  3.06 h V0 4.167 Q 4.314 Imax 10.0
+records 60

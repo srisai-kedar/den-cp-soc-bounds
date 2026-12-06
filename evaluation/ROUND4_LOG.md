@@ -168,3 +168,46 @@ ACI-run(AdaZ) +26.8% (0) / +13.3% (0).
 Reading. The two leading candidates are G-ACI-run(AdaZ) (7/7/6; +13.9 / +14.3 / +7.8% vs the guard, no group
 worse) and G-ACI-run(Group-SCP) (8/7/5; +11.8 / +12.0 / +4.6%). At 2x offset Stanford and UM remain hard for
 every method (best worst-group 84% and 86%, both from the guard family).
+
+## Phase 3: fresh-data search (2026-12-06)
+
+Used so far (never eligible for confirmation): CALCE A123 LFP, UM (University of Malaya) LFP 18650 1100 mAh,
+LG HG2, A123 26650 m1b (de Souza), Panasonic 18650PF, CALCE INR 18650-20R, Samsung 30T, Stanford 49 Ah LFP.
+
+Candidates (none of their drive-cycle data has been loaded or analysed in this project):
+1. Turnigy Graphene 5000 mAh (Kollmeyer, McMaster; Mendeley 10.17632/4fx8cjprxm.1, CC BY 4.0): six temperatures,
+   HPPC, C/20, capacity tests, UDDS/HWFET/LA92/US06 + eight mixed cycles; same format as HG2/30T.
+2. UM Panasonic NCR18650B and Murata VTC6 (same Mendeley record as the UM LFP cell, 10.17632/29kw38kzwj.1):
+   in the download already on disk but never loaded; same protocol as UM LFP.
+3. LG INR21700 M50LT (Yao and Kowal, TU Berlin DepositOnce, CC BY 4.0, 1.02 GB): three cells, twelve drive cycles,
+   five temperatures, reference SOC by coulomb counting; characterisation content to be checked in its Readme.
+4. CALB L148N58A 58 Ah prismatic NMC (Fasolato et al., Mendeley 10.17632/ycx459r5c3.2): eleven cells, WLTP/UDDS/US06,
+   10/25/40 degC, HPPC, EIS.
+No fresh LFP drive-cycle dataset with characterisation tests was found. Rule from here: fresh data may be
+downloaded and converted, but no estimator or interval method is run on it until the Phase 4 plan is filed.
+
+### Phase 3 data check (2026-12-06; file structure and characterisation tests only, no drive data analysed)
+
+- Turnigy Graphene 5 Ah: unzipped (.mat only) to data/raw/turnigy. Drive cycles at 40, 25, 10, 0, -10 degC
+  (UDDS, HWFET, LA92, US06, Mixed1-8; Mixed2 missing at 0 degC); -20 degC has characterisation only. HPPC, C/20,
+  Cap_1C at every temperature; 25 degC has two HPPC and two UDDS files (duplicate rule to be fixed in the plan).
+- Panasonic NCR18650B (NCA) and Murata VTC6 (NMC), UM download: drive-cycle workbooks with an HPPC sheet at
+  25, 45, 5 and -5 degC (Murata 25 degC: DST, FUDS, UDDS, HPPC only). Same format as the UM LFP cell.
+- LG M50LT (TU Berlin): 3 cells x 4 cycles each at 5, 15, 25, 35, 45 degC, every cycle from 100% after a 2 h rest
+  to 2.5 V. The only characterisation test is a 1C charge/discharge capacity test at 25 degC: no OCV or HPPC test.
+- CALB not downloaded (about 7 GB).
+
+## Phase 4, step 1: fresh-data loaders (2026-12-06; structure only, no estimator or interval method run)
+
+Loader: `src/data_fresh.py` (rules copied from the HG2 and UM loaders). Structure report: `results/r4_fresh_structure.txt`
+(durations, start voltages, capacities, peak currents, OCV ranges only).
+Structural rules fixed from this check, before any estimator run on fresh data:
+- Turnigy: duplicated drive file -> the one with the largest discharged charge (25 degC UDDS: the first file
+  stopped at 3.72 of 4.71 Ah); records discharging < 50% of Q excluded (25 degC Mixed2, -10 degC Mixed5).
+  57 records at 40, 25, 10, 0, -10 degC.
+- Panasonic: UDDS / WLTS / US06 labelled by peak current (3.00 / 2.95 / 3.89 A in every consistent workbook);
+  relabels the rotated -5 degC sheets. 20 records at 45, 25, 5, -5 degC.
+- Murata: -5 degC only (the other workbooks are unsplit cycler exports, the 45 degC one a pulse test). 5 records.
+- LG M50LT (secondary): 60 records (12 cycles x 5 temperatures, three cells), 1 s bin means of the 10 Hz files;
+  pseudo-OCV = mean of the 1C CC-charge and 1C discharge curves of each cell's 25 degC capacity test.
+Primary fresh data: 82 records (Turnigy 57, Panasonic 20, Murata 5).
