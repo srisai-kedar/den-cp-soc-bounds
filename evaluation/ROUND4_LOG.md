@@ -119,3 +119,32 @@ Nominal validity over the eight groups with Stanford replaced by the drive-fit r
 SCP 3, Group-SCP 5, v2 6, guard 8, AdaZ 4, ACI-run(Group-SCP) 5, ACIsub(Group-SCP) 7, every guarded ACI 8.
 Caveat: mixed pipelines (only Stanford re-identified); the other groups' models still come from
 characterisation tests.
+
+## A5 for all groups: drive-identified models (2026-12-06)
+
+Scripts: `experiments/r4_drivefit_all.py` (per-fold runs `results/r4_df_<key>_<fold>.pkl`, not committed;
+logs `results/r4_df_<key>_log.txt`), `evaluation/r4_df_eval.py`, `evaluation/r4_df_report.py`
+(`results/r4_df_eval*.csv`, `results/r4_df_estimator_*.csv`, `results/r4_df_report.txt`). Nominal scenario only.
+
+Groups re-identified: UM, HG2, Panasonic, INR, 30T (and Stanford, above). Model for record q in fold p: fitted
+on the same-temperature drive records whose profile is neither p nor q's; fallback to the characterisation model
+if fewer than 2 fit records remain (logged). EKF noise chosen once per (fold, temperature) on records excluding p
+only: the noise grid choice sees calibration records but never test records. A123 unchanged (already identified
+on the other cell's drive data); A123 26650 unchanged (1-3 records per temperature, nothing left to fit).
+
+Estimator RMSE on test runs, original -> drive-fit (SOC %): HG2 4.09 -> 2.97, INR 4.52 -> 3.07, Panasonic
+11.96 -> 6.16, 30T 7.93 -> 2.42, Stanford 21.57 -> 3.98, UM 3.27 -> 3.17.
+
+Validity over 8 groups, original -> drive-fit: SCP 2 -> 3, Group-SCP 4 -> 4, v2 5 -> 6, guard 7 -> 7 (now fails
+HG2, worst group 74%), AdaZ 4 -> 4, ACI-run(Group-SCP) 4 -> 4, ACIsub(Group-SCP) 6 -> 4,
+G-ACI-run(Group-SCP) 7 -> 8 (the only method valid on all eight), G-ACI-run(AdaZ) 7 -> 7, G-ACIsub 7 -> 7.
+
+Winkler gain, drive-fit pipeline, mean over groups (groups worse by more than 5%):
+vs Group-SCP: v2 -0.5% (3), AdaZ +10.6% (0), ACI-run(Group-SCP) +14.9% (0), ACI-run(AdaZ) +20.3% (0),
+G-ACI-run(Group-SCP) +6.4% (1), G-ACI-run(AdaZ) +8.7% (0).
+vs the guard: G-ACI-run(Group-SCP) +11.8% (0), G-ACI-run(AdaZ) +13.9% (0), ACI-run(AdaZ) +25.0% (0).
+
+Reading. With better models the adaptive envelope (AdaZ) helps on every group (no loss above 5%, +10.6% mean),
+where with the characterisation models it lost 33% on Stanford: the envelope's value depends on model quality,
+consistent with the A5 hypothesis. Fixed-form v2 still loses on three groups. Many variants have now been tried
+on the same eight groups; any choice among them must be confirmed on fresh data.
