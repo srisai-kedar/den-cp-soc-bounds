@@ -1,0 +1,28 @@
+excl=('profile_1',) R0=1.53 R1=1.70 tau1=40 R2=1.33 tau2=2400 fit=10.9mV r=20mV q=1e-07 tuneRMSE=1.84%
+excl=('profile_1', 'profile_2') R0=1.53 R1=1.70 tau1=40 R2=1.19 tau2=2400 fit=11.7mV r=20mV q=1e-07 tuneRMSE=1.62%
+excl=('profile_1', 'profile_3') R0=1.42 R1=1.58 tau1=20 R2=1.66 tau2=2400 fit=10.0mV r=20mV q=1e-07 tuneRMSE=1.81%
+excl=('profile_1', 'profile_4') R0=1.40 R1=1.58 tau1=20 R2=1.57 tau2=2400 fit=11.2mV r=20mV q=1e-07 tuneRMSE=1.91%
+excl=('profile_1', 'profile_5') R0=1.55 R1=1.68 tau1=40 R2=1.32 tau2=2400 fit=12.0mV r=20mV q=1e-07 tuneRMSE=1.94%
+excl=('profile_1', 'profile_6') R0=1.42 R1=1.60 tau1=20 R2=1.57 tau2=2400 fit=10.7mV r=20mV q=1e-07 tuneRMSE=1.83%
+excl=('profile_1', 'profile_7') R0=1.43 R1=1.47 tau1=20 R2=1.78 tau2=600 fit=9.2mV r=20mV q=1e-07 tuneRMSE=1.50%
+excl=('profile_2',) R0=1.53 R1=1.72 tau1=40 R2=1.25 tau2=2400 fit=10.9mV r=20mV q=1e-07 tuneRMSE=1.74%
+excl=('profile_2', 'profile_3') R0=1.52 R1=1.72 tau1=40 R2=1.29 tau2=2400 fit=10.1mV r=20mV q=1e-07 tuneRMSE=1.68%
+excl=('profile_2', 'profile_4') R0=1.51 R1=1.72 tau1=40 R2=1.23 tau2=2400 fit=11.3mV r=20mV q=1e-07 tuneRMSE=1.82%
+excl=('profile_2', 'profile_5') R0=1.56 R1=1.69 tau1=40 R2=1.23 tau2=2400 fit=12.1mV r=20mV q=1e-07 tuneRMSE=1.82%
+excl=('profile_2', 'profile_6') R0=1.54 R1=1.71 tau1=40 R2=1.22 tau2=2400 fit=10.9mV r=20mV q=1e-07 tuneRMSE=1.72%
+excl=('profile_2', 'profile_7') R0=1.42 R1=1.47 tau1=20 R2=1.70 tau2=600 fit=9.2mV r=20mV q=1e-07 tuneRMSE=1.28%
+excl=('profile_3',) R0=1.41 R1=1.61 tau1=20 R2=1.70 tau2=2400 fit=9.5mV r=20mV q=1e-07 tuneRMSE=1.88%
+excl=('profile_3', 'profile_4') R0=1.40 R1=1.59 tau1=20 R2=1.69 tau2=2400 fit=9.8mV r=20mV q=1e-07 tuneRMSE=1.96%
+excl=('profile_3', 'profile_5') R0=1.55 R1=1.69 tau1=40 R2=1.43 tau2=2400 fit=10.5mV r=20mV q=1e-07 tuneRMSE=1.99%
+excl=('profile_3', 'profile_6') R0=1.43 R1=1.61 tau1=20 R2=1.68 tau2=2400 fit=9.1mV r=20mV q=1e-07 tuneRMSE=1.88%
+excl=('profile_3', 'profile_7') R0=1.43 R1=1.48 tau1=20 R2=2.07 tau2=600 fit=7.0mV r=20mV q=1e-07 tuneRMSE=1.46%
+excl=('profile_4',) R0=1.51 R1=1.72 tau1=40 R2=1.36 tau2=2400 fit=10.6mV r=20mV q=1e-07 tuneRMSE=1.96%
+excl=('profile_4', 'profile_5') R0=1.53 R1=1.70 tau1=40 R2=1.34 tau2=2400 fit=11.6mV r=20mV q=1e-07 tuneRMSE=2.06%
+excl=('profile_4', 'profile_6') R0=1.41 R1=1.61 tau1=20 R2=1.60 tau2=2400 fit=10.5mV r=20mV q=1e-07 tuneRMSE=1.97%
+excl=('profile_4', 'profile_7') R0=1.42 R1=1.47 tau1=20 R2=1.85 tau2=600 fit=9.0mV r=20mV q=1e-07 tuneRMSE=1.55%
+excl=('profile_5',) R0=1.55 R1=1.70 tau1=40 R2=1.35 tau2=2400 fit=11.2mV r=20mV q=1e-07 tuneRMSE=1.98%
+excl=('profile_5', 'profile_6') R0=1.56 R1=1.70 tau1=40 R2=1.34 tau2=2400 fit=11.2mV r=20mV q=1e-07 tuneRMSE=2.00%
+excl=('profile_5', 'profile_7') R0=1.45 R1=1.44 tau1=20 R2=1.85 tau2=600 fit=9.5mV r=20mV q=1e-07 tuneRMSE=1.58%
+excl=('profile_6',) R0=1.54 R1=1.72 tau1=40 R2=1.35 tau2=2400 fit=10.2mV r=20mV q=1e-07 tuneRMSE=1.90%
+excl=('profile_6', 'profile_7') R0=1.44 R1=1.49 tau1=20 R2=1.83 tau2=600 fit=8.3mV r=20mV q=1e-07 tuneRMSE=1.51%
+excl=('profile_7',) R0=1.44 R1=1.47 tau1=20 R2=1.84 tau2=600 fit=8.8mV r=20mV q=1e-07 tuneRMSE=1.50%

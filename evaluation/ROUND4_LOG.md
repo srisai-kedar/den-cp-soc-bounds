@@ -92,3 +92,30 @@ other groups: median rms UM 6 -> 6, HG2 52 -> 45, A123 26650 57 -> 56, Panasonic
 30T 73 -> 53 mV, so the other groups' remaining mismatch is mostly not in the resistances.
 Implication: the Stanford results in all rounds reflect a badly identified model; fixing it needs per-fold
 model identification and regenerated runs.
+
+## A5 fix: Stanford with drive-identified models (2026-12-06)
+
+Scripts: `experiments/r4_st_drivefit.py` (runs, about 10 min; writes `results/r4_st_drivefit_runs.pkl`, not
+committed, and `results/r4_st_drivefit_log.txt`), `evaluation/r4_st_eval.py` (`results/r4_st_eval*.csv`,
+`results/r4_st_estimator.csv`, `results/r4_st_eval_report.txt`). Nominal scenario only.
+
+Nested per-fold identification: in LOPO fold p, the model for record q is fitted on the drive profiles excluding
+p and q (only p when q = p), so the test profile never enters a model of its fold and calibration records are as
+out-of-sample as test records. Same OCV, capacity, identify() grid and EKF noise grid as the original build;
+noise chosen on 10 s-averaged fit profiles. Same sensor-corruption seeds as the original runs.
+
+Model: R2 1.2-1.8 mOhm (was 16.0), fit 8.8-12.0 mV, in-sample EKF RMSE 1.5-1.9% (original model on its own
+characterisation test: 31.8%).
+Estimator RMSE on test runs, drive-fit vs original (SOC %): 2.9 vs 19.3, 7.1 vs 6.5, 3.4 vs 42.9, 1.8 vs 7.4,
+2.0 vs 6.5, 2.9 vs 22.5, 7.7 vs 45.9 (profiles 1-7). Profile 2 is slightly worse (max |error| 27% vs 14%).
+
+Stanford intervals with drive-fit models: valid for SCP, Group-SCP, v2, guard, ACI-run(Group-SCP),
+ACIsub(Group-SCP) and all guarded ACI variants; not valid for AdaZ and the AdaZ-based unguarded ACI (coverage
+86.2-87.7%) or the EKF (67.3%). Mean width falls from 46-83% SOC to 12.6-24.8%.
+Winkler gain on Stanford vs the guard: ACI-run(Group-SCP) +22.7%, ACIsub(Group-SCP) +22.7%,
+G-ACI-run(Group-SCP) +21.2%, G-ACIsub(Group-SCP) +21.8%, v2 -2.8%.
+
+Nominal validity over the eight groups with Stanford replaced by the drive-fit runs (other groups unchanged):
+SCP 3, Group-SCP 5, v2 6, guard 8, AdaZ 4, ACI-run(Group-SCP) 5, ACIsub(Group-SCP) 7, every guarded ACI 8.
+Caveat: mixed pipelines (only Stanford re-identified); the other groups' models still come from
+characterisation tests.

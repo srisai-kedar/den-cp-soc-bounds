@@ -1,0 +1,62 @@
+
+Estimator error on test runs (SOC %)
+              rmse          mean_abs           max_abs         
+models    drivefit original drivefit original drivefit original
+fold                                                           
+profile_1      2.9     19.3      2.4     14.8      8.7     39.2
+profile_2      7.1      6.5      4.3      5.5     27.0     13.9
+profile_3      3.4     42.9      2.5     35.1     12.3     82.6
+profile_4      1.8      7.4      1.2      5.7      7.3     22.2
+profile_5      2.0      6.5      1.5      5.5      7.9     12.8
+profile_6      2.9     22.5      2.2     17.1      7.2     48.2
+profile_7      7.7     45.9      6.7     37.2     14.5     93.6
+
+Interval methods
+                            cov                 worst                 width               valid         
+models                 drivefit   original   drivefit   original   drivefit   original drivefit original
+method                                                                                                  
+ACI-run(AdaZ)         87.530782  87.565071  86.118033  30.798722  15.284134  48.615616    False    False
+ACI-run(Group-SCP)    88.190584  92.623206  85.457935    34.2918  12.625088  58.573865     True    False
+ACIsub(AdaZ)          87.715734  87.083468  86.164694   22.57721  15.481716  49.763288    False    False
+ACIsub(Group-SCP)     88.915327  91.998732  86.240682  24.238552  13.093558   60.95793     True    False
+AdaZ                  86.182604  80.068786  80.191693   8.647497  15.785825  45.614134    False    False
+DEN-CP v2             90.384555  87.245041  82.321619  40.191693  22.801077  68.187986     True    False
+DEN-CP-G              93.728245   94.48416  86.964856  61.576145  24.821331   83.43622     True    False
+EKF                     67.2546  30.365956   2.747604        0.0   5.987387   6.107959    False    False
+G-ACI-run(AdaZ)       91.465176  93.781756  88.004539  37.167199  17.673478  78.147685     True    False
+G-ACI-run(Group-SCP)  90.701468  95.801166  87.344788  37.167199  14.480112  81.887688     True    False
+G-ACIsub(AdaZ)        91.164888  93.517835  88.136315  36.741214  17.766687  77.245666     True    False
+G-ACIsub(Group-SCP)   90.571586  95.385543  86.943557  36.741214  14.579078   81.08437     True    False
+Group-SCP             88.012386  85.056785  82.087327   8.988285  14.284057  54.933812     True    False
+SCP                    88.40463  86.999304  85.047923  32.673056   12.69823  70.974087     True    False
+
+Stanford drive-fit, Winkler gain (%) vs Group-SCP and vs guard
+ACI-run(AdaZ)          vs Group-SCP   12.4   vs guard   20.7
+ACI-run(Group-SCP)     vs Group-SCP   14.5   vs guard   22.7
+ACIsub(AdaZ)           vs Group-SCP   13.8   vs guard   22.0
+ACIsub(Group-SCP)      vs Group-SCP   14.5   vs guard   22.7
+AdaZ                   vs Group-SCP   -2.2   vs guard    7.6
+DEN-CP v2              vs Group-SCP  -13.6   vs guard   -2.8
+DEN-CP-G               vs Group-SCP  -10.5   vs guard    0.0
+EKF                    vs Group-SCP   -2.4   vs guard    7.4
+G-ACI-run(AdaZ)        vs Group-SCP    8.5   vs guard   17.2
+G-ACI-run(Group-SCP)   vs Group-SCP   12.9   vs guard   21.2
+G-ACIsub(AdaZ)         vs Group-SCP    9.8   vs guard   18.4
+G-ACIsub(Group-SCP)    vs Group-SCP   13.6   vs guard   21.8
+Group-SCP              vs Group-SCP    0.0   vs guard    9.5
+SCP                    vs Group-SCP    6.4   vs guard   15.3
+
+Nominal validity over 8 groups, Stanford with drive-fit models (other groups unchanged)
+ACI-run(AdaZ)          5
+ACI-run(Group-SCP)     5
+ACIsub(AdaZ)           5
+ACIsub(Group-SCP)      7
+AdaZ                   4
+DEN-CP v2              6
+DEN-CP-G               8
+G-ACI-run(AdaZ)        8
+G-ACI-run(Group-SCP)   8
+G-ACIsub(AdaZ)         8
+G-ACIsub(Group-SCP)    8
+Group-SCP              5
+SCP                    3
