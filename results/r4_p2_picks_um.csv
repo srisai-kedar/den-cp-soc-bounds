@@ -1,0 +1,16 @@
+set,scenario,fold,pick
+um,nominal,um|None|lopo=DST,z^1.0
+um,nominal,um|None|lopo=FUDS,z^0.5
+um,nominal,um|None|lopo=UDDS,z^1.0
+um,nominal,um|None|lopo=WLTS,z^1.0
+um,nominal,um|None|lopo=US06,z^1.0
+um,drift,um|None|lopo=DST,z^1.0
+um,drift,um|None|lopo=FUDS,z^0.5
+um,drift,um|None|lopo=UDDS,z^1.0
+um,drift,um|None|lopo=WLTS,z^1.0
+um,drift,um|None|lopo=US06,z^1.0
+um,off2x,um|None|lopo=DST,z^1.0
+um,off2x,um|None|lopo=FUDS,z^0.5
+um,off2x,um|None|lopo=UDDS,z^1.0
+um,off2x,um|None|lopo=WLTS,z^1.0
+um,off2x,um|None|lopo=US06,z^1.0

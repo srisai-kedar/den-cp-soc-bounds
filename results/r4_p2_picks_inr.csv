@@ -1,0 +1,13 @@
+set,scenario,fold,pick
+inr,nominal,DST,z^1.0
+inr,nominal,FUDS,z^1.0
+inr,nominal,US06,z^1.0
+inr,nominal,BJDST,z^1.0
+inr,drift,DST,z^1.0
+inr,drift,FUDS,z^1.0
+inr,drift,US06,z^1.0
+inr,drift,BJDST,z^1.0
+inr,off2x,DST,z^1.0
+inr,off2x,FUDS,z^1.0
+inr,off2x,US06,z^1.0
+inr,off2x,BJDST,z^1.0

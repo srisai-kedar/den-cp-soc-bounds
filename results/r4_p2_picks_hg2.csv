@@ -1,0 +1,13 @@
+set,scenario,fold,pick
+hg2,nominal,hg2|None|lopo=UDDS,z^0.5
+hg2,nominal,hg2|None|lopo=HWFET,z^0.5
+hg2,nominal,hg2|None|lopo=LA92,z^0.5
+hg2,nominal,hg2|None|lopo=US06,z^0.5
+hg2,drift,hg2|None|lopo=UDDS,z^0.5
+hg2,drift,hg2|None|lopo=HWFET,z^0.5
+hg2,drift,hg2|None|lopo=LA92,z^0.5
+hg2,drift,hg2|None|lopo=US06,z^0.5
+hg2,off2x,hg2|None|lopo=UDDS,z^0.5
+hg2,off2x,hg2|None|lopo=HWFET,z^0.5
+hg2,off2x,hg2|None|lopo=LA92,z^0.5
+hg2,off2x,hg2|None|lopo=US06,z^0.5

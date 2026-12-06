@@ -1,0 +1,13 @@
+set,scenario,fold,pick
+s30,nominal,UDDS,z^1.0
+s30,nominal,HWFET,z^1.0
+s30,nominal,LA92,z^1.0
+s30,nominal,US06,z^1.0
+s30,drift,UDDS,z^1.0
+s30,drift,HWFET,z^1.0
+s30,drift,LA92,z^1.0
+s30,drift,US06,z^1.0
+s30,off2x,UDDS,z^1.0
+s30,off2x,HWFET,z^1.0
+s30,off2x,LA92,z^1.0
+s30,off2x,US06,z^1.0

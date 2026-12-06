@@ -1,0 +1,148 @@
+m,seg,fold,w,set,scenario
+ACI-run(AdaZ),ST-49Ah|25|profile_1,profile_1,0.9154404976741085,st,nominal
+ACI-run(AdaZ),ST-49Ah|25|profile_2,profile_2,0.45718847614438796,st,nominal
+ACI-run(AdaZ),ST-49Ah|25|profile_3,profile_3,1.7046080927361351,st,nominal
+ACI-run(AdaZ),ST-49Ah|25|profile_4,profile_4,0.43048266537948116,st,nominal
+ACI-run(AdaZ),ST-49Ah|25|profile_5,profile_5,0.39824265031930495,st,nominal
+ACI-run(AdaZ),ST-49Ah|25|profile_6,profile_6,0.5702545198933512,st,nominal
+ACI-run(AdaZ),ST-49Ah|25|profile_7,profile_7,3.955635771609554,st,nominal
+ACI-run(Group-SCP),ST-49Ah|25|profile_1,profile_1,1.0442403617685778,st,nominal
+ACI-run(Group-SCP),ST-49Ah|25|profile_2,profile_2,0.5279433708694148,st,nominal
+ACI-run(Group-SCP),ST-49Ah|25|profile_3,profile_3,1.7046080927361351,st,nominal
+ACI-run(Group-SCP),ST-49Ah|25|profile_4,profile_4,0.4983973697180294,st,nominal
+ACI-run(Group-SCP),ST-49Ah|25|profile_5,profile_5,0.4742757273417257,st,nominal
+ACI-run(Group-SCP),ST-49Ah|25|profile_6,profile_6,0.6724007853326133,st,nominal
+ACI-run(Group-SCP),ST-49Ah|25|profile_7,profile_7,1.188110713571527,st,nominal
+AdaZ,ST-49Ah|25|profile_1,profile_1,1.4418126860708664,st,nominal
+AdaZ,ST-49Ah|25|profile_2,profile_2,0.49750324464234447,st,nominal
+AdaZ,ST-49Ah|25|profile_3,profile_3,1.9857617896499522,st,nominal
+AdaZ,ST-49Ah|25|profile_4,profile_4,0.41730424034938945,st,nominal
+AdaZ,ST-49Ah|25|profile_5,profile_5,0.43288115813920536,st,nominal
+AdaZ,ST-49Ah|25|profile_6,profile_6,0.615255447435952,st,nominal
+AdaZ,ST-49Ah|25|profile_7,profile_7,4.213835390263838,st,nominal
+DEN-CP v2,ST-49Ah|25|profile_1,profile_1,1.5881026383347663,st,nominal
+DEN-CP v2,ST-49Ah|25|profile_2,profile_2,0.7635834171037941,st,nominal
+DEN-CP v2,ST-49Ah|25|profile_3,profile_3,1.2777448802997464,st,nominal
+DEN-CP v2,ST-49Ah|25|profile_4,profile_4,0.6664055562346419,st,nominal
+DEN-CP v2,ST-49Ah|25|profile_5,profile_5,0.6593305427976767,st,nominal
+DEN-CP v2,ST-49Ah|25|profile_6,profile_6,0.7840023913269799,st,nominal
+DEN-CP v2,ST-49Ah|25|profile_7,profile_7,1.7719902111104342,st,nominal
+DEN-CP-G,ST-49Ah|25|profile_1,profile_1,0.8489048284220202,st,nominal
+DEN-CP-G,ST-49Ah|25|profile_2,profile_2,0.910673353774612,st,nominal
+DEN-CP-G,ST-49Ah|25|profile_3,profile_3,1.2070461525284772,st,nominal
+DEN-CP-G,ST-49Ah|25|profile_4,profile_4,0.8801120248254118,st,nominal
+DEN-CP-G,ST-49Ah|25|profile_5,profile_5,0.8718853738754619,st,nominal
+DEN-CP-G,ST-49Ah|25|profile_6,profile_6,0.8124825674846413,st,nominal
+DEN-CP-G,ST-49Ah|25|profile_7,profile_7,1.4041767878313358,st,nominal
+Group-SCP,ST-49Ah|25|profile_1,profile_1,1.4483547420340686,st,nominal
+Group-SCP,ST-49Ah|25|profile_2,profile_2,0.5744494753518673,st,nominal
+Group-SCP,ST-49Ah|25|profile_3,profile_3,1.9857617896499522,st,nominal
+Group-SCP,ST-49Ah|25|profile_4,profile_4,0.5127902102352228,st,nominal
+Group-SCP,ST-49Ah|25|profile_5,profile_5,0.5217855005394015,st,nominal
+Group-SCP,ST-49Ah|25|profile_6,profile_6,0.7129528584486591,st,nominal
+Group-SCP,ST-49Ah|25|profile_7,profile_7,1.444774034198765,st,nominal
+SCP,ST-49Ah|25|profile_1,profile_1,0.826966473379019,st,nominal
+SCP,ST-49Ah|25|profile_2,profile_2,0.8571139557564792,st,nominal
+SCP,ST-49Ah|25|profile_3,profile_3,2.8941467969918984,st,nominal
+SCP,ST-49Ah|25|profile_4,profile_4,0.8094131023454515,st,nominal
+SCP,ST-49Ah|25|profile_5,profile_5,0.8138431786591155,st,nominal
+SCP,ST-49Ah|25|profile_6,profile_6,0.5970330261410763,st,nominal
+SCP,ST-49Ah|25|profile_7,profile_7,2.7462081578874487,st,nominal
+ACI-run(AdaZ),ST-49Ah|25|profile_1,profile_1,0.898666889736945,st,drift
+ACI-run(AdaZ),ST-49Ah|25|profile_2,profile_2,0.4604612270657927,st,drift
+ACI-run(AdaZ),ST-49Ah|25|profile_3,profile_3,1.6117083595090356,st,drift
+ACI-run(AdaZ),ST-49Ah|25|profile_4,profile_4,0.42413488138554856,st,drift
+ACI-run(AdaZ),ST-49Ah|25|profile_5,profile_5,0.4044696682293249,st,drift
+ACI-run(AdaZ),ST-49Ah|25|profile_6,profile_6,0.5713847179690841,st,drift
+ACI-run(AdaZ),ST-49Ah|25|profile_7,profile_7,3.9544583464531446,st,drift
+ACI-run(Group-SCP),ST-49Ah|25|profile_1,profile_1,1.0444089304813529,st,drift
+ACI-run(Group-SCP),ST-49Ah|25|profile_2,profile_2,0.5362896218405999,st,drift
+ACI-run(Group-SCP),ST-49Ah|25|profile_3,profile_3,1.6117083595090356,st,drift
+ACI-run(Group-SCP),ST-49Ah|25|profile_4,profile_4,0.4919281738365028,st,drift
+ACI-run(Group-SCP),ST-49Ah|25|profile_5,profile_5,0.5041506605124236,st,drift
+ACI-run(Group-SCP),ST-49Ah|25|profile_6,profile_6,0.6735186684804433,st,drift
+ACI-run(Group-SCP),ST-49Ah|25|profile_7,profile_7,1.1896753675754315,st,drift
+AdaZ,ST-49Ah|25|profile_1,profile_1,1.4062012956907204,st,drift
+AdaZ,ST-49Ah|25|profile_2,profile_2,0.5007588989705514,st,drift
+AdaZ,ST-49Ah|25|profile_3,profile_3,1.8715518222423768,st,drift
+AdaZ,ST-49Ah|25|profile_4,profile_4,0.41149425746248847,st,drift
+AdaZ,ST-49Ah|25|profile_5,profile_5,0.4393787996474154,st,drift
+AdaZ,ST-49Ah|25|profile_6,profile_6,0.6163448974895072,st,drift
+AdaZ,ST-49Ah|25|profile_7,profile_7,4.213686597588846,st,drift
+DEN-CP v2,ST-49Ah|25|profile_1,profile_1,1.7590185929221611,st,drift
+DEN-CP v2,ST-49Ah|25|profile_2,profile_2,0.7696640720816508,st,drift
+DEN-CP v2,ST-49Ah|25|profile_3,profile_3,1.3477961758773649,st,drift
+DEN-CP v2,ST-49Ah|25|profile_4,profile_4,0.6542121163667957,st,drift
+DEN-CP v2,ST-49Ah|25|profile_5,profile_5,0.6718795430971062,st,drift
+DEN-CP v2,ST-49Ah|25|profile_6,profile_6,0.7910716719283564,st,drift
+DEN-CP v2,ST-49Ah|25|profile_7,profile_7,1.7709324226357128,st,drift
+DEN-CP-G,ST-49Ah|25|profile_1,profile_1,0.8510888396602545,st,drift
+DEN-CP-G,ST-49Ah|25|profile_2,profile_2,0.9135249725324498,st,drift
+DEN-CP-G,ST-49Ah|25|profile_3,profile_3,1.2297587317634107,st,drift
+DEN-CP-G,ST-49Ah|25|profile_4,profile_4,0.8748139170294947,st,drift
+DEN-CP-G,ST-49Ah|25|profile_5,profile_5,0.8748586363625906,st,drift
+DEN-CP-G,ST-49Ah|25|profile_6,profile_6,0.814226327119664,st,drift
+DEN-CP-G,ST-49Ah|25|profile_7,profile_7,1.40277680108943,st,drift
+Group-SCP,ST-49Ah|25|profile_1,profile_1,1.4196718240743231,st,drift
+Group-SCP,ST-49Ah|25|profile_2,profile_2,0.5784972945560309,st,drift
+Group-SCP,ST-49Ah|25|profile_3,profile_3,1.8715518222423768,st,drift
+Group-SCP,ST-49Ah|25|profile_4,profile_4,0.5053928393462025,st,drift
+Group-SCP,ST-49Ah|25|profile_5,profile_5,0.5300456193366284,st,drift
+Group-SCP,ST-49Ah|25|profile_6,profile_6,0.7144751246538062,st,drift
+Group-SCP,ST-49Ah|25|profile_7,profile_7,1.4472215373112436,st,drift
+SCP,ST-49Ah|25|profile_1,profile_1,0.8284305210556788,st,drift
+SCP,ST-49Ah|25|profile_2,profile_2,0.8587333631403848,st,drift
+SCP,ST-49Ah|25|profile_3,profile_3,2.8850562118942937,st,drift
+SCP,ST-49Ah|25|profile_4,profile_4,0.8062343603332441,st,drift
+SCP,ST-49Ah|25|profile_5,profile_5,0.814290907750461,st,drift
+SCP,ST-49Ah|25|profile_6,profile_6,0.5990789388562238,st,drift
+SCP,ST-49Ah|25|profile_7,profile_7,2.748219404525804,st,drift
+ACI-run(AdaZ),ST-49Ah|25|profile_1,profile_1,0.9287811243618049,st,off2x
+ACI-run(AdaZ),ST-49Ah|25|profile_2,profile_2,0.474696279439713,st,off2x
+ACI-run(AdaZ),ST-49Ah|25|profile_3,profile_3,1.7430723934376746,st,off2x
+ACI-run(AdaZ),ST-49Ah|25|profile_4,profile_4,0.4499323370646749,st,off2x
+ACI-run(AdaZ),ST-49Ah|25|profile_5,profile_5,0.4061382244503168,st,off2x
+ACI-run(AdaZ),ST-49Ah|25|profile_6,profile_6,0.5262055194508529,st,off2x
+ACI-run(AdaZ),ST-49Ah|25|profile_7,profile_7,3.9494853966641537,st,off2x
+ACI-run(Group-SCP),ST-49Ah|25|profile_1,profile_1,1.0485118566261427,st,off2x
+ACI-run(Group-SCP),ST-49Ah|25|profile_2,profile_2,0.5574577936948437,st,off2x
+ACI-run(Group-SCP),ST-49Ah|25|profile_3,profile_3,1.7430723934376746,st,off2x
+ACI-run(Group-SCP),ST-49Ah|25|profile_4,profile_4,0.5383467441313738,st,off2x
+ACI-run(Group-SCP),ST-49Ah|25|profile_5,profile_5,0.5023195079811003,st,off2x
+ACI-run(Group-SCP),ST-49Ah|25|profile_6,profile_6,0.6137557883943671,st,off2x
+ACI-run(Group-SCP),ST-49Ah|25|profile_7,profile_7,1.1839688671376634,st,off2x
+AdaZ,ST-49Ah|25|profile_1,profile_1,1.2044949786900905,st,off2x
+AdaZ,ST-49Ah|25|profile_2,profile_2,0.5184065682411371,st,off2x
+AdaZ,ST-49Ah|25|profile_3,profile_3,2.033571112223638,st,off2x
+AdaZ,ST-49Ah|25|profile_4,profile_4,0.4362180852262812,st,off2x
+AdaZ,ST-49Ah|25|profile_5,profile_5,0.44279538658059214,st,off2x
+AdaZ,ST-49Ah|25|profile_6,profile_6,0.5784410654535799,st,off2x
+AdaZ,ST-49Ah|25|profile_7,profile_7,4.209252870023075,st,off2x
+DEN-CP v2,ST-49Ah|25|profile_1,profile_1,1.3535831225381576,st,off2x
+DEN-CP v2,ST-49Ah|25|profile_2,profile_2,0.8088752811532045,st,off2x
+DEN-CP v2,ST-49Ah|25|profile_3,profile_3,1.1783556080747697,st,off2x
+DEN-CP v2,ST-49Ah|25|profile_4,profile_4,0.7051948486377065,st,off2x
+DEN-CP v2,ST-49Ah|25|profile_5,profile_5,0.6976259208459252,st,off2x
+DEN-CP v2,ST-49Ah|25|profile_6,profile_6,0.8502406157140125,st,off2x
+DEN-CP v2,ST-49Ah|25|profile_7,profile_7,1.7601268410781366,st,off2x
+DEN-CP-G,ST-49Ah|25|profile_1,profile_1,0.8592019320923587,st,off2x
+DEN-CP-G,ST-49Ah|25|profile_2,profile_2,0.925073737877042,st,off2x
+DEN-CP-G,ST-49Ah|25|profile_3,profile_3,1.09051628412774,st,off2x
+DEN-CP-G,ST-49Ah|25|profile_4,profile_4,0.8954440898278477,st,off2x
+DEN-CP-G,ST-49Ah|25|profile_5,profile_5,0.8835368270503485,st,off2x
+DEN-CP-G,ST-49Ah|25|profile_6,profile_6,0.8765005956009349,st,off2x
+DEN-CP-G,ST-49Ah|25|profile_7,profile_7,1.3945241703632887,st,off2x
+Group-SCP,ST-49Ah|25|profile_1,profile_1,1.2099226332038848,st,off2x
+Group-SCP,ST-49Ah|25|profile_2,profile_2,0.6020915129248532,st,off2x
+Group-SCP,ST-49Ah|25|profile_3,profile_3,2.033571112223638,st,off2x
+Group-SCP,ST-49Ah|25|profile_4,profile_4,0.5459603321950174,st,off2x
+Group-SCP,ST-49Ah|25|profile_5,profile_5,0.5409020640106026,st,off2x
+Group-SCP,ST-49Ah|25|profile_6,profile_6,0.6644360329935336,st,off2x
+Group-SCP,ST-49Ah|25|profile_7,profile_7,1.4386032838127705,st,off2x
+SCP,ST-49Ah|25|profile_1,profile_1,0.8339233660650768,st,off2x
+SCP,ST-49Ah|25|profile_2,profile_2,0.869764432393104,st,off2x
+SCP,ST-49Ah|25|profile_3,profile_3,2.8235159996599744,st,off2x
+SCP,ST-49Ah|25|profile_4,profile_4,0.8182387356604277,st,off2x
+SCP,ST-49Ah|25|profile_5,profile_5,0.8233392464041009,st,off2x
+SCP,ST-49Ah|25|profile_6,profile_6,0.6375831077868047,st,off2x
+SCP,ST-49Ah|25|profile_7,profile_7,2.7433380955962567,st,off2x
