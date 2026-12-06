@@ -25,7 +25,7 @@ chk('diag INR model-consistent', (D.loc['inr', 'ekf_mode'], D.loc['inr', 'baekf_
 chk('diag INR measured', (D.loc['inr', 'ekf_meas'], D.loc['inr', 'baekf_meas']), f"INR: {D.loc['inr','ekf_meas']:.1f} to {D.loc['inr','baekf_meas']:.1f}\\,\\%")
 print('  model-consistent better on', int((D.baekf_mode < D.ekf_mode).sum()), '| measured worse on', int((D.baekf_meas > D.ekf_meas).sum()), 'of', len(D))
 S = pd.read_csv('results/baekf_sweep_inr.csv'); b = S[(S.r_mult == 64)].iloc[0]; e = S[S.filt == 'EKF'].iloc[0]
-chk('sweep r x64', (b.rmse, b['cov'], e.rmse), f"its RMSE fell to {b.rmse:.1f}\\,\\% and its coverage rose to {b['cov']:.0f}\\,\\%")
+chk('sweep r x64', (b.rmse, b['cov'], e.rmse), f"its RMSE fell only to {b.rmse:.1f}\\,\\% and its coverage reached only {b['cov']:.0f}\\,\\%")
 
 E = pd.read_csv('results/envelope_isolation.csv')
 B = E[E.part == 'B'].set_index('group')
@@ -50,7 +50,7 @@ for g in ['um', 'hg2']:
 X = pd.read_csv('results/stress_all.csv')
 pv = X.pivot_table(index=['set', 'method'], columns='scenario', values='cov')
 d_drift = (pv.drift - pv.nominal).xs('DEN-CP v2', level='method').abs().max()
-chk('stress drift v2 max change', d_drift, f"moved by at most {d_drift:.1f} points")
+print('  drift v2 max change', round(d_drift, 1))
 v2 = pv.xs('DEN-CP v2', level='method'); drop = (v2.nominal - v2.off2x); k = drop.idxmax()
 chk('stress 2x v2 INR', (v2.loc[k, 'nominal'], v2.loc[k, 'off2x']), f"(INR: {v2.loc['inr','nominal']:.1f} to {v2.loc['inr','off2x']:.1f}\\,\\%)")
 scp = pv.xs('SCP', level='method')
@@ -58,4 +58,9 @@ chk('stress 2x drops', (drop.max(), (scp.nominal - scp.off2x).max()), f"lost up 
 vc = X.groupby(['scenario', 'method']).valid.sum().unstack('scenario'); print(vc)
 nominal_ok = X[X.scenario == 'nominal'].merge(T, left_on=['set', 'method'], right_on=['cell', 'method'])
 print('  stress nominal == Table I (max |dcov| pts):', round((nominal_ok['cov_x'] - 100 * nominal_ok['cov_y']).abs().max(), 3))
+neg = B[B.rel < 0]; print('  negative groups', {k: (round(100*r.rel,1), round(r.p_holm,3)) for k, r in neg.iterrows()})
+chk('two negative, neither significant', (len(neg), neg.p_holm.min()), 'raised it on two (neither significant)')
+c2 = pd.read_csv('results/confirm2_tests.csv'); r = c2[(c2.scope == 'pooled') & (c2.baseline == 'SCP x Mondrian(T,start,SOC3)')].iloc[0]
+chk('pooled v2 vs same groups', (r.rel, r.p_holm), f"null (0\\,\\%, $p={r.p_holm:.2f}$)")
+tab = open('paper/table_stress.tex').read(); chk('stress table inlined', None, tab.strip().split('\n')[4])
 print('\nALL OK' if all(ok) else f'\n{ok.count(False)} FAIL')

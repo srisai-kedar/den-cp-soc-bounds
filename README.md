@@ -1,37 +1,96 @@
-# DEN-CP: Drift-Envelope-Normalised Conformal SOC Bounds — Phase 3 repository
+# DEN-CP: Can BMS state-of-charge uncertainty bounds be trusted?
 
-Target: IEEE ISIE 2027 (Paris), track *Renewable Energy, Smart Grids and Energy Storage*.
+Code, analysis plans and results for the IEEE ISIE 2027 (Paris) submission
+*"Can BMS State-of-Charge Uncertainty Bounds Be Trusted? A Pre-Registered Cross-Cell Study."*
+
+DEN-CP (drift-envelope-normalized conformal prediction) builds 90 % SOC intervals around an EKF estimate. It divides
+the conformal score by a closed-loop drift envelope propagated through the filter's own gain. The study compares it
+with Kalman covariance bounds (plain, adaptive and bias-augmented EKF), split conformal prediction (SCP), Mondrian
+variants, conformalized quantile regression (CQR) and a deep ensemble, on 10 test cells and 269 measured drive records
+replayed with datasheet-level current-sensor errors.
+
+## Main findings (paper, Tables I-III)
+- Kalman covariance bounds under-cover on every group (3-80 % coverage against a nominal 90 %).
+- No method met the validity bar (coverage >= 88 % and worst-group coverage >= 80 %) on all eight cell groups.
+  Groups passing it: guarded DEN-CP-G 7, DEN-CP v2 5, SCP with DEN-CP's groups 4, SCP 2, Mondrian-SOC 2, CQR 1, Kalman 0.
+- Against SCP with identical groups, the envelope lowered the interval score on 6 groups (significant on 2), raised it
+  on 2 (neither significant), and its pooled gain in the pre-registered v2 round was 0 % (p = 0.93).
+- With the current offset at twice the datasheet bound, v2 lost up to 20.1 coverage points (SCP 9.5); the guard stayed
+  valid on 6 groups.
+- The guarded variant was valid on both of its confirmatory cells but not significantly sharper than SCP (not confirmed).
+
+## The three confirmatory rounds
+Every round followed the same rule: method code frozen and hashed, plan written, then the new data loaded and scored once.
+Outcomes are recorded as observed, including failures.
+
+| Round | Method under test | Plan (locked copy, SHA-256) | Unseen data | Pre-registered outcome |
+|---|---|---|---|---|
+| 1 | DEN-CP v1 | `evaluation/ANALYSIS_PLAN.locked.md`, `e4398048...99e9`; frozen at Amendment 4 | UM LFP 18650, LG HG2 NMC | Interval score 19 % and 18 % lower than SCP (Holm p < 0.001, 0.020); worst-group coverage 76 % and 70 %, so an efficiency result without validity |
+| 2 | DEN-CP v2 (+ SOC-region groups) | `evaluation/ANALYSIS_PLAN.v2.locked.md`, `327fc2e0...c152`; Amendments 5-7 | A123 26650 LFP, Stanford 49 Ah LFP, Panasonic 18650PF NCA | Valid only on Panasonic; invalid on A123 26650 (cell A003 24 % below the capacity table) and Stanford (7 segments, all methods invalid) |
+| 3 | DEN-CP-G (guard) | `evaluation/ANALYSIS_PLAN.guard.locked.md`, `3457fc36...c9d5b`; Amendments 8b-9 | Samsung INR18650-20R, Samsung INR21700 30T | Valid on both (95.3 %, 97.6 %); gain over SCP 21.8 %, Holm p = 0.10: not confirmed |
+
+Development data: CALCE A123 APR18650 LFP (cells A1-007 / A1-008).
+
+### Status of the pre-registration (read this)
+The plans were **not** deposited with an external registry before the analyses. Their timing rests on the timestamps
+written into `evaluation/ANALYSIS_PLAN.md`. The git history does not independently prove it: each locked plan was
+first committed together with its round's outcome (round 1: `5df2a8a`, round 2: `e0cd4a4`, round 3: `6e90e06`),
+because the repository was created after round 1. The paper therefore calls the pre-registration self-attested.
+The archived release (DOI below) fixes the plans, code and results as submitted. It does not prove when the plans were written.
+
+Archive: DOI to be added at the Zenodo release.
+
+### Amendment log (`evaluation/ANALYSIS_PLAN.md`, append-only)
+| No. | Content |
+|---|---|
+| 1-3 | Development-stage choices, each dated relative to scoring |
+| 4 | v1 frozen before any confirmatory scoring |
+| 5-7 | v2 pre-registration and declared data choices for round 2 |
+| 8a | Sage-Husa AEKF added after all confirmatory scoring (late baseline) |
+| 8b-9 | Guarded-variant pre-registration and data choices for round 3 |
+| 10 | Spec-adaptive envelope: development only, failed, not taken further |
+| 11 | Reporting fixes after the first external review (bias-augmented EKF baseline, spec sensitivity, uniform validity bar) |
+| 12 | Second review: bias-augmented EKF diagnostic and re-tuning, envelope isolation tests, fault-form stress test |
+| 13 | CQR split clarified (always half/half of the calibration runs; text error only) |
+| 14 | HG2 Kalman rows rescored on the same 24 records as all other HG2 rows |
+| 15 | Draft v5 reporting changes; note on the duplicated "Amendment 8" heading |
+
+Frozen files and their SHA-256: `evaluation/methods.py` `2d10c007...dcd47`, `src/sim.py` `9be30269...dacf`,
+`src/ecm.py` `437e3b02...b68d`, `evaluation/exploratory_guard.py` `fe4d6bb4...a418`.
 
 ## Layout
 | Folder | Content |
 |---|---|
-| `src/` | data loaders (CALCE A123, UM LFP, LG HG2), 2-RC ECM identification, batched EKF, sensor-corruption simulator, drift envelope `z` |
-| `baselines/` | deep-ensemble GRU (DE-GRU) and its training-run generator; all interval baselines live in `evaluation/methods.py` |
-| `experiments/` | EKF tuning, cross-cell run generation, confirmatory run generation, cut-off experiments |
-| `ablations/` | `run_ablations.sh` (component ablations on the development folds) |
-| `evaluation/` | interval methods, fold logic, metrics, sign-flip tests + Holm, tables, mechanism analysis, C micro-benchmark, **pre-registered analysis plan with dated amendments** |
-| `figures/` | `make_figs.py`, 300-dpi PNG + vector PDF |
-| `tables/` | LaTeX tables + CSV twins, generated from `results/*.parquet` |
+| `src/` | data loaders (CALCE, UM, LG HG2, A123 26650, Stanford, Panasonic, Samsung INR/30T), 2-RC ECM, batched EKF, sensor-fault simulator, drift envelope |
+| `baselines/` | deep ensemble, Sage-Husa AEKF, bias-augmented EKF (runs, tuning, diagnostic, sweep) |
+| `experiments/` | EKF tuning, run generation for every round, cut-off experiments, fault-form stress runs |
+| `ablations/` | component ablations on the development folds |
+| `evaluation/` | interval methods, folds, metrics, sign-flip tests with Holm, tables, mechanism and isolation analyses, number checks, MCU cost (`mcu/`), plans |
+| `figures/` | `make_figs.py`, 300-dpi PNG and vector PDF |
+| `paper/` | manuscript source, tables and figures |
+| `results/` | CSV results (large `.pkl`/`.parquet` run files are not committed) |
 
-## Reproduce (order)
+## Reproduce
+Raw data are not redistributed (CALCE terms; the Mendeley sets are CC BY 4.0). Download them and place the archives under
+`data/raw/`. Then, in order:
 ```
-python3 src/convert_raw.py data/raw data/proc        # CALCE xlsx -> parquet
-python3 src/build_models.py                          # OCV, ECM, model-error map per (cell, T)
-python3 experiments/tune_ekf.py                      # EKF (r, q) on the characterisation cell only
-python3 experiments/generate_runs.py                 # cross-cell runs, 20 sensor seeds x {anchor, wake}
-python3 baselines/gen_train_runs.py && python3 baselines/de_gru.py
-python3 evaluation/evaluate.py main && sh ablations/run_ablations.sh
-python3 experiments/confirm_runs.py                  # UM LFP + LG HG2 (frozen method)
-python3 evaluation/evaluate_confirm.py um && python3 evaluation/evaluate_confirm.py hg2
-python3 evaluation/make_tables.py && python3 evaluation/mechanism.py && python3 figures/make_figs.py
-python3 experiments/cutoff.py; python3 experiments/cutoff_runlevel.py dev; python3 experiments/cutoff_runlevel.py um
+# development (CALCE A123)
+python src/convert_raw.py data/raw data/proc && python src/build_models.py
+python experiments/tune_ekf.py && python experiments/generate_runs.py
+python evaluation/evaluate.py main && sh ablations/run_ablations.sh
+# round 1 (UM, HG2)
+python experiments/confirm_runs.py && python evaluation/evaluate_confirm.py um && python evaluation/evaluate_confirm.py hg2
+# round 2 (A123 26650, Stanford, Panasonic) and v2 LOPO on the development groups
+python experiments/confirm2_runs.py <a26|st|pa> && python evaluation/evaluate_confirm2.py <a26|st|pa>
+python evaluation/evaluate_v2.py <a123|um|hg2> lopo
+# round 3 (INR, 30T)
+python experiments/confirm3_runs.py <inr|s30> && python evaluation/evaluate_confirm3.py
+# late baselines and exploratory analyses
+python baselines/aekf_runs.py <key> && KF=aekf python evaluation/score_aekf.py
+python baselines/tune_baekf.py <key> && BAEKF_TUNED=1 python baselines/baekf_runs.py <key> && KF=baekft python evaluation/score_aekf.py
+python evaluation/spec_sensitivity.py && python evaluation/envelope_isolation.py && python evaluation/kalman_hg2_lopo.py
+python experiments/stress_runs.py <key> <drift|off2x> && python evaluation/stress_eval.py <key> && python evaluation/stress_table.py
+# paper tables, figures and the number check
+python evaluation/paper_table_all.py && python figures/make_figs.py && python evaluation/check_v4_numbers.py
 ```
-Raw data are not redistributed (CALCE terms; Mendeley CC BY 4.0): place the archives under `data/raw/`.
-
-## Data and protocol
-- **Development:** CALCE A123 APR18650 LFP, cells A1-007 and A1-008, DST/US06/FUDS from -10 to 50 degC (48 full discharges).
-  Model from cell A, calibration/test on cell B, 6 folds (direction x calibration profile).
-- **Confirmatory (scored once, after the method was frozen):** UM LiFePO4 18650 (measured 2.5 Ah; 15 discharges at 5/25/45 degC)
-  and LG HG2 NMC (Kollmeyer, McMaster; 60 drive files, -20 to 40 degC). Each is modelled from its own characterisation tests only.
-- Sensor model: Hall offset +-0.5 % FS, gain +-1 %, 5 mA / 2 mV noise; anchor (full charge) and wake-up (+-5 % stored SOC) starts.
-- See `evaluation/ANALYSIS_PLAN.md` for the locked plan, its SHA-256 and four dated amendments.
+`<key>` is one of `a123 um hg2 a26 st pa inr s30`. Windows: use `.venv\Scripts\python`.

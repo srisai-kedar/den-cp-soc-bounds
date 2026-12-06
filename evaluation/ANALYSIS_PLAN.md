@@ -256,3 +256,25 @@ All analyses below are exploratory or descriptive and are labelled so in the man
    CQR omitted for compute. Validity counts (nominal / drift / 2x): v2 5/5/2, guard 7/7/6, same-group SCP 4/4/1, SCP 2/2/1.
 5. Reporting: CQR split described correctly (half of the calibration runs to train, half to conformalize; the v3 text
    was wrong); admissibility of every efficiency comparison marked in Table II; conclusion (iv) and abstract rewritten.
+
+## Amendment 13 — CQR data split, clarified (2026-12-06T10:20:44+05:30); no re-run, no method or result change
+evaluation/methods.py:cqr (frozen hash 2d10c007...) has always trained its quantile models on calibration runs with
+run_idx % 4 == 0 and conformalized on calibration runs with run_idx % 4 == 2. Calibration runs are the even run_idx, so
+CQR uses ALL calibration runs, split half/half; odd runs are test runs for every method. Drafts v1-v3 described this as
+"one quarter / one quarter, half unused", which was a description error only. All CQR numbers in every draft were
+produced by this code and are unchanged. Corrected in draft v4 (Section III-D).
+
+## Amendment 14 — LG HG2 Kalman-bound rows of Table I, rescored (2026-12-06T10:20:44+05:30); records Amendment 12 item 2 separately
+Before: EKF, Sage-Husa AEKF and bias-augmented EKF on HG2 were scored on all 60 HG2 test records (calibration-free),
+while every conformal HG2 row used the 24 records of the LOPO profiles. After (draft v4 onward): all HG2 rows use the
+same 24 records (evaluation/kalman_hg2_lopo.py -> results/kalman_hg2_lopo.csv). Coverage before -> after: EKF
+38.5 -> 35.8 %, AEKF 10.3 -> 7.7 %; bias-augmented EKF reported only in its re-tuned form (41.2 %). No range quoted in
+the text changes. The EKF value 35.8 % is reproduced independently by evaluation/stress_eval.py (nominal scenario).
+
+## Amendment 15 — reporting changes for draft v5 (2026-12-06T10:20:44+05:30); no analysis change
+1. Abstract, contributions, conclusion: v2 vs SCP with the same groups was worse on TWO groups (A123 26650 -21.7 %,
+   Holm p = 0.077; Stanford -4.3 %, p = 0.97), neither significant; v4 said "one" in three places (text error).
+2. Abstract adds: in the pre-registered v2 round the pooled gain over identically grouped SCP was 0 % (p = 0.93).
+3. Fault-form stress results summarized in a table (evaluation/stress_table.py -> paper/table_stress.tex).
+Numbering note: two consecutive entries above are both headed "Amendment 8" (added baseline; guarded-v2
+pre-registration). They are referred to as 8a and 8b; the original headings are left unedited (append-only rule).
