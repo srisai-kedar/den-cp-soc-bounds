@@ -1,0 +1,108 @@
+a123|A123-007|DST
+a123|A123-007|US06
+a123|A123-007|FUDS
+a123|A123-008|DST
+a123|A123-008|US06
+a123|A123-008|FUDS
+um|None|DST
+um|None|FUDS
+um|None|UDDS
+um|None|WLTS
+um|None|US06
+hg2|None|UDDS
+hg2|None|HWFET
+hg2|None|LA92
+hg2|None|US06
+a26|None|A002_DYN_10_N15
+a26|None|A002_DYN_15_N05
+a26|None|A002_DYN_15_N15
+a26|None|A002_DYN_20_N15
+a26|None|A002_DYN_50_P25
+a26|None|A002_UDDS_P25
+a26|None|A002_UDDS_P35
+a26|None|A003_DYN_25_P25
+st|None|profile_1
+st|None|profile_2
+st|None|profile_3
+st|None|profile_4
+st|None|profile_5
+st|None|profile_6
+st|None|profile_7
+pa|None|Cycle_1
+pa|None|Cycle_2
+pa|None|Cycle_3
+pa|None|Cycle_4
+pa|None|HWFET
+pa|None|LA92
+pa|None|NN
+pa|None|UDDS
+pa|None|US06
+inr|None|BJDST_50
+inr|None|BJDST_80
+inr|None|DST_50
+inr|None|DST_80
+inr|None|FUDS_50
+inr|None|FUDS_80
+inr|None|US06_50
+inr|None|US06_80
+s30|None|UDDS
+s30|None|HWFET
+s30|None|LA92
+s30|None|US06
+
+D1/D2 within-cell Spearman rho(scale, |err|), mean over folds
+group      a123   a26   hg2   inr    pa   s30    st    um
+scale                                                    
+ah         0.11  0.18  0.10  0.56  0.44  0.24  0.79  0.14
+sqrtP      0.22  0.16  0.07  0.42  0.27  0.26  0.05  0.21
+t          0.11  0.25  0.09  0.55  0.24  0.12  0.67  0.14
+z          0.32  0.33  0.26  0.69  0.48  0.55 -0.03  0.44
+z_nomodel  0.30  0.22  0.09  0.52  0.44  0.40 -0.09  0.15
+z_open     0.13  0.32  0.25  0.51  0.41  0.21  0.72  0.30
+z_scalar   0.34  0.27  0.18  0.69  0.49  0.50 -0.01  0.24
+
+D1/D2 within-cell log(q90 top tercile / q90 bottom tercile), mean over folds
+group      a123   a26   hg2   inr    pa   s30    st    um
+scale                                                    
+ah         0.25  0.26 -0.03  0.88  0.75  0.43  1.91  0.41
+sqrtP      0.28  0.67  0.38  0.80  0.32  0.47 -0.75  0.29
+t          0.24  0.39  0.10  0.89  0.18 -0.02  1.62  0.35
+z          0.61  0.88  0.56  0.97  0.84  0.93 -0.42  0.89
+z_nomodel  0.57  0.75  0.48  0.89  0.69  0.81 -0.54  0.20
+z_open     0.36  0.43  0.41  0.86  0.65  0.22  1.70  0.71
+z_scalar   0.59  0.87  0.53  0.97  0.74  0.86 -0.43  0.29
+
+D3 relative Winkler gain vs Group-SCP (positive = narrower/better)
+group                a123   a26   hg2   inr    pa   s30    st    um  mean_over_groups
+method                                                                               
+scale:ah             -4.6 -14.4  -9.7   4.1   9.9   1.9  21.0 -12.7              -0.6
+scale:sqrtP          -0.3 -22.5   1.6  -6.2  -3.4 -13.1 -16.2 -41.6             -12.7
+scale:t              -7.1  12.5 -18.5   3.2 -16.5 -23.4 -23.6 -19.7             -11.6
+scale:z              11.8 -18.7  12.8  24.8   4.2   7.1  -4.4  17.0               6.8
+scale:z_nomodel       4.3 -29.4 -20.4  14.9   5.9   2.5  -3.5 -70.4             -12.0
+scale:z_open          2.4  13.6   3.9  18.4   4.3 -18.4 -12.0   2.8               1.9
+scale:z_scalar       13.3 -20.8   2.3  24.1   2.0   8.6 -10.4 -49.6              -3.8
+v2 (z+0.005, paper)  11.8 -21.7  13.5  25.0   3.4   6.9  -4.3  17.6               6.5
+
+D3 coverage
+method  Group-SCP  scale:ah  scale:sqrtP  scale:t  scale:z  scale:z_nomodel  scale:z_open  scale:z_scalar  v2 (z+0.005, paper)
+group                                                                                                                         
+a123         88.5      87.7         88.2     87.6     88.8             88.3          88.2            88.6                 88.8
+a26          88.5      86.3         86.2     85.2     84.6             85.3          85.1            85.0                 84.2
+hg2          83.8      84.4         81.8     80.2     82.8             85.0          79.1            82.2                 82.5
+inr          89.6      90.3         90.3     88.9     89.3             89.0          89.6            89.0                 89.3
+pa           84.8      84.0         84.7     82.6     85.1             86.1          82.3            85.2                 84.8
+s30          90.4      88.0         90.6     85.5     88.9             89.8          87.1            88.8                 88.9
+st           84.3      74.7         81.9     74.1     86.7             87.7          75.5            86.0                 86.3
+um           88.2      89.4         88.6     88.2     89.8             89.7          88.4            90.4                 89.9
+
+D4 error structure
+  group  run_share  mean_abs_err
+0  a123      0.705         0.025
+1    um      0.414         0.021
+2   hg2      0.595         0.025
+3   a26      0.457         0.041
+4    st      0.565         0.162
+5    pa      0.523         0.081
+6   inr      0.701         0.036
+7   s30      0.726         0.046
