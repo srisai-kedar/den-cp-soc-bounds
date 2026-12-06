@@ -278,3 +278,15 @@ the text changes. The EKF value 35.8 % is reproduced independently by evaluation
 3. Fault-form stress results summarized in a table (evaluation/stress_table.py -> paper/table_stress.tex).
 Numbering note: two consecutive entries above are both headed "Amendment 8" (added baseline; guarded-v2
 pre-registration). They are referred to as 8a and 8b; the original headings are left unedited (append-only rule).
+
+## Amendment 16 — Samsung 30T Kalman rows rescored; draft v6 framing (2026-12-06T10:58:43+05:30); no method change
+1. Same issue as Amendment 14, found on 30T: the Sage-Husa AEKF and bias-augmented EKF rows had been scored on all 62
+   30T test records, while every other 30T row uses the 24 records of the LOPO test profiles (UDDS, HWFET, LA92, US06;
+   the other 38 records only enter calibration). Rescored on the 24 (evaluation/kalman_hg2_lopo.py now covers hg2 and
+   s30). Coverage: AEKF 15.1 -> 15.1 %, bias-augmented EKF 27.9 -> 25.7 %; EKF on the 24 records reproduces Table I
+   (28.4 %). No range quoted in the text changes.
+2. Draft v6 is framed as a benchmark: the abstract and contributions report that DEN-CP's and the guard's
+   pre-registered efficiency claims were not confirmed (pooled v2 vs SCP 15 %, Holm p = 0.097; vs SCP with the same
+   groups 0 %, p = 0.93; guard vs SCP 22 %, p = 0.10). "269 measured drive records" is restated as 269 public records,
+   each replayed 40 times with simulated faults, the record being the unit of inference.
+3. A table defines all method labels; "SCP, DEN-CP groups" is displayed as "Group-SCP" (internal names unchanged).

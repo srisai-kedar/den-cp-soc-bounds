@@ -25,10 +25,10 @@ for _, r in S3.iterrows():
         T = pd.concat([T, pd.DataFrame([dict(cell=r.set, method=name3[r.method], cov=r['cov'], worst=r.worst, width=r.width, wink=r.wink)])], ignore_index=True)
 # Amendment 12: HG2 Kalman rows on the 24 LOPO records, like every other HG2 row
 KH = pd.read_csv('results/kalman_hg2_lopo.csv')
-T = pd.concat([T[~((T.cell == 'hg2') & T.method.isin(KH.method))], KH[['cell', 'method', 'cov', 'worst', 'width', 'wink']]], ignore_index=True)
+T = pd.concat([T[~(T.cell.isin(KH.cell) & T.method.isin(KH.method))], KH[['cell', 'method', 'cov', 'worst', 'width', 'wink']]], ignore_index=True)
 T.to_csv('results/paper_table_all.csv', index=False)
 ORDER = [('EKF', r'EKF $\pm1.645\sqrt{P}$'), ('Sage-Husa AEKF', 'AEKF$^{\\ddagger}$'), ('Bias-augmented EKF', 'Bias-aug.\\ EKF$^{\\ddagger}$'),
-         ('CQR', r'CQR~\cite{romano2019}'), ('SCP', 'SCP'), ('Mondrian-SOC', 'Mondrian-SOC'), ('SCP, DEN-CP groups', 'SCP, DEN-CP groups'),
+         ('CQR', r'CQR~\cite{romano2019}'), ('SCP', 'SCP'), ('Mondrian-SOC', 'Mondrian-SOC'), ('SCP, DEN-CP groups', 'Group-SCP'),
          ('DEN-CP v1', 'DEN-CP v1'), ('DEN-CP v2', r'\textbf{DEN-CP v2}'), ('Guarded v2 (expl.)', r'DEN-CP-G$^{\dagger}$')]
 def block(cells):
     L = []

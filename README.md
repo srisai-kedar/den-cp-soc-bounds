@@ -6,14 +6,16 @@ Code, analysis plans and results for the IEEE ISIE 2027 (Paris) submission
 DEN-CP (drift-envelope-normalized conformal prediction) builds 90 % SOC intervals around an EKF estimate. It divides
 the conformal score by a closed-loop drift envelope propagated through the filter's own gain. The study compares it
 with Kalman covariance bounds (plain, adaptive and bias-augmented EKF), split conformal prediction (SCP), Mondrian
-variants, conformalized quantile regression (CQR) and a deep ensemble, on 10 test cells and 269 measured drive records
-replayed with datasheet-level current-sensor errors.
+variants, conformalized quantile regression (CQR) and a deep ensemble, on 269 public drive records from 10 cells, each replayed
+40 times with simulated datasheet-level current-sensor faults (the record is the unit of inference).
 
-## Main findings (paper, Tables I-III)
+## Main findings (paper, Tables I-IV)
+The paper is a benchmark: DEN-CP's and the guarded variant's pre-registered efficiency claims were not confirmed
+(pooled gain over SCP 15 %, p = 0.097; over Group-SCP 0 %, p = 0.93; guard over SCP 22 %, p = 0.10).
 - Kalman covariance bounds under-cover on every group (3-80 % coverage against a nominal 90 %).
 - No method met the validity bar (coverage >= 88 % and worst-group coverage >= 80 %) on all eight cell groups.
-  Groups passing it: guarded DEN-CP-G 7, DEN-CP v2 5, SCP with DEN-CP's groups 4, SCP 2, Mondrian-SOC 2, CQR 1, Kalman 0.
-- Against SCP with identical groups, the envelope lowered the interval score on 6 groups (significant on 2), raised it
+  Groups passing it: guarded DEN-CP-G 7, DEN-CP v2 5, Group-SCP (SCP with DEN-CP's groups) 4, SCP 2, Mondrian-SOC 2, CQR 1, Kalman 0.
+- Against Group-SCP, the envelope lowered the interval score on 6 groups (significant on 2), raised it
   on 2 (neither significant), and its pooled gain in the pre-registered v2 round was 0 % (p = 0.93).
 - With the current offset at twice the datasheet bound, v2 lost up to 20.1 coverage points (SCP 9.5); the guard stayed
   valid on 6 groups.
@@ -54,6 +56,7 @@ Archive: DOI to be added at the Zenodo release.
 | 13 | CQR split clarified (always half/half of the calibration runs; text error only) |
 | 14 | HG2 Kalman rows rescored on the same 24 records as all other HG2 rows |
 | 15 | Draft v5 reporting changes; note on the duplicated "Amendment 8" heading |
+| 16 | Samsung 30T Kalman rows rescored on the 24 test records; draft v6 benchmark framing; Group-SCP label |
 
 Frozen files and their SHA-256: `evaluation/methods.py` `2d10c007...dcd47`, `src/sim.py` `9be30269...dacf`,
 `src/ecm.py` `437e3b02...b68d`, `evaluation/exploratory_guard.py` `fe4d6bb4...a418`.
@@ -88,7 +91,7 @@ python experiments/confirm3_runs.py <inr|s30> && python evaluation/evaluate_conf
 # late baselines and exploratory analyses
 python baselines/aekf_runs.py <key> && KF=aekf python evaluation/score_aekf.py
 python baselines/tune_baekf.py <key> && BAEKF_TUNED=1 python baselines/baekf_runs.py <key> && KF=baekft python evaluation/score_aekf.py
-python evaluation/spec_sensitivity.py && python evaluation/envelope_isolation.py && python evaluation/kalman_hg2_lopo.py
+python evaluation/spec_sensitivity.py && python evaluation/envelope_isolation.py && python evaluation/kalman_hg2_lopo.py   # HG2 and 30T Kalman rows on the LOPO test records
 python experiments/stress_runs.py <key> <drift|off2x> && python evaluation/stress_eval.py <key> && python evaluation/stress_table.py
 # paper tables, figures and the number check
 python evaluation/paper_table_all.py && python figures/make_figs.py && python evaluation/check_v4_numbers.py

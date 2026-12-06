@@ -16,7 +16,7 @@ chk('Kalman coverage range (abstract)', (100 * K['cov'].min(), 100 * K['cov'].ma
 valid = lambda r: round(100 * r['cov'], 1) >= 88.0 and r.worst >= .80
 V = T.assign(v=T.apply(valid, axis=1)).groupby('method').v.sum()
 print('validity counts', V.to_dict())
-chk('same-group SCP valid count', V['SCP, DEN-CP groups'], "SCP with DEN-CP's groups on four")
+chk('same-group SCP valid count', V['SCP, DEN-CP groups'], "Group-SCP on four")
 a = T[(T.cell == 'a123')].set_index('method')
 chk('A123 widths', (a.loc['DEN-CP v2', 'width'], a.loc['SCP', 'width']), f"v2 was wider than SCP ({100*a.loc['DEN-CP v2','width']:.1f} against {100*a.loc['SCP','width']:.1f})")
 
@@ -41,7 +41,7 @@ for g in ['inr', 's30']:
         r = C.loc[(g, bse)]; p = '$<$0.001' if r.p_holm < 0.001 else f'{r.p_holm:.3f}'
         print(f'   Table II v2/{g} vs {bse}: {100*r.rel:+.0f} ({p})')
 chk('v2/30T vs SCP & Mondrian text', None, f"scored {100*C.loc[('s30','SCP')].rel:.0f}\\,\\% lower than SCP and {100*C.loc[('s30','Mondrian-SOC')].rel:.0f}\\,\\% lower than Mondrian-SOC on 30T")
-chk('v2/INR vs same groups', None, f"{100*C.loc[('inr','SCP x Mondrian(T,start,SOC3)')].rel:.0f}\\,\\% lower than SCP with the same groups on INR")
+chk('v2/INR vs same groups', None, f"{100*C.loc[('inr','SCP x Mondrian(T,start,SOC3)')].rel:.0f}\\,\\% lower than Group-SCP on INR")
 chk('v2/30T vs same groups', None, f"its {100*C.loc[('s30','SCP x Mondrian(T,start,SOC3)')].rel:.0f}\\,\\% gain over the latter on 30T")
 A = E[E.part == 'A'].set_index(['group', 'base'])
 for g in ['um', 'hg2']:
@@ -61,6 +61,11 @@ print('  stress nominal == Table I (max |dcov| pts):', round((nominal_ok['cov_x'
 neg = B[B.rel < 0]; print('  negative groups', {k: (round(100*r.rel,1), round(r.p_holm,3)) for k, r in neg.iterrows()})
 chk('two negative, neither significant', (len(neg), neg.p_holm.min()), 'raised it on two (neither significant)')
 c2 = pd.read_csv('results/confirm2_tests.csv'); r = c2[(c2.scope == 'pooled') & (c2.baseline == 'SCP x Mondrian(T,start,SOC3)')].iloc[0]
-chk('pooled v2 vs same groups', (r.rel, r.p_holm), f"null (0\\,\\%, $p={r.p_holm:.2f}$)")
+chk('pooled v2 vs same groups', (r.rel, r.p_holm), f"{100*r.rel:.0f}\\,\\% over identically grouped split conformal ($p={r.p_holm:.2f}$)")
 tab = open('paper/table_stress.tex').read(); chk('stress table inlined', None, tab.strip().split('\n')[4])
+c2p = c2[(c2.scope == 'pooled') & (c2.baseline == 'SCP')].iloc[0]
+chk('abstract v2 pooled vs SCP', (c2p.rel, c2p.p_holm), f"pooled gain was {100*c2p.rel:.0f}\\,\\% over split conformal ($p={c2p.p_holm:.3f}$)")
+c3 = pd.read_csv('results/confirm3_tests.csv'); g = c3[(c3.scope == 'pooled') & (c3.baseline == 'SCP')].iloc[0]
+chk('abstract guard pooled vs SCP', (g.rel, g.p_holm), f"guarded variant's was {100*g.rel:.0f}\\,\\% ($p={g.p_holm:.2f}$)")
+KH = pd.read_csv('results/kalman_hg2_lopo.csv'); print('  Kalman rows rescored:', KH[['cell','method','n_seg']].values.tolist())
 print('\nALL OK' if all(ok) else f'\n{ok.count(False)} FAIL')

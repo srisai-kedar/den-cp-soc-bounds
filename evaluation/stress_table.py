@@ -3,7 +3,7 @@ import pandas as pd
 X = pd.read_csv('results/stress_all.csv')
 pv = X.pivot_table(index=['method', 'set'], columns='scenario', values='cov')
 vc = X.groupby(['method', 'scenario']).valid.sum().unstack('scenario')
-ROWS = [('EKF', r'EKF $\pm1.645\sqrt{P}$'), ('SCP', 'SCP'), ('Mondrian-SOC', 'Mondrian-SOC'), ('SCP, DEN-CP groups', 'SCP, DEN-CP groups'),
+ROWS = [('EKF', r'EKF $\pm1.645\sqrt{P}$'), ('SCP', 'SCP'), ('Mondrian-SOC', 'Mondrian-SOC'), ('SCP, DEN-CP groups', 'Group-SCP'),
         ('DEN-CP v2', r'\textbf{DEN-CP v2}'), ('DEN-CP-G', 'DEN-CP-G')]
 out, rows = [], []
 for m, lab in ROWS:

@@ -6,6 +6,9 @@
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
+\makeatletter
+\newcommand{\linebreakand}{\end{@IEEEauthorhalign}\hfill\mbox{}\par\mbox{}\hfill\begin{@IEEEauthorhalign}}
+\makeatother
 \newtheorem{proposition}{Proposition}
 \newtheorem{remark}{Remark}
 
@@ -13,14 +16,43 @@
 
 \title{Can BMS State-of-Charge Uncertainty Bounds\\Be Trusted? A Pre-Registered Cross-Cell Study}
 
-\author{\IEEEauthorblockN{Srisai Kedar Kondavalasa, Mallellu Sai Prashanth, Aashrita Das, Rajanikanth Aluvalu}
-\IEEEauthorblockA{Symbiosis Institute of Technology, Hyderabad, India\\
-srisaikedar@gmail.com, saiprashanth08@ieee.org, aashritadas1@gmail.com, rajanikanth.aluvalu@ieee.org}}
+\author{\IEEEauthorblockN{Srisai Kedar Kondavalasa}
+\IEEEauthorblockA{\textit{Department of Computer Science \& Engineering}\\
+Symbiosis Institute of Technology\\
+Hyderabad Campus\\
+Symbiosis International (Deemed University)\\
+Pune, India\\
+srisaikedar@gmail.com}
+\and
+\IEEEauthorblockN{Aashrita Das}
+\IEEEauthorblockA{\textit{Department of Computer Science \& Engineering}\\
+Symbiosis Institute of Technology\\
+Hyderabad Campus\\
+Symbiosis International (Deemed University)\\
+Pune, India\\
+aashritadas1@gmail.com}
+\linebreakand
+\IEEEauthorblockN{Mallellu Sai Prashanth\textsuperscript{*}\thanks{\textsuperscript{*}Corresponding author.}}
+\IEEEauthorblockA{\textit{Department of Computer Science \& Engineering}\\
+Symbiosis Institute of Technology\\
+Hyderabad Campus\\
+Symbiosis International (Deemed University)\\
+Pune, India\\
+saiprashanth08@ieee.org}
+\and
+\IEEEauthorblockN{Rajanikanth Aluvalu}
+\IEEEauthorblockA{\textit{Department of Computer Science \& Engineering}\\
+Symbiosis Institute of Technology\\
+Hyderabad Campus\\
+Symbiosis International (Deemed University)\\
+Pune, India\\
+rajanikanth.aluvalu@ieee.org}
+}
 
 \maketitle
 
 \begin{abstract}
-Battery management systems (BMSs) size state-of-charge (SOC) reserves from an uncertainty bound that is rarely checked against reality, least of all on lithium iron phosphate (LFP) cells whose flat open-circuit voltage hides SOC. We evaluate 90\,\% SOC intervals on ten test cells (LFP, NMC, NCA) and 269 measured drive records replayed with datasheet-level current-sensor errors, under analysis plans fixed before each of three confirmatory rounds. Plain, bias-augmented and adaptive Kalman covariance bounds covered 3--80\,\%, and a learned quantile model met a uniform validity bar on one of eight cell groups. We propose DEN-CP, which normalizes conformal scores by a closed-loop drift envelope propagated through the filter's own gain; it needs no training and costs an estimated 72 instructions per sample on a Cortex-M4F. No method met the bar on all eight groups. DEN-CP v2 met it on five, split conformal prediction on two and split conformal with DEN-CP's groups on four; against the latter, the envelope lowered the interval score on six groups, significantly on two, and raised it on two (neither significant); in the pre-registered v2 round, the envelope's pooled gain over identically grouped split conformal was null (0\,\%, $p=0.93$). A guarded variant met the bar on seven groups, including both of its confirmatory cells, but was not significantly sharper than split conformal. With the current offset at twice the datasheet bound, v2 lost up to 20.1 coverage points against 9.5 for split conformal, while the guard stayed valid on six groups. As discharge cut-offs, the pointwise bounds tested, ours included, violated a 5\,\% reserve in 8--55\,\% of runs. We trace the main failure to a cell outside the model's specification and give BMS-checkable conditions for physics-normalized bounds.
+Battery management systems (BMSs) size state-of-charge (SOC) reserves from an uncertainty bound that is rarely checked against reality, least of all on lithium iron phosphate (LFP) cells whose flat open-circuit voltage hides SOC. We benchmark 90\,\% SOC interval methods on 269 public drive records from ten cells (LFP, NMC, NCA), each replayed 40 times with simulated datasheet-level current-sensor faults, under analysis plans fixed before each of three confirmatory rounds; the record, not the replay, is the unit of inference. Plain, bias-augmented and adaptive Kalman covariance bounds covered 3--80\,\% against the nominal 90\,\%. No method met a uniform validity bar on all eight cell groups: a guarded conformal bound met it on seven, split conformal prediction on two, and per-group calibration did most of the work. Our physics-normalized method, DEN-CP, divides conformal scores by a closed-loop drift envelope at an estimated 72 instructions per sample on a Cortex-M4F. It met the bar on five groups, but its pre-registered efficiency claims were not confirmed: its pooled gain was 15\,\% over split conformal ($p=0.097$) and 0\,\% over identically grouped split conformal ($p=0.93$), and the guarded variant's was 22\,\% ($p=0.10$). Against identically grouped split conformal, the envelope lowered the interval score on six groups, significantly on two, and raised it on two (neither significant); with the current offset at twice the datasheet bound it lost up to 20.1 coverage points against 9.5 for split conformal. As discharge cut-offs, the pointwise bounds tested violated a 5\,\% reserve in 8--55\,\% of runs. We derive rules for choosing a bound and the conditions under which physics normalization pays off.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -30,22 +62,17 @@ Battery management system, state of charge, conformal prediction, extended Kalma
 \section{Introduction}
 SOC estimation in a BMS is a safety and an economic problem: an over-estimated SOC risks deep discharge, while an excessive reserve wastes usable energy. The industrial workhorse is the extended Kalman filter (EKF) on an equivalent-circuit model (ECM)~\cite{plett2004,plett2015}, and its covariance $P$ is the natural source of an uncertainty bound. That bound is only as trustworthy as the noise model behind it. Current-sensor offsets and capacity-table errors are not white noise: they integrate coherently, and LFP cells add a flat open-circuit voltage (OCV) with hysteresis~\cite{roscher2011}: on the CALCE A123 cells used here, the OCV between 30 and 70\,\% SOC changes by about 1\,mV per 1\,\% SOC while the charge/discharge hysteresis is 50--135\,mV (Fig.~\ref{fig:motivation}a). The voltage correction then vanishes and the error grows while $P$ does not.
 
-Distribution-free conformal prediction~\cite{vovk2005,lei2018} offers bounds with finite-sample coverage under exchangeability and has entered battery prognostics~\cite{dasilva2026}, but SOC intervals have not, to our knowledge, been tested across cells, chemistries and temperatures with the validation discipline that a safety argument needs. This paper asks a practical question---\emph{which SOC uncertainty bound can a BMS engineer trust?}---and answers it with a pre-registered, cross-cell evaluation.
+Distribution-free conformal prediction~\cite{vovk2005,lei2018} offers bounds with finite-sample coverage under exchangeability and has entered battery prognostics~\cite{dasilva2026}, but SOC intervals have not, to our knowledge, been tested across cells, chemistries and temperatures with the validation discipline that a safety argument needs. This paper asks a practical question---\emph{which SOC uncertainty bound can a BMS engineer trust?}---and answers it with a pre-registered, cross-cell benchmark. The physics-normalized method we built for it, DEN-CP, is evaluated on the same terms as the baselines, and its failed confirmations are reported as results.
 
 Contributions:
 \begin{itemize}
-\item A benchmark of ten test cells, three chemistries and four formats, 269 measured drive records and nine interval methods under locked analysis plans with dated amendments, three confirmatory rounds on untouched data, and segment-level Holm-corrected tests (code, plans and amendments public).
-\item Evidence that Kalman covariance bounds (EKF 4--81\,\%, bias-augmented EKF 6--80\,\%, Sage--Husa adaptive EKF 3--22\,\% coverage) are unsafe for nominal 90\,\% bounds, that a learned quantile model (56--88\,\%) met the validity bar on one group only, that no method met it on all eight cell groups, and that pointwise lower bounds, ours included, violate a 5\,\% reserve rule 8--55\,\% of the time when used as a cut-off.
-\item DEN-CP, a training-free physics-normalized conformal method whose drift envelope bounds the error under stated conditions (Proposition~\ref{prop:env}) and an estimated Cortex-M4F cost of $\le$110 cycles per sample.
-\item An account of what the envelope adds and where it fails: over split conformal with the same groups it adds one valid group and a modest gain that was significant on two of eight groups, negative on two (neither significant) and null when pooled in its pre-registered round; validity failures on LFP trace to a cell outside the model's specification; a pre-registered guarded variant was valid but not significantly sharper than split conformal.
+\item A benchmark of eleven interval methods (Table~\ref{tab:methods}) on 269 public drive records from ten cells, three chemistries and four formats, replayed with simulated sensor faults, under locked analysis plans with dated amendments, three confirmatory rounds on untouched data and record-level Holm-corrected tests (code, plans and amendments public).
+\item Evidence that Kalman covariance bounds (EKF 4--81\,\%, bias-augmented EKF 6--80\,\%, Sage--Husa adaptive EKF 3--22\,\% coverage) are unsafe for nominal 90\,\% bounds; that no method met a uniform validity bar on all eight cell groups (guarded bound seven, split conformal two, a learned quantile model one); that per-group calibration does most of the work; and that pointwise lower bounds violate a 5\,\% reserve rule 8--55\,\% of the time when used as a cut-off.
+\item A reported negative result on physics normalization: DEN-CP, a training-free method with a conditional error envelope (Proposition~\ref{prop:env}) and an estimated Cortex-M4F cost of $\le$110 cycles per sample, was valid on five groups, but its pre-registered efficiency claims and those of its guarded variant were not confirmed, its gain over Group-SCP was significant on two of eight groups, and it is fragile beyond the datasheet; we trace its failure to a cell outside the model's specification.
 \end{itemize}
 
 \section{Related Work}
-\emph{Model-based SOC estimation.} EKF/UKF estimators on ECMs dominate industrial BMSs~\cite{plett2004,plett2015,he2014}; LFP estimation is hard because of the flat OCV and hysteresis~\cite{roscher2011,zheng2016}. Their covariance is a by-product of assumed noise statistics, not a calibrated quantity.
-
-\emph{Learned SOC estimators and uncertainty.} Recurrent networks reach low error on in-distribution drive cycles~\cite{chemali2018}; deep ensembles~\cite{lakshminarayanan2017} supply variances but inherit the shift sensitivity of the network.
-
-\emph{Conformal prediction.} Split conformal prediction (SCP)~\cite{vovk2005,lei2018} guarantees marginal coverage; normalized scores~\cite{lei2018} and Mondrian partitions~\cite{vovk2013} adapt width to covariates, conformalized quantile regression (CQR)~\cite{romano2019} learns the shape, and coverage under shift degrades with the distance between calibration and test distributions~\cite{barber2023}. Battery applications have targeted state of health and voltage~\cite{dasilva2026}. Our delta is (i) a normalizer derived from the BMS's own closed-loop error dynamics rather than learned, and (ii) the cross-cell, pre-registered evaluation that shows when such physics normalization pays off and when it does not.
+EKF/UKF estimators on ECMs dominate industrial BMSs~\cite{plett2004,plett2015,he2014}; LFP is hard because of the flat OCV and hysteresis~\cite{roscher2011,zheng2016}, and the filter covariance follows from assumed noise statistics rather than calibration. Recurrent networks reach low error on in-distribution cycles~\cite{chemali2018}, and deep ensembles~\cite{lakshminarayanan2017} supply variances that inherit the network's shift sensitivity. Split conformal prediction (SCP)~\cite{vovk2005,lei2018} guarantees marginal coverage; normalized scores~\cite{lei2018}, Mondrian partitions~\cite{vovk2013} and conformalized quantile regression (CQR)~\cite{romano2019} adapt the width, and coverage under shift degrades with the calibration--test distance~\cite{barber2023}. Battery applications have targeted state of health and voltage~\cite{dasilva2026}. Our delta is a normalizer derived from the BMS's own closed-loop error dynamics, and a cross-cell, pre-registered evaluation of when such normalization pays off.
 
 \begin{figure}[t]
 \centering
@@ -83,17 +110,42 @@ DEN-CP uses the normalized score $r=|e|/(c_0+z)$ with $c_0=0.005$. On calibratio
 
 The online part is (\ref{eq:env}) plus one table lookup and one multiply-add. Compiled for a Cortex-M4F (arm-none-eabi-gcc 13.2, -O2, hard float) it occupies 428 bytes including constant tables, holds one float of state, uses 72 instructions with no division, and has an estimated worst case of 110 cycles ($\approx$1.4\,$\mu$s at 80\,MHz; static estimate, not measured on silicon). On an x86 host it costs 2.4\,ns per sample against 20.4\,ns for the 3-state EKF step.
 
-\subsection{Baselines}
-EKF $\pm1.645\sqrt{P}$; two filters added after the v2 test and run on identical sensor corruptions: a Sage--Husa adaptive EKF (AEKF, fading-memory noise estimation, forgetting factor 0.98) and a bias-augmented EKF with the current offset as a fourth state (random walk $10^{-10}$\,A$^2$ per step) and the true offset specification as its prior, tuned like the EKF on the same records and grid, both $\pm1.645\sqrt{P}$; SCP on $|e|$; SCP normalized by $\sqrt P$ (in the v1 plan, dropped for v2); Mondrian-SOC (SCP per estimated-SOC bin); SCP with the same groups as DEN-CP (to isolate the envelope); CQR~\cite{romano2019} with gradient-boosted quantiles on $(\hat s,\sqrt P,v,i,T,t,\mathrm{Ah},\text{start})$, trained on half of the calibration runs and conformalized on the other half; and a five-member deep-ensemble GRU~\cite{lakshminarayanan2017}, raw and conformalized (in the v1 plan; at least 51\,\% worse in interval score than DEN-CP v1 on every cell group where it was evaluated, then dropped).
+\subsection{Methods compared}
+Table~\ref{tab:methods} defines every label; all methods share the EKF estimate $\hat s$ and the calibration runs. The Sage--Husa AEKF uses fading-memory noise estimation (forgetting factor 0.98). The bias-augmented EKF carries the current offset as a fourth state (random walk $10^{-10}$\,A$^2$ per step, prior from the true offset specification) and is tuned like the EKF on the same records and grid. CQR~\cite{romano2019} uses gradient-boosted quantiles of $(\hat s,\sqrt P,v,i,T,t,\mathrm{Ah},\text{start})$, trained on half of the calibration runs and conformalized on the other half. A five-member deep-ensemble GRU~\cite{lakshminarayanan2017} (v1 plan) scored at least 51\,\% worse than DEN-CP v1 and was dropped.
+
+\begin{table}[!t]
+\centering
+\caption{Interval methods compared. Score: conformity score (or interval) per sample; Groups: Mondrian partition (T: temperature band, start: anchor or wake, SOC: estimated-SOC region); all conformal methods use $\alpha=0.1$.}
+\label{tab:methods}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{l l l l}
+\toprule
+Label & Score / interval & Groups & Role \\
+\midrule
+EKF $\pm1.645\sqrt{P}$ & covariance & -- & baseline \\
+AEKF & adaptive covariance & -- & late baseline \\
+Bias-aug.\ EKF & offset-state covariance & -- & late baseline \\
+CQR & learned quantiles & -- & baseline \\
+SCP & $|e|$ & none & baseline \\
+SCP-$\sqrt P$ & $|e|/\sqrt P$ & none & v1 plan only \\
+Mondrian-SOC & $|e|$ & SOC bin & baseline \\
+Group-SCP & $|e|$ & T$\times$start$\times$SOC & control \\
+DEN-CP v1 & $|e|/(c_0+z)$ & T$\times$start & round 1 \\
+DEN-CP v2 & $|e|/(c_0+z)$ & T$\times$start$\times$SOC & round 2 \\
+DEN-CP-G & $\max$(v2, SCP) & as v2 & round 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Data and pre-registered protocol}
 \emph{Development:} CALCE A123 LFP cells A1-007/008 (1.1\,Ah) (DST, US06, FUDS, $-10$ to 50\,$^\circ$C)~\cite{zheng2016,he2014}, with the model built on one cell and calibration/test on the other; then the UM LiFePO$_4$ 18650 (2.5\,Ah measured; five profiles at 5/25/45\,$^\circ$C)~\cite{um2022} and LG HG2 NMC (12 profiles, $-20$ to 40\,$^\circ$C)~\cite{kollmeyer2020}, which served as the \emph{confirmatory} sets for v1 and became development data for v2. \emph{Confirmatory for v2:} A123 26650 m1b LFP (Plett ESC protocol; eight test records at $-15$ to 35\,$^\circ$C including a second cell, A003)~\cite{desouza2021}, a Stanford 49\,Ah LFP pouch (seven real-driving profiles)~\cite{pozzato2023}, and Panasonic 18650PF NCA (nine profiles at $-20$ to 25\,$^\circ$C)~\cite{kollmeyer2018}. \emph{Confirmatory for the guarded variant:} CALCE INR 18650-20R NMC (drive cell SP2, four profiles started at 80 and 50\,\% SOC at 0/25/45\,$^\circ$C; characterization from sister cells SP1/SP3)~\cite{zheng2016} and Samsung INR21700 30T NMC (62 drive records, $-20$ to 40\,$^\circ$C)~\cite{kollmeyer2023}.
 
-Before any confirmatory scoring the method code was frozen and hashed, and the folds, methods and endpoints were written to the plan; every later change (data-cleaning rules, loader fixes found on characterization data) is a dated amendment. The plans, hashes and amendments are kept with time stamps in the project repository; they were not deposited with an external registry, so their timing is self-attested. The v1 tests calibrated on one drive profile and tested the others, as fixed in its plan; the v2 tests use leave-one-profile-out folds (all other profiles, even-index runs; held-out profile, odd-index runs), and Table~\ref{tab:main} re-evaluates every method under the latter protocol for comparability. Segment means are the unit of inference, which absorbs the dependence between the 40 runs of one record. Co-primary endpoint 1 is validity: marginal coverage $\ge88$\,\% and worst-group coverage $\ge80$\,\% over true-SOC region, temperature band and start type. This bar was introduced with the v2 plan; we apply it uniformly to every method and result, including v1. Co-primary endpoint 2 is efficiency: the interval (Winkler) score $W=(u-l)+\tfrac2\alpha[(l-s)^++(s-u)^+]$~\cite{gneiting2007}, averaged per test segment and compared with two-sided sign-flip tests ($10^5$ draws~\cite{phipson2010}) with Holm correction~\cite{holm1979} over baselines. Efficiency claims are made only against baselines that also pass endpoint 1.
+Before any confirmatory scoring the method code was frozen and hashed, and the folds, methods and endpoints were written to the plan; every later change (data-cleaning rules, loader fixes found on characterization data) is a dated amendment. Plans, hashes and amendments are time-stamped in the public repository but were not deposited with a registry, so their timing is self-attested. The v1 tests calibrated on one drive profile and tested the others, as fixed in its plan; the v2 tests use leave-one-profile-out folds (all other profiles, even-index runs; held-out profile, odd-index runs), and Table~\ref{tab:main} re-evaluates every method under the latter protocol for comparability. Segment means are the unit of inference, which absorbs the dependence between the 40 runs of one record. Co-primary endpoint 1 is validity: marginal coverage $\ge88$\,\% and worst-group coverage $\ge80$\,\% over true-SOC region, temperature band and start type. This bar was introduced with the v2 plan; we apply it uniformly to every method and result, including v1. Co-primary endpoint 2 is efficiency: the interval (Winkler) score $W=(u-l)+\tfrac2\alpha[(l-s)^++(s-u)^+]$~\cite{gneiting2007}, averaged per test segment and compared with two-sided sign-flip tests ($10^5$ draws~\cite{phipson2010}) with Holm correction~\cite{holm1979} over baselines. Efficiency claims are made only against baselines that also pass endpoint 1.
 
 \begin{table*}[t]
 \centering
-\caption{Validity and efficiency of 90\,\% SOC intervals on all eight cell groups (leave-one-profile-out calibration). Cov.: marginal coverage; Wst: lowest group coverage; Wid.: mean width; W.S.: mean Winkler score (all $\times100$; lower W.S. is better). Italic: below the validity bar (Cov.\ $<88$ or Wst $<80$). Development groups: CALCE A123, UM, LG HG2; confirmatory for v2: A123 26650, Stanford, Panasonic; confirmatory for DEN-CP-G: INR, 30T. $^\dagger$Defined after the v2 test (exploratory on the first six groups), pre-registered and confirmatory on INR and 30T. $^\ddagger$Late-added baseline.}
+\caption{Validity and efficiency of 90\,\% SOC intervals on all eight cell groups (leave-one-profile-out calibration). Cov.: marginal coverage; Wst: lowest group coverage; Wid.: mean width; W.S.: mean Winkler score (all $\times100$; lower W.S. is better). Italic: below the validity bar (Cov.\ $<88$ or Wst $<80$). Confirmatory for v2: A123 26650, Stanford, Panasonic; for DEN-CP-G: INR, 30T. $^\dagger$Exploratory on the first six groups. $^\ddagger$Late-added baseline.}
 \label{tab:main}
 \scriptsize
 \setlength{\tabcolsep}{2.4pt}
@@ -109,7 +161,7 @@ Bias-aug.\ EKF$^{\ddagger}$ & \textit{59.3} & 32 & 4.1 & 28.2 & \textit{80.3} & 
 CQR~\cite{romano2019} & \textit{79.9} & 65 & 4.5 & 12.0 & \textit{83.0} & 79 & 3.5 & 5.7 & \textit{58.9} & 50 & 2.6 & 9.9 & \textit{55.9} & 8 & 5.3 & 40.2 \\
 SCP & 91.0 & \textit{71} & 9.7 & 23.4 & 89.5 & \textit{65} & 9.6 & 16.1 & \textit{86.6} & 62 & 11.5 & 20.1 & 90.5 & 83 & 16.6 & 29.6 \\
 Mondrian-SOC & 90.8 & \textit{69} & 9.5 & 22.7 & 89.1 & 84 & 8.1 & 10.0 & 88.0 & \textit{78} & 10.6 & 17.9 & \textit{86.4} & 79 & 20.0 & 35.0 \\
-SCP, DEN-CP groups & 89.5 & 87 & 12.0 & 15.9 & 88.5 & 84 & 8.3 & 10.3 & \textit{85.8} & 74 & 9.7 & 16.0 & \textit{84.4} & 74 & 17.0 & 34.0 \\
+Group-SCP & 89.5 & 87 & 12.0 & 15.9 & 88.5 & 84 & 8.3 & 10.3 & \textit{85.8} & 74 & 9.7 & 16.0 & \textit{84.4} & 74 & 17.0 & 34.0 \\
 DEN-CP v1 & 89.8 & 82 & 12.0 & 15.0 & 89.3 & \textit{76} & 10.5 & 13.1 & \textit{86.1} & 51 & 10.6 & 14.4 & \textit{79.7} & 59 & 21.1 & 42.9 \\
 \textbf{DEN-CP v2} & 89.8 & 87 & 11.5 & 14.5 & 89.8 & 87 & 7.4 & 8.6 & \textit{85.9} & 73 & 9.9 & 13.5 & \textit{80.5} & 54 & 22.4 & 42.1 \\
 DEN-CP-G$^{\dagger}$ & 95.8 & 90 & 14.2 & 16.3 & 97.6 & 90 & 11.0 & 11.5 & 94.5 & 84 & 14.0 & 16.1 & 92.4 & 83 & 26.6 & 38.8 \\
@@ -119,11 +171,11 @@ DEN-CP-G$^{\dagger}$ & 95.8 & 90 & 14.2 & 16.3 & 97.6 & 90 & 11.0 & 11.5 & 94.5 
 \midrule
 EKF $\pm1.645\sqrt{P}$ & \textit{30.4} & 0 & 6.1 & 279.9 & \textit{4.1} & 1 & 1.2 & 150.7 & \textit{14.4} & 3 & 2.2 & 53.7 & \textit{28.4} & 5 & 1.9 & 66.8 \\
 AEKF$^{\ddagger}$ & \textit{13.3} & 0 & 5.1 & 269.6 & \textit{3.2} & 1 & 0.6 & 150.4 & \textit{2.9} & 0 & 0.6 & 99.7 & \textit{15.1} & 2 & 0.9 & 66.4 \\
-Bias-aug.\ EKF$^{\ddagger}$ & \textit{16.8} & 0 & 6.5 & 184.6 & \textit{5.6} & 1 & 1.8 & 149.8 & \textit{6.5} & 1 & 2.4 & 87.0 & \textit{27.9} & 5 & 1.6 & 100.2 \\
+Bias-aug.\ EKF$^{\ddagger}$ & \textit{16.8} & 0 & 6.5 & 184.6 & \textit{5.6} & 1 & 1.8 & 149.8 & \textit{6.5} & 1 & 2.4 & 87.0 & \textit{25.7} & 5 & 1.6 & 86.6 \\
 CQR~\cite{romano2019} & \textit{68.7} & 40 & 9.7 & 37.1 & \textit{66.3} & 61 & 7.3 & 22.3 & 88.2 & 83 & 4.2 & 5.8 & \textit{68.0} & 61 & 4.2 & 12.4 \\
 SCP & \textit{87.0} & 33 & 71.0 & 132.5 & 89.9 & \textit{79} & 33.5 & 51.9 & 88.5 & \textit{76} & 14.7 & 18.3 & 93.3 & 84 & 23.9 & 36.8 \\
 Mondrian-SOC & \textit{84.7} & 9 & 54.7 & 108.3 & 89.8 & \textit{79} & 32.2 & 52.8 & 88.2 & \textit{76} & 14.1 & 17.1 & 92.7 & 81 & 25.4 & 35.4 \\
-SCP, DEN-CP groups & \textit{85.1} & 9 & 54.9 & 103.5 & 89.2 & \textit{79} & 32.6 & 46.3 & 88.3 & 82 & 12.3 & 15.0 & 94.0 & 91 & 19.7 & 23.6 \\
+Group-SCP & \textit{85.1} & 9 & 54.9 & 103.5 & 89.2 & \textit{79} & 32.6 & 46.3 & 88.3 & 82 & 12.3 & 15.0 & 94.0 & 91 & 19.7 & 23.6 \\
 DEN-CP v1 & 88.4 & \textit{76} & 76.0 & 122.1 & 89.7 & 82 & 30.6 & 45.6 & -- & -- & -- & -- & -- & -- & -- & -- \\
 \textbf{DEN-CP v2} & \textit{87.2} & 40 & 68.2 & 103.7 & 89.2 & 83 & 30.2 & 43.8 & 88.0 & 81 & 10.1 & 11.6 & 93.9 & 91 & 16.9 & 21.0 \\
 DEN-CP-G$^{\dagger}$ & 94.5 & \textit{62} & 83.4 & 97.2 & 93.9 & 88 & 38.0 & 47.6 & 95.3 & 88 & 15.6 & 16.2 & 97.6 & 94 & 28.3 & 31.1 \\
@@ -133,19 +185,8 @@ DEN-CP-G$^{\dagger}$ & 94.5 & \textit{62} & 83.4 & 97.2 & 93.9 & 88 & 38.0 & 47.
 
 \section{Results}
 \subsection{Kalman and learned bounds are unsafe}
-Table~\ref{tab:main} and Fig.~\ref{fig:validity} show the first finding. Although each EKF was tuned for minimum SOC error on its characterization record, its covariance bound covered 4.1--80.5\,\% instead of 90\,\%, and its worst group fell to 0--38\,\%. Giving the filter the offset as a state, with the true specification as prior and its own tuning, did not help (5.6--80.3\,\%). A diagnostic replay (EKF noise settings, anchor runs) shows why: on voltages generated by the identified ECM, the bias state lowered the SOC RMSE below the EKF's on six of seven groups (INR: 2.0 to 0.75\,\%), but on measured voltages it raised it on five (INR: 3.0 to 5.5\,\%), because the offset state absorbs ECM voltage error. Even with its measurement noise chosen on the INR test records (64 times the EKF's), its RMSE fell only to 2.6\,\% and its coverage reached only 75\,\%. Rescaling $\sqrt P$ by split conformal (SCP-$\sqrt P$) fixes the scale but not the shape: DEN-CP v1 had a 25--46\,\% lower interval score on all three cells where it was compared, significant after Holm correction on UM and HG2 ($p<0.001$) but not on CALCE A123 ($p=0.08$). The adaptive AEKF was worse still (2.9--21.7\,\%): adapting the noise statistics shrinks $P$ while the coherent offset error persists. CQR, although sharp, met the validity bar only on INR, because its learned quantiles did not transfer across profiles and cells. No method met the bar on all eight groups: DEN-CP-G did on seven, DEN-CP v2 on five, SCP with DEN-CP's groups on four, SCP and Mondrian-SOC on two, CQR on one and the three Kalman bounds on none. Split conformal often reached nominal marginal coverage, but its worst group fell to 33--84\,\%. Used as a discharge cut-off (stop when the one-sided 95\,\% lower bound reaches 5\,\% SOC), pointwise bounds violated the reserve in 55.2\,\% (EKF), 29.1\,\% (DEN-CP v1) and 8.3\,\% (SCP) of A123 runs---ours was worse than SCP here---because the first crossing is selected where the bound is weakest. Calibrating the stopping rule per discharge (the minimal safe margin per calibration run, conformal over runs) restored 5.2--6.3\,\% violations on A123, but not on the UM cell (14--18\,\%), where each profile offers only three independent discharges.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig4_validity.pdf}
-\caption{Marginal coverage of nominal 90\,\% SOC intervals per cell group, including the confirmatory sets of v2 and of the guarded variant (G). The three Kalman-covariance bounds share one colour. Grey band: 88--92\,\%.}
-\label{fig:validity}
-\end{figure}
-
-\subsection{What physics normalization buys}\label{sec:phys}
-The envelope ranked the actual error better than the filter's own variance on six of seven groups and tied on INR: the Spearman correlation of $z$ with $|e|$ was 0.45, 0.44, 0.34, 0.42, 0.54, 0.71 and 0.83 on the CALCE A123, UM, HG2, A123 26650, Panasonic, INR and 30T groups, against 0.30, 0.14, 0.09, 0.19, 0.23, 0.71 and 0.36 for $\sqrt P$; on Stanford both were negative ($-0.45$ and $-0.41$). On the A123 development folds, ablations of v1 confirm each term: removing the model-error term raised the interval score from 15.7 to 18.0 and lowered worst-group coverage from 81 to 67\,\%; removing the gain contraction or the Mondrian groups raised it to 18.2 and 21.7. Because the envelope uses the same bounds that generate the faults, we repeated this for v2 on all eight groups: with the specification halved or doubled, coverage changed by at most 0.9 points and the interval score by at most 1.2 points, but doubling it cost one valid group (five to four). Conformal calibration absorbs most of a pure rescaling, so this checks scale, not form. To test the form, we replayed the test runs with calibration unchanged under (a) an offset drifting linearly over the record within the datasheet bound and (b) a constant offset of up to twice the bound (Table~\ref{tab:stress}). Under (a) no validity count changed. Under (b), outside the specification of Proposition~\ref{prop:env}, v2 lost up to 20.1 points of coverage (INR: 88.0 to 67.9\,\%) against at most 9.5 for SCP, while the guard stayed valid on six groups: envelope-normalized, finely grouped scores are the most fragile beyond the datasheet, which is where the guard earns its width.
-
-\begin{table}[!t]
+Table~\ref{tab:main} and Fig.~\ref{fig:validity} show the first finding. Although each EKF was tuned for minimum SOC error on its characterization record, its covariance bound covered 4.1--80.5\,\% instead of 90\,\%, and its worst group fell to 0--38\,\%. Giving the filter the offset as a state, with the true specification as prior and its own tuning, did not help (5.6--80.3\,\%). A diagnostic replay (EKF noise settings, anchor runs) shows why: on voltages generated by the identified ECM, the bias state lowered the SOC RMSE below the EKF's on six of seven groups (INR: 2.0 to 0.75\,\%), but on measured voltages it raised it on five (INR: 3.0 to 5.5\,\%), because the offset state absorbs ECM voltage error. Even with its measurement noise chosen on the INR test records (64 times the EKF's), its RMSE fell only to 2.6\,\% and its coverage reached only 75\,\%. Rescaling $\sqrt P$ by split conformal (SCP-$\sqrt P$) fixes the scale but not the shape: DEN-CP v1 had a 25--46\,\% lower interval score on all three cells where it was compared, significant after Holm correction on UM and HG2 ($p<0.001$) but not on CALCE A123 ($p=0.08$). The adaptive AEKF was worse still (2.9--21.7\,\%): adapting the noise statistics shrinks $P$ while the coherent offset error persists. CQR, although sharp, met the validity bar only on INR, because its learned quantiles did not transfer across profiles and cells. No method met the bar on all eight groups: DEN-CP-G did on seven, DEN-CP v2 on five, Group-SCP on four, SCP and Mondrian-SOC on two, CQR on one and the three Kalman bounds on none. Split conformal often reached nominal marginal coverage, but its worst group fell to 33--84\,\%. Used as a discharge cut-off (stop when the one-sided 95\,\% lower bound reaches 5\,\% SOC), pointwise bounds violated the reserve in 55.2\,\% (EKF), 29.1\,\% (DEN-CP v1) and 8.3\,\% (SCP) of A123 runs---ours was worse than SCP here---because the first crossing is selected where the bound is weakest. Calibrating the stopping rule per discharge (the minimal safe margin per calibration run, conformal over runs) restored 5.2--6.3\,\% violations on A123, but not on the UM cell (14--18\,\%), where each profile offers only three independent discharges.
+\begin{table}[!b]
 \centering
 \caption{Fault-form stress test (exploratory; calibration on nominal runs, eight groups, CQR not run). Valid: groups meeting the validity bar with nominal / drifting / $2\times$ offset; $|\Delta|$: largest coverage change on any group (points); Min: lowest coverage under $2\times$ (\%).}
 \label{tab:stress}
@@ -158,32 +199,42 @@ Method & Valid & $|\Delta|$ drift & Drop $2\times$ & Min $2\times$ \\
 EKF $\pm1.645\sqrt{P}$ & 0 / 0 / 0 & 2.7 & 15.4 & 4.1 \\
 SCP & 2 / 2 / 1 & 1.4 & 9.5 & 81.1 \\
 Mondrian-SOC & 2 / 2 / 1 & 2.1 & 16.3 & 72.8 \\
-SCP, DEN-CP groups & 4 / 4 / 1 & 4.1 & 15.7 & 72.8 \\
+Group-SCP & 4 / 4 / 1 & 4.1 & 15.7 & 72.8 \\
 \textbf{DEN-CP v2} & 5 / 5 / 2 & 4.3 & 20.1 & 67.9 \\
 DEN-CP-G & 7 / 7 / 6 & 1.1 & 7.6 & 84.8 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:tests} lists all pre-registered tests. The test of v1 on two unseen cells confirmed a lower interval score than SCP by 19\,\% (UM LFP, 15 segments, Holm $p<0.001$) and 18\,\% (LG HG2, 60 segments, $p=0.020$); its worst-group coverage there was 76 and 70\,\%, so under the uniform bar v1's gain is an efficiency result without validity. It did not beat Mondrian-SOC (UM: 29\,\% worse, $p=0.17$; HG2: 4\,\% better, $p=0.72$), and its coverage fell to 76--82\,\% below 30\,\% SOC. v2 added the SOC region to the groups. SCP with the same groups isolates the envelope (Tables~\ref{tab:main} and~\ref{tab:tests}): v2's per-segment interval score was 3--23\,\% lower on six of the eight groups, significantly so after Holm correction over the eight only on CALCE A123 (12\,\%) and INR (23\,\%); it was 4\,\% higher on Stanford and 22\,\% higher on A123 26650, and the envelope turned one group valid (Panasonic, worst group 83 against 79\,\%). Per-group calibration thus does most of the work; the envelope adds a modest gain when the cell is within specification. A lower score is also not always a narrower interval: on CALCE A123, v2 was wider than SCP (11.5 against 9.7) and scored better through fewer misses.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{fig5_segments.pdf}
-\caption{Per-segment interval-score gain of DEN-CP v2 over SCP (bars: medians). The orange diamond is the A003 record.}
-\label{fig:segments}
+\includegraphics[width=\columnwidth]{fig4_validity.pdf}
+\caption{Marginal coverage of nominal 90\,\% SOC intervals per cell group, including the confirmatory sets of v2 and of the guarded variant (G). The three Kalman-covariance bounds share one colour. Grey band: 88--92\,\%.}
+\label{fig:validity}
 \end{figure}
+
+
+
+\subsection{What physics normalization buys}\label{sec:phys}
+The envelope ranked the actual error better than the filter's own variance on six of seven groups and tied on INR: the Spearman correlation of $z$ with $|e|$ was 0.34--0.83 on those groups against 0.09--0.71 for $\sqrt P$, and negative for both on Stanford ($-0.45$, $-0.41$). On the A123 development folds, removing the model-error term, the gain contraction or the Mondrian groups raised v1's interval score from 15.7 to 18.0, 18.2 and 21.7. Because the envelope uses the same bounds that generate the faults, we repeated this for v2 on all eight groups: with the specification halved or doubled, coverage changed by at most 0.9 points and the interval score by at most 1.2 points, but doubling it cost one valid group (five to four). This checks scale, not form. To test the form, we replayed the test runs with calibration unchanged under (a) an offset drifting linearly over the record within the datasheet bound and (b) a constant offset of up to twice the bound (Table~\ref{tab:stress}). Under (a) no validity count changed. Under (b), outside the specification of Proposition~\ref{prop:env}, v2 lost up to 20.1 points of coverage (INR: 88.0 to 67.9\,\%) against at most 9.5 for SCP, while the guard stayed valid on six groups: envelope-normalized, finely grouped scores are the most fragile beyond the datasheet, which is where the guard earns its width.
+
+
+
+Table~\ref{tab:tests} lists all pre-registered tests. The test of v1 on two unseen cells confirmed a lower interval score than SCP by 19\,\% (UM LFP, 15 segments, Holm $p<0.001$) and 18\,\% (LG HG2, 60 segments, $p=0.020$); its worst-group coverage there was 76 and 70\,\%, so under the uniform bar v1's gain is an efficiency result without validity. It did not beat Mondrian-SOC (UM: 29\,\% worse, $p=0.17$; HG2: 4\,\% better, $p=0.72$), and its coverage fell to 76--82\,\% below 30\,\% SOC. v2 added the SOC region to the groups. Group-SCP (SCP with DEN-CP's groups) isolates the envelope (Tables~\ref{tab:main} and~\ref{tab:tests}): v2's per-segment interval score was 3--23\,\% lower on six of the eight groups, significantly so after Holm correction over the eight only on CALCE A123 (12\,\%) and INR (23\,\%); it was 4\,\% higher on Stanford and 22\,\% higher on A123 26650, and the envelope turned one group valid (Panasonic, worst group 83 against 79\,\%). Per-group calibration thus does most of the work; the envelope adds a modest gain when the cell is within specification. A lower score is also not always a narrower interval: on CALCE A123, v2 was wider than SCP (11.5 against 9.7) and scored better through fewer misses.
+
+
 
 
 \begin{table*}[t]
 \centering
-\caption{Confirmatory tests (v1: single-calibration-profile folds of its own plan; v2 and G: leave-one-profile-out). Cov./Worst: coverage and worst-group coverage of DEN-CP (\%; italic: below the validity bar, so no comparison in that row is an admissible efficiency win). Other columns: change in mean per-segment interval score relative to the baseline (\%, positive favours DEN-CP; segments are the unit of inference, so values can differ from ratios of the point-averaged scores of Table~\ref{tab:main}) with Holm-adjusted sign-flip $p$ over segments ($n$). $^\circ$Baseline below the validity bar on that cell (Table~\ref{tab:main}): not an admissible efficiency win. $^*$Exploratory, Holm over the two cells. $^\S$Secondary: v2 was a pre-specified comparator in the guard plan, but these tests were not pre-registered.}
+\caption{Confirmatory tests (v1: single-calibration-profile folds of its own plan; v2 and G: leave-one-profile-out). Cov./Worst: coverage and worst-group coverage of DEN-CP (\%; italic: below the validity bar, so no comparison in that row is an admissible efficiency win). Other columns: change in mean per-segment interval score vs the baseline (\%, positive favours DEN-CP; segment-level, so it can differ from ratios of the point-averaged scores of Table~\ref{tab:main}), Holm-adjusted sign-flip $p$ over $n$ segments. $^\circ$Baseline below the validity bar on that cell: not an admissible efficiency win. $^*$Exploratory. $^\S$Secondary: comparator fixed in the guard plan, tests not pre-registered.}
 \label{tab:tests}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{l r r r r r r r}
 \toprule
-Test (method / unseen cell) & $n$ & Cov./Worst & vs SCP & vs Mondrian-SOC & vs SCP, same groups & vs EKF $\pm1.645\sqrt{P}$ & vs CQR \\
+Test (method / unseen cell) & $n$ & Cov./Worst & vs SCP & vs Mondrian-SOC & vs Group-SCP & vs EKF $\pm1.645\sqrt{P}$ & vs CQR \\
 \midrule
 v1 / UM LFP & 15 & \textit{89.0/76} & +19 ($<$0.001) & -29 (0.172) & +8 (0.134)$^*$ & +28 (0.172) & -66 (0.004) \\
 v1 / LG HG2 & 60 & \textit{92.3/70} & +18 (0.020) & +4 (0.721) & +6 (0.195)$^*$ & +57 ($<$0.001) & +42 ($<$0.001) \\
@@ -201,19 +252,19 @@ G / pooled & 48 & -- & +22 (0.103) & +16 (0.103) & -16 (0.087) & +65 ($<$0.001) 
 \end{tabular}
 \end{table*}
 \subsection{Confirmatory test of v2 and failure analysis}\label{sec:fail}
-The v2 claim was tested once on the three unseen datasets. On Panasonic NCA (45 segments) v2 passed the validity criterion (89.2\,\%, worst group 83\,\%) and improved the interval score over SCP by 17\,\% ($p=0.030$), over Mondrian-SOC by 22\,\% ($p=0.031$) and over v1 by 6\,\% ($p<0.001$), and tied SCP with the same groups (3\,\%, $p=0.21$). However, SCP, Mondrian-SOC and SCP with the same groups all missed the worst-group bar there (79\,\%), so by our own rule these are not admissible efficiency wins: on Panasonic the envelope's contribution is validity, not efficiency. It \emph{failed} the validity criterion on A123 26650 (80.5\,\%, worst group 54\,\%), where SCP was valid and 43\,\% better ($p=0.048$), and on the Stanford pouch (only seven segments, so underpowered), where no method was valid. Pooled over the three datasets the gain over SCP (15\,\%) was not significant ($p=0.097$). The pre-registered v2 claim is therefore not confirmed for LFP.
+The v2 claim was tested once on the three unseen datasets. On Panasonic NCA (45 segments) v2 was valid (89.2\,\%, worst group 83\,\%) and scored 17\,\% below SCP ($p=0.030$), but SCP, Mondrian-SOC and Group-SCP all missed the worst-group bar there (79\,\%), so these are not admissible efficiency wins: on Panasonic the envelope's contribution is validity. It \emph{failed} the validity criterion on A123 26650 (80.5\,\%, worst group 54\,\%), where SCP was valid and 43\,\% better ($p=0.048$), and on the Stanford pouch (only seven segments, so underpowered), where no method was valid. The pooled gain over SCP (15\,\%, $p=0.097$) was not significant: the pre-registered v2 claim is not confirmed.
 
-Fig.~\ref{fig:segments} locates the failure. Across 147 test segments v2 beat SCP in 75.5\,\% (median gain 17.7\,\%) and in most segments of every group except A123 26650, where it lost in all eight. One of those records comes from a second cell, A003, whose capacity (1.92\,Ah) lay 24\,\% below the characterization cell's table (2.54\,Ah), eight times the envelope tolerance $\varepsilon_Q$. On that record v2 covered 25\,\% (SCP 63\,\%); in the other folds the same record sat in the calibration pool and inflated v2's group quantiles, so v2 was valid but wide. This is the shift mechanism of~\cite{barber2023}: outside the specification of Proposition~\ref{prop:env}, normalized scores are not exchangeable across cells, and finer groups amplify the mismatch. On the Stanford cell the EKF tuned on a 226\,h GITT record let the injected offset dominate, and the envelope was anti-correlated with the error ($\rho=-0.45$); no interval method was valid there.
+Per segment, the failure is local. Across 147 test segments v2 beat SCP in 75.5\,\% (median gain 17.7\,\%), but it lost in all eight of A123 26650. One record there comes from a second cell, A003, whose capacity (1.92\,Ah) lay 24\,\% below the characterization cell's table (2.54\,Ah), eight times the envelope tolerance $\varepsilon_Q$. On that record v2 covered 25\,\% (SCP 63\,\%); in the other folds the same record sat in the calibration pool and inflated v2's group quantiles, so v2 was valid but wide. This is the shift mechanism of~\cite{barber2023}: outside the specification of Proposition~\ref{prop:env}, normalized scores are not exchangeable across cells, and finer groups amplify the mismatch. On Stanford the EKF tuned on a 226\,h GITT record let the offset dominate and the envelope was anti-correlated with the error.
 
 \subsection{Pre-registered test of the guarded variant}
-The guard, DEN-CP-G, takes the larger of the v2 and SCP half-widths; because it contains the SCP interval it inherits SCP's marginal guarantee. Defined after the v2 test, it covered 92.4--97.6\,\% on the six earlier groups. It was then frozen, pre-registered with a confirmation rule (validity on both datasets and a Holm-adjusted $p<0.05$ gain over SCP, pooled) and tested once on the INR and 30T cells (Table~\ref{tab:main}). Validity was confirmed (95.3\,\% and 97.6\,\%, worst groups 88 and 94\,\%), but the mean gain over SCP of 21.8\,\% was not significant (Holm $p=0.10$; median segment gain 0\,\%), so the claim is not confirmed: the guard is conservative. DEN-CP v2, a pre-specified comparator on these untouched cells whose tests were not pre-registered, was valid on both. Against valid baselines it scored 42\,\% lower than SCP and 37\,\% lower than Mondrian-SOC on 30T (Holm $p\le0.01$) and 23\,\% lower than SCP with the same groups on INR ($p<0.001$), but its 7\,\% gain over the latter on 30T was not significant, and CQR, valid on INR, was sharper still (5.8 against 11.6).
+DEN-CP-G takes the larger of the v2 and SCP half-widths and so inherits SCP's marginal guarantee. Defined after the v2 test, it covered 92.4--97.6\,\% on the six earlier groups. It was then frozen, pre-registered with a confirmation rule (validity on both datasets and a Holm-adjusted $p<0.05$ gain over SCP, pooled) and tested once on the INR and 30T cells (Table~\ref{tab:main}). Validity was confirmed (95.3\,\% and 97.6\,\%, worst groups 88 and 94\,\%), but the mean gain over SCP of 21.8\,\% was not significant (Holm $p=0.10$; median segment gain 0\,\%), so the claim is not confirmed: the guard is conservative. DEN-CP v2, a pre-specified comparator here (tests not pre-registered), was valid on both and scored 42\,\% lower than SCP and 37\,\% lower than Mondrian-SOC on 30T (Holm $p\le0.01$) and 23\,\% lower than Group-SCP on INR ($p<0.001$), but its 7\,\% gain over the latter on 30T was not significant, and CQR, valid on INR, was sharper still (5.8 against 11.6).
 
 
 
 \section{Discussion and Conclusion}
-For a BMS engineer the results translate into four rules. (i) Do not size SOC reserves from a Kalman covariance---plain, bias-augmented or adaptive: all under-covered on every group, by 10--87 percentage points. (ii) Learned bounds need validation on the target cell and profile mix. (iii) No interval method was valid everywhere; split conformal is not a safe default either (valid on two of eight groups), the guarded bound was the most reliable (seven of eight) at a cost in width, and a cut-off rule must be calibrated per discharge, not per sample. (iv) DEN-CP v2 was valid on five of eight groups, more than any method but the guard, and on the untouched 30T and INR cells it scored lower than every valid baseline except CQR on INR (significantly in three of four such comparisons); but most of its gain over SCP comes from per-group calibration, and the envelope's own gain over SCP with the same groups was significant on two groups, negative on two (A123 26650 and Stanford, neither significant) and null when pooled in the pre-registered v2 round (0\,\%, $p=0.93$). The envelope is worth its 72 instructions when the cell stays inside its specification---capacity within the table tolerance, sensor offset and gain within the datasheet---which a BMS can in principle monitor through its capacity estimator; outside it, the guarded bound is the safer choice.
+For a BMS engineer the results give four rules. (i) Do not size SOC reserves from a Kalman covariance---plain, bias-augmented or adaptive: all under-covered on every group, by 10--87 percentage points. (ii) Learned bounds need validation on the target cell and profile mix. (iii) No interval method was valid everywhere; split conformal is not a safe default either (valid on two of eight groups), the guarded bound was the most reliable (seven of eight) at a cost in width, and a cut-off rule must be calibrated per discharge, not per sample. (iv) DEN-CP v2 was valid on five groups, more than any method but the guard, but most of its gain over SCP comes from per-group calibration: the envelope's own gain over Group-SCP was significant on two groups, negative on two (neither significant) and null when pooled in the pre-registered v2 round (0\,\%, $p=0.93$). The envelope is worth its 72 instructions when the cell stays inside its specification---capacity within the table tolerance, sensor offset and gain within the datasheet---which a BMS can in principle monitor through its capacity estimator; outside it, the guarded bound is the safer choice.
 
-Limitations: all sensor faults are injected on laboratory data, with the envelope using the injection bounds (stress-tested in scale and form); the MCU cost is a static estimate; the two adaptive Kalman baselines were added late; the pre-registration is self-attested; the Stanford test has seven segments; the Stanford EKF tuning is reported as pre-registered; switching on a capacity monitor is a recommendation, not a tested component; and per-discharge calibration needs more independent discharges than public datasets provide. Future work is a hardware-in-the-loop test, an online capacity-specification monitor that switches between DEN-CP and SCP, and a less conservative guard tested on fresh LFP cells.
+Limitations: all sensor faults are injected on laboratory data, with the envelope using the injection bounds (stress-tested in scale and form); there is no hardware-in-the-loop or in-house cell test; the MCU cost is a static estimate; two Kalman baselines were added late; the pre-registration is self-attested; the Stanford test has seven segments; and the capacity monitor is a recommendation, not a tested component. Future work: a hardware-in-the-loop test and an online capacity monitor that switches between DEN-CP and SCP.
 
 \section*{Acknowledgment}
 The authors thank the CALCE battery group, P. Kollmeyer, P. Shrivastava, A. K. de Souza, G. L. Plett and S. Onori's group for publishing their data. Code, the locked analysis plans with their hashes and all amendments are public at \url{https://github.com/srisai-kedar/den-cp-soc-bounds}. Generative AI (Anthropic's Claude) was used to write analysis code and to draft the manuscript; the authors reviewed all code, results and text and take full responsibility for the content.
