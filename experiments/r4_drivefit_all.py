@@ -33,7 +33,11 @@ def prof(key, s):
     return s['profile'].split('_')[0] if key == 'inr' else s['profile']
 
 
-def main(key):
+def main(key, scen='nominal'):
+    """scen in nominal / drift / off2x. For a stress scenario only the test-profile records of each fold are
+    generated (with the fault of experiments/stress_runs.py); model fitting and EKF tuning stay nominal."""
+    import stress_runs as SR
+    fault = {'nominal': SR._nominal, 'drift': SR.corrupt_drift, 'off2x': SR.corrupt_off2x}[scen]
     sf, rf, mf, qnom, folds = CFG[key]
     sim.B_MAX = 0.025 * qnom / 1.1
     segs = {f"{s['cell']}|{s['temp']}|{s['profile']}": s for s in pickle.load(open(f'{ROOT}/data/proc/{sf}.pkl', 'rb'))[key]}
@@ -49,6 +53,8 @@ def main(key):
         runs, tunes = [], {}
         for g, s, seed in recs:
             T, qp = s['temp'], prof(key, s)
+            if scen != 'nominal' and qp != p:
+                continue
             excl = tuple(sorted({p, qp}))
             base_m, base_tu = orig['models'][T], orig['tune'][T]
             if (T, excl) not in fits:
@@ -74,15 +80,18 @@ def main(key):
                         {k: base_tu[k] for k in ('r', 'q_soc')}
                     log.append(f'fold={p} T={T} tune r={np.sqrt(tunes[(p, T)]["r"])*1e3:.0f}mV q={tunes[(p, T)]["q_soc"]:g}')
                 tu = tunes[(p, T)]
+            sim.corrupt = fault
             rs = run_segment_s0(s, m, tu) if key == 'inr' else sim.run_segment(s, m, m.fit_rmse, seed, 20, tu)
+            sim.corrupt = SR._nominal
             for r in rs:
                 r['model_cell'] = f'fold={p}'; r['seg'] = g
             runs += rs
-        pickle.dump(runs, open(f'{ROOT}/results/r4_df_{key}_{p}.pkl', 'wb'))
+        sfx = '' if scen == 'nominal' else f'_{scen}'
+        pickle.dump(runs, open(f'{ROOT}/results/r4_df_{key}_{p}{sfx}.pkl', 'wb'))
         print(key, 'fold', p, 'records', len(recs), flush=True)
         del runs
-    open(f'{ROOT}/results/r4_df_{key}_log.txt', 'w').write('\n'.join(log) + '\n')
+    open(f'{ROOT}/results/r4_df_{key}_log' + ('' if scen == 'nominal' else f'_{scen}') + '.txt', 'w').write('\n'.join(log) + '\n')
 
 
 if __name__ == '__main__':
-    main(sys.argv[1])
+    main(*sys.argv[1:])

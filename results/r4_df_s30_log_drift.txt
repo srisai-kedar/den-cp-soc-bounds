@@ -1,0 +1,48 @@
+T=-20 excl=('UDDS',) n=9 R0=19.7 R1=22.6 tau1=5 R2=0.0 tau2=150 fit=129.9mV (char model fit 69.1mV)
+fold=UDDS T=-20 tune r=160mV q=1e-08
+T=-10 excl=('UDDS',) n=9 R0=17.9 R1=19.6 tau1=10 R2=0.0 tau2=150 fit=83.8mV (char model fit 48.7mV)
+fold=UDDS T=-10 tune r=80mV q=1e-09
+T=0 excl=('UDDS',) n=9 R0=14.3 R1=15.2 tau1=10 R2=0.0 tau2=150 fit=61.2mV (char model fit 34.9mV)
+fold=UDDS T=0 tune r=80mV q=1e-08
+T=10 excl=('UDDS',) n=9 R0=11.0 R1=11.4 tau1=10 R2=0.0 tau2=150 fit=51.3mV (char model fit 33.0mV)
+fold=UDDS T=10 tune r=40mV q=1e-09
+T=25 excl=('UDDS',) n=10 R0=9.3 R1=9.0 tau1=20 R2=0.0 tau2=150 fit=26.6mV (char model fit 20.3mV)
+fold=UDDS T=25 tune r=20mV q=1e-08
+T=40 excl=('UDDS',) n=10 R0=7.6 R1=4.7 tau1=10 R2=3.1 tau2=150 fit=17.9mV (char model fit 13.5mV)
+fold=UDDS T=40 tune r=20mV q=1e-07
+T=-20 excl=('HWFET',) n=9 R0=20.6 R1=22.1 tau1=5 R2=0.0 tau2=150 fit=126.7mV (char model fit 69.1mV)
+fold=HWFET T=-20 tune r=160mV q=1e-08
+T=-10 excl=('HWFET',) n=9 R0=18.8 R1=19.2 tau1=10 R2=0.0 tau2=150 fit=83.7mV (char model fit 48.7mV)
+fold=HWFET T=-10 tune r=160mV q=3e-08
+T=0 excl=('HWFET',) n=9 R0=14.5 R1=15.2 tau1=10 R2=0.0 tau2=150 fit=58.8mV (char model fit 34.9mV)
+fold=HWFET T=0 tune r=160mV q=1e-07
+T=10 excl=('HWFET',) n=9 R0=11.2 R1=10.8 tau1=10 R2=0.0 tau2=150 fit=46.4mV (char model fit 33.0mV)
+fold=HWFET T=10 tune r=40mV q=1e-09
+T=25 excl=('HWFET',) n=10 R0=8.6 R1=7.3 tau1=10 R2=1.2 tau2=150 fit=25.8mV (char model fit 20.3mV)
+fold=HWFET T=25 tune r=20mV q=3e-08
+T=40 excl=('HWFET',) n=10 R0=7.6 R1=4.7 tau1=10 R2=3.1 tau2=150 fit=16.7mV (char model fit 13.5mV)
+fold=HWFET T=40 tune r=20mV q=1e-07
+T=-20 excl=('LA92',) n=9 R0=20.2 R1=22.9 tau1=5 R2=0.0 tau2=150 fit=130.1mV (char model fit 69.1mV)
+fold=LA92 T=-20 tune r=160mV q=1e-08
+T=-10 excl=('LA92',) n=9 R0=18.6 R1=19.0 tau1=10 R2=0.0 tau2=150 fit=83.3mV (char model fit 48.7mV)
+fold=LA92 T=-10 tune r=160mV q=3e-08
+T=0 excl=('LA92',) n=9 R0=14.4 R1=15.4 tau1=10 R2=0.0 tau2=150 fit=58.8mV (char model fit 34.9mV)
+fold=LA92 T=0 tune r=160mV q=1e-07
+T=10 excl=('LA92',) n=9 R0=11.1 R1=11.5 tau1=10 R2=0.0 tau2=150 fit=48.8mV (char model fit 33.0mV)
+fold=LA92 T=10 tune r=40mV q=1e-09
+T=25 excl=('LA92',) n=10 R0=8.6 R1=7.3 tau1=10 R2=1.4 tau2=150 fit=25.9mV (char model fit 20.3mV)
+fold=LA92 T=25 tune r=40mV q=1e-07
+T=40 excl=('LA92',) n=10 R0=7.5 R1=4.6 tau1=10 R2=3.3 tau2=150 fit=16.7mV (char model fit 13.5mV)
+fold=LA92 T=40 tune r=20mV q=1e-07
+T=-20 excl=('US06',) n=9 R0=25.6 R1=24.6 tau1=10 R2=0.0 tau2=150 fit=121.6mV (char model fit 69.1mV)
+fold=US06 T=-20 tune r=160mV q=1e-08
+T=-10 excl=('US06',) n=9 R0=19.8 R1=19.0 tau1=10 R2=0.0 tau2=150 fit=78.5mV (char model fit 48.7mV)
+fold=US06 T=-10 tune r=160mV q=3e-08
+T=0 excl=('US06',) n=9 R0=15.1 R1=14.9 tau1=10 R2=0.0 tau2=150 fit=55.8mV (char model fit 34.9mV)
+fold=US06 T=0 tune r=40mV q=1e-09
+T=10 excl=('US06',) n=9 R0=11.4 R1=11.1 tau1=10 R2=0.0 tau2=150 fit=46.3mV (char model fit 33.0mV)
+fold=US06 T=10 tune r=20mV q=1e-09
+T=25 excl=('US06',) n=10 R0=8.7 R1=7.3 tau1=10 R2=1.6 tau2=150 fit=25.0mV (char model fit 20.3mV)
+fold=US06 T=25 tune r=20mV q=3e-08
+T=40 excl=('US06',) n=10 R0=7.5 R1=5.1 tau1=10 R2=3.2 tau2=300 fit=16.4mV (char model fit 13.5mV)
+fold=US06 T=40 tune r=20mV q=1e-07

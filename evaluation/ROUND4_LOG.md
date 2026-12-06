@@ -148,3 +148,23 @@ Reading. With better models the adaptive envelope (AdaZ) helps on every group (n
 where with the characterisation models it lost 33% on Stanford: the envelope's value depends on model quality,
 consistent with the A5 hypothesis. Fixed-form v2 still loses on three groups. Many variants have now been tried
 on the same eight groups; any choice among them must be confirmed on fresh data.
+
+## Stress test on the drive-identified pipeline (2026-12-06)
+
+Scripts: `experiments/r4_drivefit_all.py <key> drift|off2x` (now takes a scenario: only the test-profile records
+of each fold are regenerated with the fault; model fitting and EKF tuning stay nominal),
+`experiments/r4_st_drivefit_stress.py`, `evaluation/r4_df_stress_eval.py`, `evaluation/r4_dfs_report.py`
+(`results/r4_dfs_eval*.csv`, `results/r4_dfs_report.txt`). Calibration on nominal drive-fit runs, test on faulted
+runs of the held-out profile. A123 and A123 26650 use their original runs and stress runs, as in the nominal table.
+
+Validity (nominal / drift / off2x): SCP 3/5/2, Group-SCP 4/6/0, v2 6/6/1, guard 7/7/5, AdaZ 4/6/1,
+ACI-run(Group-SCP) 4/6/2, ACI-run(AdaZ) 4/6/1, G-ACI-run(Group-SCP) 8/7/5, G-ACI-run(AdaZ) 7/7/6,
+G-ACIsub(Group-SCP) 7/7/3, G-ACIsub(AdaZ) 7/7/5.
+
+Winkler gain vs the guard, mean over groups (groups worse by more than 5%), drift / off2x:
+G-ACI-run(Group-SCP) +12.0% (0) / +4.6% (0); G-ACI-run(AdaZ) +14.3% (0) / +7.8% (0);
+ACI-run(AdaZ) +26.8% (0) / +13.3% (0).
+
+Reading. The two leading candidates are G-ACI-run(AdaZ) (7/7/6; +13.9 / +14.3 / +7.8% vs the guard, no group
+worse) and G-ACI-run(Group-SCP) (8/7/5; +11.8 / +12.0 / +4.6%). At 2x offset Stanford and UM remain hard for
+every method (best worst-group 84% and 86%, both from the guard family).

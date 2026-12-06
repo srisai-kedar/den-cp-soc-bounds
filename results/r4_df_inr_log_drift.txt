@@ -1,0 +1,24 @@
+T=0 excl=('DST',) n=6 R0=101.7 R1=27.6 tau1=5 R2=0.0 tau2=2400 fit=39.0mV (char model fit 52.5mV)
+fold=DST T=0 tune r=320mV q=1e-08
+T=25 excl=('DST',) n=6 R0=70.5 R1=10.9 tau1=5 R2=0.0 tau2=2400 fit=26.1mV (char model fit 35.1mV)
+fold=DST T=25 tune r=20mV q=1e-08
+T=45 excl=('DST',) n=6 R0=77.3 R1=0.0 tau1=20 R2=0.0 tau2=2400 fit=30.4mV (char model fit 53.9mV)
+fold=DST T=45 tune r=20mV q=3e-08
+T=0 excl=('FUDS',) n=6 R0=101.8 R1=26.4 tau1=5 R2=0.0 tau2=2400 fit=36.5mV (char model fit 52.5mV)
+fold=FUDS T=0 tune r=320mV q=1e-09
+T=25 excl=('FUDS',) n=6 R0=69.9 R1=11.6 tau1=5 R2=0.0 tau2=2400 fit=25.5mV (char model fit 35.1mV)
+fold=FUDS T=25 tune r=20mV q=1e-08
+T=45 excl=('FUDS',) n=6 R0=81.2 R1=0.0 tau1=40 R2=0.0 tau2=2400 fit=31.9mV (char model fit 53.9mV)
+fold=FUDS T=45 tune r=20mV q=3e-08
+T=0 excl=('US06',) n=6 R0=99.8 R1=29.4 tau1=5 R2=0.0 tau2=2400 fit=42.1mV (char model fit 52.5mV)
+fold=US06 T=0 tune r=320mV q=1e-09
+T=25 excl=('US06',) n=6 R0=68.8 R1=12.7 tau1=5 R2=0.0 tau2=2400 fit=29.4mV (char model fit 35.1mV)
+fold=US06 T=25 tune r=20mV q=1e-08
+T=45 excl=('US06',) n=6 R0=80.6 R1=0.0 tau1=40 R2=0.0 tau2=2400 fit=32.1mV (char model fit 53.9mV)
+fold=US06 T=45 tune r=20mV q=3e-08
+T=0 excl=('BJDST',) n=6 R0=101.2 R1=26.5 tau1=5 R2=0.0 tau2=2400 fit=42.0mV (char model fit 52.5mV)
+fold=BJDST T=0 tune r=320mV q=1e-09
+T=25 excl=('BJDST',) n=6 R0=69.9 R1=11.3 tau1=5 R2=0.0 tau2=2400 fit=29.0mV (char model fit 35.1mV)
+fold=BJDST T=25 tune r=20mV q=1e-08
+T=45 excl=('BJDST',) n=6 R0=80.1 R1=0.0 tau1=40 R2=0.0 tau2=2400 fit=32.0mV (char model fit 53.9mV)
+fold=BJDST T=45 tune r=20mV q=3e-08
