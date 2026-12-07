@@ -239,3 +239,26 @@ Murata workbooks from data/raw/umfresh/, where they had been placed in the analy
 but on the run machine they existed only under data/raw/um/Battery Test Data/. Fix: the two folders were copied into
 data/raw/umfresh/ (data only; data/ is git-ignored). The 8 copied workbooks have the same SHA-256 as the files used
 for the structure check. No code changed; the 22 locked hashes still verify. No run had produced output.
+
+### Phase 5 deviation 2 (2026-12-07; check (a) completed before any evaluation, check (b) before the murata evaluation)
+
+Doubled run chain. The run chain started at 11:16 kept running after the analyst's session ended, but the tooling
+reported it as stopped, and a second chain was started that waited for the pana nominal process to exit. From 12:00
+both chains ran murata nominal at the same time, and from 12:08 both ran tg nominal, writing the same output files
+(the second tg process ended at about 13:24, exit 127, when that chain was torn down). Two further chains started at
+13:25 were killed before they launched any run. The original chain then completed every pana, murata and tg run
+(nominal, drift, off2x) on its own. Checks: (a) integrity of all 66 pana/murata/tg pickle files: run counts as expected
+(nominal folds pana 800, murata 200, tg 2280; drift and off2x as in the run logs), every (seg, run) key unique, every
+s_hat and z array finite; (b) determinism: murata nominal was rerun alone (19:04-19:11) and reproduced all five fold
+pickles and results/r4c_murata_log.txt with identical SHA-256. tg nominal was not rerun (about 4 h); it is covered by
+check (a).
+
+m50 data placement. src/data_fresh.py reads data/raw/m50lt/2_preprocessed/ and data/raw/m50lt/0_raw/, but on the
+run machine both folders existed only one level down, under data/raw/m50lt/Lithium-Ion Battery Drive Cycle Dataset/.
+The loader's glob matched nothing, so m50 nominal and m50 drift exited 0 with zero folds and empty outputs, and m50
+off2x was never started. Fix: the two folders were copied up into data/raw/m50lt/ (data only; data/ is git-ignored).
+The 63 copied files give the same combined hash as the files used for the structure check
+(447fe331f601da7a..., from `find 2_preprocessed 0_raw -type f | LC_ALL=C sort | xargs -d '\n' sha256sum --text |
+sha256sum`; under Git Bash on Windows the default binary-mode line format gives a different outer hash for the same
+files). m50 nominal, drift and off2x are being rerun one after another (started 19:04); their outcome will be added as
+a dated note under this entry. No code changed; the 22 locked hashes verified at the time of writing.
