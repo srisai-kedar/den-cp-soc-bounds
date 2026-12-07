@@ -222,3 +222,12 @@ runs identical in s_hat and z); the evaluation reproduces the exploratory UM row
 worst subgroup 91.7%); the test script runs end to end (`results/r4c_tests_dryrun.json`; old data, no meaning).
 Dry-run outputs: `results/r4c_eval_um.csv`, `results/r4c_units_um.csv`, `results/r4c_um_log*.txt`.
 Nothing has been run on the fresh drive data.
+
+## Phase 4, step 3: plan filed on OSF (2026-12-06, about 23:39 IST)
+
+OSF registration https://osf.io/h6238 (Open-Ended Registration, CC-BY 4.0), submitted 2026-12-06 and pending the
+admin approval step at the time of writing. The registration's summary contains `evaluation/ANALYSIS_PLAN.round4.md`
+verbatim and the 22 hashes of `evaluation/ANALYSIS_PLAN.round4.sha256`; its description cites commit
+eea3ad194fce3f9b2d776f72c61506d251d906f8. Foreknowledge level declared: "Authors' limited observation of the data
+could not influence their analysis decisions" (structure check only, see Phase 4 step 1).
+Nothing had been run on the fresh drive data when the registration was submitted.
