@@ -231,3 +231,11 @@ verbatim and the 22 hashes of `evaluation/ANALYSIS_PLAN.round4.sha256`; its desc
 eea3ad194fce3f9b2d776f72c61506d251d906f8. Foreknowledge level declared: "Authors' limited observation of the data
 could not influence their analysis decisions" (structure check only, see Phase 4 step 1).
 Nothing had been run on the fresh drive data when the registration was submitted.
+
+### Phase 5 deviation 1 (2026-12-07, before any result)
+
+The first confirmatory run (pana, nominal) stopped with FileNotFoundError: src/data_fresh.py reads the Panasonic and
+Murata workbooks from data/raw/umfresh/, where they had been placed in the analyst's workspace for the structure check,
+but on the run machine they existed only under data/raw/um/Battery Test Data/. Fix: the two folders were copied into
+data/raw/umfresh/ (data only; data/ is git-ignored). The 8 copied workbooks have the same SHA-256 as the files used
+for the structure check. No code changed; the 22 locked hashes still verify. No run had produced output.
