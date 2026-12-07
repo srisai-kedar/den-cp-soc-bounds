@@ -52,18 +52,22 @@ def fig_motivation():
     ax[0].set_xlabel('SOC (%)'); ax[0].set_ylabel('OCV slope (mV/%)'); ax[0].set_ylim(0.04, 60)
     ax[0].legend(loc='upper center', ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.22), handlelength=1.6)
     ax[0].set_title('(a)', loc='left', x=-0.20, y=1.04)
-    # (b) example run
-    df = load_frame([f'{ROOT}/results/runs_A123-007_to_A123-008.pkl'])
-    for fold, cal, te in folds(df):
-        if fold.endswith('cal=DST') and fold.startswith('A123-007'): break
+    # (b) example run: v2 and the guard, in their leave-one-profile-out fold (test profile FUDS, A123-007 -> 008)
+    sys.path.insert(0, f'{ROOT}/evaluation')
+    from evaluate_sa import RUNS, lopo
+    from stress_eval import guard
+    df = load_frame([f'{ROOT}/{x}' for x in RUNS['a123']])
+    for fold, cal, te in lopo('a123', df):
+        if fold == 'a123|A123-007|lopo=FUDS':
+            break
     sel = te[(te.seg == 'A123-008|25|FUDS') & (te['mode'] == 'anchor')]
     run = sel.run.unique()[3]
     r = sel[sel.run == run]
     t = r.t.values / 60
     e = (r.s_hat - r.s_true).values * 100
+    l, u = guard(cal, r); ax[1].fill_between(t, (l - r.s_true) * 100, (u - r.s_true) * 100, color=C['aqua'], alpha=0.22, lw=0, label='DEN-CP-G')
     l, u = M.ekf_gauss(cal, r); ax[1].fill_between(t, (l - r.s_true) * 100, (u - r.s_true) * 100, color=C['magenta'], alpha=0.30, lw=0, label='EKF $\\pm1.645\\sqrt{P}$')
-    l, u = M.den_cp(cal, r); ax[1].plot(t, (l - r.s_true) * 100, color=C['blue'], lw=1.2, label='DEN-CP (ours)'); ax[1].plot(t, (u - r.s_true) * 100, color=C['blue'], lw=1.2)
-    l, u = M.scp(cal, r); ax[1].plot(t, (l - r.s_true) * 100, color=C['orange'], lw=1.0, ls='--', label='SCP'); ax[1].plot(t, (u - r.s_true) * 100, color=C['orange'], lw=1.0, ls='--')
+    l, u = M.v2_den(cal, r, soc_bins=M.SOC3); ax[1].plot(t, (l - r.s_true) * 100, color=C['blue'], lw=1.2, label='DEN-CP v2'); ax[1].plot(t, (u - r.s_true) * 100, color=C['blue'], lw=1.2)
     ax[1].plot(t, e, color=TXT, lw=1.0, label='SOC error of EKF')
     ax[1].axhline(0, color='#999999', lw=0.5)
     ax[1].set_xlabel('time since full charge (min)'); ax[1].set_ylabel('bound $-$ true SOC (%)')

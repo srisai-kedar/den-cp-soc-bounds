@@ -67,5 +67,20 @@ c2p = c2[(c2.scope == 'pooled') & (c2.baseline == 'SCP')].iloc[0]
 chk('abstract v2 pooled vs SCP', (c2p.rel, c2p.p_holm), f"pooled gain was {100*c2p.rel:.0f}\\,\\% over split conformal ($p={c2p.p_holm:.3f}$)")
 c3 = pd.read_csv('results/confirm3_tests.csv'); g = c3[(c3.scope == 'pooled') & (c3.baseline == 'SCP')].iloc[0]
 chk('abstract guard pooled vs SCP', (g.rel, g.p_holm), f"guarded variant's was {100*g.rel:.0f}\\,\\% ($p={g.p_holm:.2f}$)")
+# draft v7 (review items 13, 14): stress width/interval score at 2x, and Fig. 1(b) run coverage
+S = pd.read_csv('results/stress_all.csv'); S2 = S[S.scenario == 'off2x'].groupby('method')[['width', 'wink']].mean()
+for m in S2.index:
+    chk(f'Table III W/IS 2x {m}', tuple(S2.loc[m]), f"& {S2.loc[m,'width']:.1f} & {S2.loc[m,'wink']:.1f} \\\\")
+wG, wS, iG, iS, iV = S2.loc['DEN-CP-G','width'], S2.loc['SCP','width'], S2.loc['DEN-CP-G','wink'], S2.loc['SCP','wink'], S2.loc['DEN-CP v2','wink']
+chk('guard vs SCP at 2x', (wG/wS-1, 1-iG/iS), f"the guard was {100*(wG/wS-1):.0f}\\,\\% wider than SCP but its interval score was {100*(1-iG/iS):.0f}\\,\\% lower ({iG:.1f} vs {iS:.1f}), near v2 ({iV:.1f})")
+import sys; sys.path[:0] = ['evaluation', 'figures']
+import methods as M
+from evaluate_sa import RUNS, lopo; from evaluate import load_frame; from stress_eval import guard
+df = load_frame(RUNS['a123'])
+for f, cal, te in lopo('a123', df):
+    if f == 'a123|A123-007|lopo=FUDS': break
+sel = te[(te.seg == 'A123-008|25|FUDS') & (te['mode'] == 'anchor')]; r = sel[sel.run == sel.run.unique()[3]]; y = r.s_true.values
+cv = {n: 100*np.mean((y >= l) & (y <= u)) for n, (l, u) in [('e', M.ekf_gauss(cal, r)), ('v', M.v2_den(cal, r, soc_bins=M.SOC3)), ('g', guard(cal, r))]}
+chk('Fig 1(b) run coverage', cv, f"EKF band {cv['e']:.0f}\\,\\%, v2 {cv['v']:.0f}\\,\\%, DEN-CP-G {cv['g']:.0f}\\,\\%")
 KH = pd.read_csv('results/kalman_hg2_lopo.csv'); print('  Kalman rows rescored:', KH[['cell','method','n_seg']].values.tolist())
 print('\nALL OK' if all(ok) else f'\n{ok.count(False)} FAIL')
