@@ -40,11 +40,11 @@ first committed together with its round's outcome (round 1: `5df2a8a`, round 2: 
 because the repository was created after round 1. The paper therefore calls the pre-registration self-attested.
 The archived release (DOI below) fixes the plans, code and results as submitted. It does not prove when the plans were written.
 
-Archive: [10.5281/zenodo.24889564](https://doi.org/10.5281/zenodo.24889564) (release `v1.0.1-isie2027`, commit `be755dc`, 2026-12-06).
+Archive: [10.5281/zenodo.24966914](https://doi.org/10.5281/zenodo.24966914) (release `v1.0.4-isie2027`, commit `b38b0ff`, 2026-12-08).
 
 v1.0.4-isie2027 is the submitted version; v1.0.2/v1.0.3 are superseded.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889564.svg)](https://doi.org/10.5281/zenodo.24889564)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24966914.svg)](https://doi.org/10.5281/zenodo.24966914)
 
 ### Amendment log (`evaluation/ANALYSIS_PLAN.md`, append-only)
 | No. | Content |
