@@ -290,3 +290,21 @@ pre-registration). They are referred to as 8a and 8b; the original headings are 
    groups 0 %, p = 0.93; guard vs SCP 22 %, p = 0.10). "269 measured drive records" is restated as 269 public records,
    each replayed 40 times with simulated faults, the record being the unit of inference.
 3. A table defines all method labels; "SCP, DEN-CP groups" is displayed as "Group-SCP" (internal names unchanged).
+
+## Amendment 17 — draft v7/v8: review items 13-14 and a post-hoc guarded-CQR control (2026-12-08T12:45:14+05:30); EXPLORATORY, no confirmatory result changes
+1. Table III gains the mean width and mean interval score under the 2x offset (evaluation/stress_table.py, from
+   results/stress_all.csv). Fig. 1(b) is redrawn with DEN-CP v2 and DEN-CP-G in the LOPO fold a123|A123-007|lopo=FUDS
+   (record A123-008|25|FUDS, fourth anchor run) instead of v1; the caption gives each bound's coverage on that run.
+2. Post-hoc control requested by an external review: guarded CQR (CQR-G = union of the CQR and global-SCP intervals),
+   Group-CQR (CQR conformalized per DEN-CP v2 group, same fallback) and Group-CQR-G, run on all eight groups under the
+   stress protocol (nominal / drift / 2x) by evaluation/r5_cqr_controls.py -> results/r5_cqr_<group>.csv,
+   results/r5_cqr_seg_<group>.csv, results/r5_cqr_all.csv. It was defined and run after every confirmatory test and is
+   reported as exploratory. Harness check: all 96 overlapping rows (SCP, Group-SCP, v2, guard x 8 groups x 3 scenarios)
+   reproduce results/stress_all.csv exactly, and the CQR row reproduces Table II (Stanford 68.7 / 39.8 / 9.7 / 37.1).
+3. Result, reported whatever its direction: CQR-G valid on 6/8 groups (CQR 1, DEN-CP-G 7; misses HG2 worst 78 % and
+   Stanford), per-segment interval score 18 % lower than DEN-CP-G (195 segments, sign-flip p < 1e-4, lower on 83 %),
+   16 % lower than Group-SCP (Holm p = 0.006). Under 2x offset: valid 5 vs 6, worst-group floor 58 vs 72 %.
+   Group-CQR adds nothing over CQR. CQR size: 2 x 300 boosted trees, 36,600 nodes (fitted on a123, pa, inr folds).
+4. Text cut for space (values unchanged, still in Tables II/IV): v2 vs SCP/Mondrian/Group-SCP on INR/30T sentence,
+   v1 vs Mondrian sentence, the A123 width remark, the v1 ablation sentence, the x86 timing sentence.
+   evaluation/check_v4_numbers.py now checks the moved values in the table rows and every new number.

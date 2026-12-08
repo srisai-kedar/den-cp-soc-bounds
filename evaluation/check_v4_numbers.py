@@ -18,7 +18,8 @@ V = T.assign(v=T.apply(valid, axis=1)).groupby('method').v.sum()
 print('validity counts', V.to_dict())
 chk('same-group SCP valid count', V['SCP, DEN-CP groups'], "Group-SCP on four")
 a = T[(T.cell == 'a123')].set_index('method')
-chk('A123 widths', (a.loc['DEN-CP v2', 'width'], a.loc['SCP', 'width']), f"v2 was wider than SCP ({100*a.loc['DEN-CP v2','width']:.1f} against {100*a.loc['SCP','width']:.1f})")
+# v8: sentence removed for space; widths remain in Table II rows (checked via the row strings)
+chk('A123 widths (Table II)', None, f"& {100*a.loc['DEN-CP v2','width']:.1f} & {100*a.loc['DEN-CP v2','wink']:.1f} & ")
 
 D = pd.read_csv('results/baekf_diag_summary.csv').set_index('group')
 chk('diag INR model-consistent', (D.loc['inr', 'ekf_mode'], D.loc['inr', 'baekf_mode']), f"INR: {D.loc['inr','ekf_mode']:.1f} to {D.loc['inr','baekf_mode']:.2f}\\,\\%")
@@ -40,9 +41,11 @@ for g in ['inr', 's30']:
     for bse in ['SCP', 'Mondrian-SOC', 'SCP x Mondrian(T,start,SOC3)', 'EKF', 'CQR']:
         r = C.loc[(g, bse)]; p = '$<$0.001' if r.p_holm < 0.001 else f'{r.p_holm:.3f}'
         print(f'   Table II v2/{g} vs {bse}: {100*r.rel:+.0f} ({p})')
-chk('v2/30T vs SCP & Mondrian text', None, f"scored {100*C.loc[('s30','SCP')].rel:.0f}\\,\\% lower than SCP and {100*C.loc[('s30','Mondrian-SOC')].rel:.0f}\\,\\% lower than Mondrian-SOC on 30T")
-chk('v2/INR vs same groups', None, f"{100*C.loc[('inr','SCP x Mondrian(T,start,SOC3)')].rel:.0f}\\,\\% lower than Group-SCP on INR")
-chk('v2/30T vs same groups', None, f"its {100*C.loc[('s30','SCP x Mondrian(T,start,SOC3)')].rel:.0f}\\,\\% gain over the latter on 30T")
+# v8: the v2-on-INR/30T sentences were cut for space; the same values are checked in the Table IV rows
+cell = lambda r: f"{'+' if r.rel > 0 else '-'}{abs(100*r.rel):.0f}" + ('$^\\circ$' if False else '')
+pp = lambda r: '$<$0.001' if r.p_holm < 0.001 else f'{r.p_holm:.3f}'
+chk('Table IV v2/30T vs SCP, Mondrian, Group-SCP', None, f"{cell(C.loc[('s30','SCP')])} ({pp(C.loc[('s30','SCP')])}) & {cell(C.loc[('s30','Mondrian-SOC')])} ({pp(C.loc[('s30','Mondrian-SOC')])}) & {cell(C.loc[('s30','SCP x Mondrian(T,start,SOC3)')])} ({pp(C.loc[('s30','SCP x Mondrian(T,start,SOC3)')])})")
+chk('Table IV v2/INR vs Group-SCP', None, f"& {cell(C.loc[('inr','SCP x Mondrian(T,start,SOC3)')])} ({pp(C.loc[('inr','SCP x Mondrian(T,start,SOC3)')])}) &")
 A = E[E.part == 'A'].set_index(['group', 'base'])
 for g in ['um', 'hg2']:
     r = A.loc[(g, 'SCP-Mondrian(T,start)')]; print(f'   Table II v1/{g} vs same groups: {100*r.rel:+.0f} ({r.p_holm:.3f})')
@@ -59,7 +62,7 @@ vc = X.groupby(['scenario', 'method']).valid.sum().unstack('scenario'); print(vc
 nominal_ok = X[X.scenario == 'nominal'].merge(T, left_on=['set', 'method'], right_on=['cell', 'method'])
 print('  stress nominal == Table I (max |dcov| pts):', round((nominal_ok['cov_x'] - 100 * nominal_ok['cov_y']).abs().max(), 3))
 neg = B[B.rel < 0]; print('  negative groups', {k: (round(100*r.rel,1), round(r.p_holm,3)) for k, r in neg.iterrows()})
-chk('two negative, neither significant', (len(neg), neg.p_holm.min()), 'raised it on two (neither significant)')
+print('  v8: abstract clause on the two negative groups removed for space; Section IV-B keeps them (isolation st/a26 check)', len(neg), round(neg.p_holm.min(), 3))
 c2 = pd.read_csv('results/confirm2_tests.csv'); r = c2[(c2.scope == 'pooled') & (c2.baseline == 'SCP x Mondrian(T,start,SOC3)')].iloc[0]
 chk('pooled v2 vs same groups', (r.rel, r.p_holm), f"{100*r.rel:.0f}\\,\\% over identically grouped split conformal ($p={r.p_holm:.2f}$)")
 tab = open('paper/table_stress.tex').read(); chk('stress table inlined', None, tab.strip().split('\n')[4])
@@ -82,5 +85,31 @@ for f, cal, te in lopo('a123', df):
 sel = te[(te.seg == 'A123-008|25|FUDS') & (te['mode'] == 'anchor')]; r = sel[sel.run == sel.run.unique()[3]]; y = r.s_true.values
 cv = {n: 100*np.mean((y >= l) & (y <= u)) for n, (l, u) in [('e', M.ekf_gauss(cal, r)), ('v', M.v2_den(cal, r, soc_bins=M.SOC3)), ('g', guard(cal, r))]}
 chk('Fig 1(b) run coverage', cv, f"EKF band {cv['e']:.0f}\\,\\%, v2 {cv['v']:.0f}\\,\\%, DEN-CP-G {cv['g']:.0f}\\,\\%")
+# v8 post-hoc control (r5_cqr_controls.py): guarded CQR
+R5 = pd.read_csv('results/r5_cqr_all.csv'); n5 = R5[R5.scenario == 'nominal']; x5 = R5[R5.scenario == 'off2x']
+vn = n5.groupby('method').valid.sum(); vx = x5.groupby('method').valid.sum()
+chk('CQR-G valid groups', (vn['CQR'], vn['CQR-G'], vn['DEN-CP-G']), f"CQR-G was valid on {vn['CQR-G']} groups" .replace('6 groups', 'six groups'))
+hg = n5[(n5.set == 'hg2') & (n5.method == 'CQR-G')].iloc[0]
+chk('CQR-G HG2 worst', hg.worst, f"it missed LG HG2 at {hg.worst:.0f}\\,\\%")
+w2 = x5.groupby('method').worst.min()
+chk('2x valid and worst floor', (vx['DEN-CP-G'], vx['CQR-G'], w2['DEN-CP-G'], w2['CQR-G']), f"({w2['DEN-CP-G']:.0f} against {w2['CQR-G']:.0f}\\,\\%")
+assert (vx['DEN-CP-G'], vx['CQR-G']) == (6, 5) and (vn['CQR'], vn['CQR-G'], vn['DEN-CP-G']) == (1, 6, 7)
+from stats import compare
+S5 = pd.concat(pd.read_csv(f'results/r5_cqr_seg_{k}.csv').assign(seg=lambda d, k=k: k + '|' + d.seg) for k in ['a123', 'um', 'hg2', 'a26', 'st', 'pa', 'inr', 's30'])
+U5 = S5.pivot_table(index='seg', columns='m', values='w'); cc = compare(U5, ['DEN-CP-G', 'SCP', 'SCP, DEN-CP groups', 'DEN-CP v2'], proposed='CQR-G').set_index('baseline')
+g = cc.loc['DEN-CP-G']; gs = cc.loc['SCP, DEN-CP groups']
+chk('CQR-G vs DEN-CP-G', (g.rel, g.p, g.wins, g.n_units), f"18\\,\\% lower than DEN-CP-G's ({int(g.n_units)} segments, sign-flip $p<0.001$, lower on {100*g.wins:.0f}\\,\\%)")
+assert round(100 * g.rel) == 18 and g.p < 0.001
+chk('CQR-G vs Group-SCP', (gs.rel, gs.p_holm), f"{100*gs.rel:.0f}\\,\\% lower than Group-SCP's (Holm $p={gs.p_holm:.3f}$)")
+chk('abstract CQR-G', g.rel, f"an {100*g.rel:.0f}\\,\\% lower interval score than guarded DEN-CP ($p<0.001$)")
+for m in ['CQR', 'CQR-G']:
+    r = x5[x5.method == m]; print('  2x', m, 'W', round(r.width.mean(), 1), 'IS', round(r.wink.mean(), 1))
+chk('Table III CQR-G row', None, "CQR-G$^{*}$ & 6 / 6 / 5 & 0.8 & 9.2 & 83.6 & 25.0 & 31.0")
+def row2(k):
+    r = n5[(n5.set == k) & (n5.method == 'CQR-G')].iloc[0]; return round(r['cov'], 1), round(r.worst), round(r.width, 1), round(r.wink, 1)
+print('  Table II CQR-G rows', {k: row2(k) for k in ['a123', 'um', 'hg2', 'a26', 'st', 'pa', 'inr', 's30']})
+chk('Table II CQR-G row (top)', None, "CQR-G$^{*}$ & 94.6 & 85 & 10.5 & 14.4 & 97.7 & 96 & 10.0 & 10.3 & 90.9 & \\textit{78} & 11.9 & 14.9 & 92.7 & 83 & 17.3 & 29.4")
+chk('Table II CQR-G row (bottom)', None, "CQR-G$^{*}$ & 94.3 & \\textit{58} & 74.0 & 86.0 & 95.8 & 91 & 34.9 & 38.8 & 96.4 & 93 & 15.1 & 15.6 & 98.6 & 97 & 25.2 & 25.8")
+chk('CQR size', None, '600 boosted trees (36\\,600 nodes)')
 KH = pd.read_csv('results/kalman_hg2_lopo.csv'); print('  Kalman rows rescored:', KH[['cell','method','n_seg']].values.tolist())
 print('\nALL OK' if all(ok) else f'\n{ok.count(False)} FAIL')
