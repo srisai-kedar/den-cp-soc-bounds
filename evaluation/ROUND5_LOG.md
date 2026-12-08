@@ -25,3 +25,20 @@ power 0.99 with 40 new records at the development effect, 0.51 at half the effec
 Decision for the next step: carry forward throughput conditioning (SOC3xThr2) as the single primary candidate, with
 Group-SCP as the decisive control; freeze it before any untouched data is loaded; register on OSF; aim for >= 100
 untouched test records.
+
+## Entry 2 — step 1b, the same candidates on the four round-4 groups (2026-12-08T23:17:37+05:30)
+Script: evaluation/r5_dev_on_r4.py (candidates() of r5_redesign_dev.py unchanged; round-4 LOPO folds and runs, nominal).
+Outputs: results/r5_r4_<g>.csv, results/r5_r4_seg_<g>.csv, per-fold parts results/r5_r4_part_<g>_<fold>.pkl.
+The round-4 groups were seen in round 4 but none of these candidates had been evaluated on them, and the entry-1 choice
+was made before this run. Their ECMs are identified on drive data (round 4), unlike the eight earlier groups.
+Per-record relative interval-score gain vs Group-SCP, pooled over 142 records (sign-flip, 100 000 draws):
+- Throughput conditioning (entry 1's choice): 2.0 % (p = 0.003, lower on 75 %), per group tg 0.1, pana 1.9,
+  murata -2.1, m50 5.9 %; on the three round-4 primary groups -0.6 % (p = 0.53). The entry-1 gain did not carry over.
+- DEN-CP v2: -2.8 % (p = 0.35); tg -6.8, pana 12.8, murata 18.0, m50 10.9 %.
+- Selection between the Group-SCP and DEN-CP scores (Sel): 6.6 % (p < 1e-4, lower on 67 %); tg 1.0, pana 11.4,
+  murata 16.2, m50 10.6 %. On the eight earlier groups: a123 10.5, um 17.9, hg2 1.6, a26 -2.9, st 0.1, pa 3.8,
+  inr 21.7, s30 6.0 % (pooled 5.6 %). Positive on 11 of 12 groups.
+- Guarded: Sel-G vs DEN-CP-G 3.7 % (p = 2e-4); valid on tg, pana, murata, m50 (DEN-CP-G also all four).
+Decision (replaces entry 1's): the round-5 primary candidate is Sel, the envelope used only where a held-out half of the
+calibration data shows it narrows the interval, with Group-SCP as the decisive control and Sel-G as the guarded variant.
+Throughput conditioning is dropped. Sel is frozen as implemented in r5_redesign_dev.candidates.
