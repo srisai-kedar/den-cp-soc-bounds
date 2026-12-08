@@ -1,0 +1,20 @@
+T=-5 excl=('DST',) n=4 R0=64.3 R1=30.7 tau1=20 R2=66.6 tau2=300 fit=17.1mV
+T=-5 excl=('DST', 'FUDS') n=3 R0=66.7 R1=28.7 tau1=20 R2=68.5 tau2=300 fit=16.8mV
+T=-5 excl=('DST', 'UDDS') n=3 R0=63.7 R1=30.9 tau1=20 R2=64.7 tau2=300 fit=17.6mV
+T=-5 excl=('DST', 'WLTS') n=3 R0=63.3 R1=32.4 tau1=20 R2=63.0 tau2=300 fit=16.5mV
+T=-5 excl=('DST', 'US06') n=3 R0=63.5 R1=35.1 tau1=20 R2=68.5 tau2=600 fit=17.1mV
+murata nominal fold DST runs 200
+T=-5 excl=('FUDS',) n=4 R0=66.4 R1=27.5 tau1=20 R2=69.3 tau2=300 fit=15.8mV
+T=-5 excl=('FUDS', 'UDDS') n=3 R0=66.0 R1=27.3 tau1=20 R2=67.8 tau2=300 fit=16.0mV
+T=-5 excl=('FUDS', 'WLTS') n=3 R0=64.5 R1=17.7 tau1=10 R2=77.1 tau2=150 fit=14.8mV
+T=-5 excl=('FUDS', 'US06') n=3 R0=67.1 R1=26.2 tau1=20 R2=74.4 tau2=300 fit=15.5mV
+murata nominal fold FUDS runs 200
+T=-5 excl=('UDDS',) n=4 R0=64.2 R1=29.5 tau1=20 R2=65.8 tau2=300 fit=16.4mV
+T=-5 excl=('UDDS', 'WLTS') n=3 R0=63.3 R1=30.5 tau1=20 R2=62.2 tau2=300 fit=15.2mV
+T=-5 excl=('UDDS', 'US06') n=3 R0=63.3 R1=33.6 tau1=20 R2=66.9 tau2=600 fit=16.4mV
+murata nominal fold UDDS runs 200
+T=-5 excl=('US06', 'WLTS') n=3 R0=63.8 R1=30.1 tau1=20 R2=67.5 tau2=300 fit=15.3mV
+T=-5 excl=('US06',) n=4 R0=64.7 R1=29.1 tau1=20 R2=70.2 tau2=300 fit=16.2mV
+murata nominal fold US06 runs 200
+T=-5 excl=('WLTS',) n=4 R0=63.9 R1=30.3 tau1=20 R2=64.8 tau2=300 fit=15.5mV
+murata nominal fold WLTS runs 200

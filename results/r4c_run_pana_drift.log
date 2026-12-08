@@ -1,0 +1,25 @@
+T=45 excl=('DST',) n=4 R0=51.4 R1=19.7 tau1=20 R2=55.8 tau2=2400 fit=12.2mV
+T=25 excl=('DST',) n=4 R0=60.4 R1=30.7 tau1=40 R2=38.2 tau2=2400 fit=16.0mV
+T=5 excl=('DST',) n=4 R0=108.1 R1=58.4 tau1=40 R2=97.9 tau2=2400 fit=34.9mV
+T=-5 excl=('DST',) n=4 R0=138.8 R1=33.7 tau1=5 R2=102.7 tau2=150 fit=27.2mV
+pana drift fold DST runs 160
+T=45 excl=('FUDS',) n=4 R0=53.5 R1=23.5 tau1=40 R2=50.4 tau2=2400 fit=11.9mV
+T=25 excl=('FUDS',) n=4 R0=61.4 R1=29.8 tau1=40 R2=42.7 tau2=2400 fit=15.3mV
+T=5 excl=('FUDS',) n=4 R0=110.9 R1=53.0 tau1=40 R2=106.8 tau2=2400 fit=33.1mV
+T=-5 excl=('FUDS',) n=4 R0=146.8 R1=27.5 tau1=5 R2=110.1 tau2=150 fit=23.0mV
+pana drift fold FUDS runs 160
+T=45 excl=('UDDS',) n=4 R0=52.9 R1=23.8 tau1=40 R2=48.5 tau2=2400 fit=12.1mV
+T=25 excl=('UDDS',) n=4 R0=60.4 R1=31.3 tau1=40 R2=31.6 tau2=2400 fit=13.9mV
+T=5 excl=('UDDS',) n=4 R0=107.6 R1=54.1 tau1=40 R2=95.8 tau2=2400 fit=33.0mV
+T=-5 excl=('UDDS',) n=4 R0=138.4 R1=31.5 tau1=5 R2=92.5 tau2=150 fit=22.5mV
+pana drift fold UDDS runs 160
+T=45 excl=('US06',) n=4 R0=53.0 R1=23.8 tau1=40 R2=51.6 tau2=2400 fit=11.8mV
+T=25 excl=('US06',) n=4 R0=60.6 R1=30.7 tau1=40 R2=38.0 tau2=2400 fit=15.3mV
+T=5 excl=('US06',) n=4 R0=108.2 R1=53.7 tau1=40 R2=104.3 tau2=2400 fit=32.7mV
+T=-5 excl=('US06',) n=4 R0=139.3 R1=32.0 tau1=5 R2=98.8 tau2=150 fit=26.2mV
+pana drift fold US06 runs 160
+T=45 excl=('WLTS',) n=4 R0=51.2 R1=19.3 tau1=20 R2=54.9 tau2=2400 fit=11.9mV
+T=25 excl=('WLTS',) n=4 R0=60.6 R1=30.1 tau1=40 R2=39.0 tau2=2400 fit=16.4mV
+T=5 excl=('WLTS',) n=4 R0=109.1 R1=73.4 tau1=80 R2=67.7 tau2=2400 fit=28.9mV
+T=-5 excl=('WLTS',) n=4 R0=138.9 R1=30.8 tau1=5 R2=101.8 tau2=150 fit=27.5mV
+pana drift fold WLTS runs 160

@@ -262,3 +262,13 @@ The 63 copied files give the same combined hash as the files used for the struct
 sha256sum`; under Git Bash on Windows the default binary-mode line format gives a different outer hash for the same
 files). m50 nominal, drift and off2x are being rerun one after another (started 19:04); their outcome will be added as
 a dated note under this entry. No code changed; the 22 locked hashes verified at the time of writing.
+
+Addendum (2026-12-08): m50 nominal, drift and off2x completed with exit 0 and the expected fold counts (12 folds
+each; 2400 runs per fold for nominal, 200 for drift and off2x); the 22 locked hashes verified after the run.
+The first m50 drift run (started 2026-12-07 23:00) stopped when the run machine went to sleep at 00:14 on 2026-12-08
+(exit 4, 10 of 12 folds, no traceback; its log is kept as results/r4c_run_m50_drift_interrupted.log). m50 drift was
+then rerun in full (11:51-13:05) and m50 off2x run (13:05-14:18), with no code change. All 36 m50 pickle files pass
+check (a). Adding m50 changes none of the pre-registered results: m50 enters only the secondary set (plan section 5),
+and the primary block of results/r4c_tests.json is identical before and after the m50 evaluation (H1 passed: 3/3
+groups valid, pooled coverage 95.73 %, worst subgroup 91.06 %; H2 not passed: p = 0.05449, n = 82, mean relative
+gain 0.0368).

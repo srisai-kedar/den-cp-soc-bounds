@@ -1,0 +1,10 @@
+T=-5 excl=('DST',) n=4 R0=64.3 R1=30.7 tau1=20 R2=66.6 tau2=300 fit=17.1mV
+murata drift fold DST runs 40
+T=-5 excl=('FUDS',) n=4 R0=66.4 R1=27.5 tau1=20 R2=69.3 tau2=300 fit=15.8mV
+murata drift fold FUDS runs 40
+T=-5 excl=('UDDS',) n=4 R0=64.2 R1=29.5 tau1=20 R2=65.8 tau2=300 fit=16.4mV
+murata drift fold UDDS runs 40
+T=-5 excl=('US06',) n=4 R0=64.7 R1=29.1 tau1=20 R2=70.2 tau2=300 fit=16.2mV
+murata drift fold US06 runs 40
+T=-5 excl=('WLTS',) n=4 R0=63.9 R1=30.3 tau1=20 R2=64.8 tau2=300 fit=15.5mV
+murata drift fold WLTS runs 40

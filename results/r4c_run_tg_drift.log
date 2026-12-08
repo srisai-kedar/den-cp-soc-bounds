@@ -1,0 +1,69 @@
+T=40 excl=('HWFET',) n=11 R0=1.4 R1=1.2 tau1=5 R2=2.4 tau2=2400 fit=3.9mV
+T=25 excl=('HWFET',) n=10 R0=2.4 R1=2.4 tau1=5 R2=0.3 tau2=150 fit=24.2mV
+T=10 excl=('HWFET',) n=11 R0=5.2 R1=6.7 tau1=5 R2=0.0 tau2=150 fit=18.4mV
+T=0 excl=('HWFET',) n=10 R0=7.0 R1=12.9 tau1=5 R2=0.0 tau2=150 fit=36.5mV
+T=-10 excl=('HWFET',) n=10 R0=13.7 R1=30.5 tau1=5 R2=0.1 tau2=150 fit=61.0mV
+tg drift fold HWFET runs 200
+T=40 excl=('LA92',) n=11 R0=1.4 R1=1.1 tau1=5 R2=2.2 tau2=2400 fit=4.1mV
+T=25 excl=('LA92',) n=10 R0=2.5 R1=2.3 tau1=5 R2=1.5 tau2=150 fit=25.7mV
+T=10 excl=('LA92',) n=11 R0=5.3 R1=7.0 tau1=5 R2=0.0 tau2=150 fit=19.4mV
+T=0 excl=('LA92',) n=10 R0=7.2 R1=13.6 tau1=5 R2=0.0 tau2=150 fit=37.3mV
+T=-10 excl=('LA92',) n=10 R0=13.7 R1=30.3 tau1=5 R2=2.1 tau2=150 fit=59.1mV
+tg drift fold LA92 runs 200
+T=40 excl=('Mixed1',) n=11 R0=1.4 R1=1.1 tau1=5 R2=2.2 tau2=2400 fit=4.0mV
+T=25 excl=('Mixed1',) n=10 R0=2.5 R1=2.3 tau1=5 R2=3.5 tau2=300 fit=21.6mV
+T=10 excl=('Mixed1',) n=11 R0=5.2 R1=6.9 tau1=5 R2=0.0 tau2=150 fit=19.0mV
+T=0 excl=('Mixed1',) n=10 R0=6.8 R1=12.3 tau1=5 R2=0.0 tau2=150 fit=36.3mV
+T=-10 excl=('Mixed1',) n=10 R0=13.8 R1=30.3 tau1=5 R2=0.8 tau2=150 fit=60.5mV
+tg drift fold Mixed1 runs 200
+T=40 excl=('Mixed2',) n=11 R0=1.4 R1=1.2 tau1=5 R2=2.1 tau2=2400 fit=3.9mV
+T=10 excl=('Mixed2',) n=11 R0=5.2 R1=6.8 tau1=5 R2=0.0 tau2=150 fit=18.7mV
+T=-10 excl=('Mixed2',) n=10 R0=13.8 R1=30.1 tau1=5 R2=1.3 tau2=150 fit=58.4mV
+tg drift fold Mixed2 runs 120
+T=40 excl=('Mixed3',) n=11 R0=1.4 R1=1.1 tau1=5 R2=2.1 tau2=2400 fit=3.9mV
+T=25 excl=('Mixed3',) n=10 R0=2.4 R1=2.3 tau1=5 R2=1.5 tau2=150 fit=25.6mV
+T=10 excl=('Mixed3',) n=11 R0=5.2 R1=6.8 tau1=5 R2=0.0 tau2=150 fit=18.7mV
+T=0 excl=('Mixed3',) n=10 R0=6.8 R1=12.6 tau1=5 R2=0.0 tau2=150 fit=36.8mV
+T=-10 excl=('Mixed3',) n=10 R0=13.7 R1=30.7 tau1=5 R2=0.5 tau2=150 fit=60.9mV
+tg drift fold Mixed3 runs 200
+T=40 excl=('Mixed4',) n=11 R0=1.4 R1=1.2 tau1=5 R2=2.1 tau2=2400 fit=3.9mV
+T=25 excl=('Mixed4',) n=10 R0=2.4 R1=2.3 tau1=5 R2=1.5 tau2=150 fit=25.7mV
+T=10 excl=('Mixed4',) n=11 R0=5.2 R1=6.8 tau1=5 R2=0.0 tau2=150 fit=18.7mV
+T=0 excl=('Mixed4',) n=10 R0=6.8 R1=12.6 tau1=5 R2=0.0 tau2=150 fit=36.4mV
+T=-10 excl=('Mixed4',) n=10 R0=13.7 R1=30.6 tau1=5 R2=0.8 tau2=150 fit=61.1mV
+tg drift fold Mixed4 runs 200
+T=40 excl=('Mixed5',) n=11 R0=1.4 R1=1.1 tau1=5 R2=2.1 tau2=2400 fit=3.9mV
+T=25 excl=('Mixed5',) n=10 R0=2.4 R1=2.3 tau1=5 R2=1.5 tau2=150 fit=25.7mV
+T=10 excl=('Mixed5',) n=11 R0=5.2 R1=6.7 tau1=5 R2=0.0 tau2=150 fit=18.8mV
+T=0 excl=('Mixed5',) n=10 R0=6.8 R1=12.5 tau1=5 R2=0.0 tau2=150 fit=36.4mV
+tg drift fold Mixed5 runs 160
+T=40 excl=('Mixed6',) n=11 R0=1.4 R1=1.1 tau1=5 R2=2.1 tau2=2400 fit=3.9mV
+T=25 excl=('Mixed6',) n=10 R0=2.4 R1=2.3 tau1=5 R2=1.4 tau2=150 fit=25.6mV
+T=10 excl=('Mixed6',) n=11 R0=5.2 R1=6.7 tau1=5 R2=0.1 tau2=150 fit=18.6mV
+T=0 excl=('Mixed6',) n=10 R0=6.8 R1=12.4 tau1=5 R2=0.0 tau2=150 fit=36.2mV
+T=-10 excl=('Mixed6',) n=10 R0=13.7 R1=30.7 tau1=5 R2=1.0 tau2=150 fit=61.4mV
+tg drift fold Mixed6 runs 200
+T=40 excl=('Mixed7',) n=11 R0=1.4 R1=1.1 tau1=5 R2=2.1 tau2=2400 fit=3.8mV
+T=25 excl=('Mixed7',) n=10 R0=2.4 R1=2.3 tau1=5 R2=1.4 tau2=150 fit=25.6mV
+T=10 excl=('Mixed7',) n=11 R0=5.2 R1=6.7 tau1=5 R2=0.0 tau2=150 fit=18.2mV
+T=0 excl=('Mixed7',) n=10 R0=6.9 R1=12.2 tau1=5 R2=0.0 tau2=150 fit=36.4mV
+T=-10 excl=('Mixed7',) n=10 R0=13.7 R1=30.4 tau1=5 R2=1.1 tau2=150 fit=61.2mV
+tg drift fold Mixed7 runs 200
+T=40 excl=('Mixed8',) n=11 R0=1.4 R1=1.2 tau1=5 R2=2.0 tau2=2400 fit=3.8mV
+T=25 excl=('Mixed8',) n=10 R0=2.4 R1=2.3 tau1=5 R2=1.4 tau2=150 fit=25.7mV
+T=10 excl=('Mixed8',) n=11 R0=5.2 R1=6.8 tau1=5 R2=0.0 tau2=150 fit=18.7mV
+T=0 excl=('Mixed8',) n=10 R0=6.8 R1=12.3 tau1=5 R2=0.0 tau2=150 fit=35.6mV
+T=-10 excl=('Mixed8',) n=10 R0=13.7 R1=30.3 tau1=5 R2=1.1 tau2=150 fit=61.2mV
+tg drift fold Mixed8 runs 200
+T=40 excl=('UDDS',) n=11 R0=1.4 R1=1.2 tau1=5 R2=2.1 tau2=2400 fit=4.1mV
+T=25 excl=('UDDS',) n=10 R0=2.4 R1=2.4 tau1=5 R2=0.1 tau2=150 fit=16.1mV
+T=10 excl=('UDDS',) n=11 R0=5.2 R1=6.8 tau1=5 R2=0.2 tau2=150 fit=19.7mV
+T=0 excl=('UDDS',) n=10 R0=7.0 R1=13.0 tau1=5 R2=0.0 tau2=150 fit=37.3mV
+T=-10 excl=('UDDS',) n=10 R0=13.6 R1=30.3 tau1=5 R2=2.8 tau2=150 fit=60.7mV
+tg drift fold UDDS runs 200
+T=40 excl=('US06',) n=11 R0=1.4 R1=1.2 tau1=5 R2=1.8 tau2=2400 fit=3.6mV
+T=25 excl=('US06',) n=10 R0=2.5 R1=2.3 tau1=5 R2=1.4 tau2=150 fit=25.0mV
+T=10 excl=('US06',) n=11 R0=5.2 R1=6.8 tau1=5 R2=0.0 tau2=150 fit=17.8mV
+T=0 excl=('US06',) n=10 R0=7.3 R1=13.8 tau1=5 R2=0.0 tau2=150 fit=36.1mV
+T=-10 excl=('US06',) n=10 R0=13.9 R1=31.2 tau1=5 R2=0.0 tau2=150 fit=59.8mV
+tg drift fold US06 runs 200

@@ -1,0 +1,120 @@
+T=45 excl=('BCDC',) n=11 R0=26.7 R1=5.2 tau1=5 R2=0.0 tau2=2400 fit=57.6mV
+fold=BCDC T=45 tune r=80mV q=1e-08
+T=35 excl=('BCDC',) n=11 R0=25.7 R1=5.9 tau1=5 R2=0.0 tau2=2400 fit=56.3mV
+fold=BCDC T=35 tune r=80mV q=1e-08
+T=25 excl=('BCDC',) n=11 R0=28.6 R1=7.3 tau1=5 R2=0.0 tau2=2400 fit=55.8mV
+fold=BCDC T=25 tune r=20mV q=1e-09
+T=15 excl=('BCDC',) n=11 R0=31.1 R1=8.6 tau1=5 R2=0.0 tau2=2400 fit=59.8mV
+fold=BCDC T=15 tune r=320mV q=1e-09
+T=5 excl=('BCDC',) n=11 R0=33.9 R1=11.3 tau1=5 R2=0.0 tau2=150 fit=58.5mV
+fold=BCDC T=5 tune r=320mV q=1e-09
+T=45 excl=('CSHVC',) n=11 R0=26.6 R1=5.3 tau1=5 R2=0.0 tau2=2400 fit=57.9mV
+fold=CSHVC T=45 tune r=80mV q=1e-08
+T=35 excl=('CSHVC',) n=11 R0=26.2 R1=5.8 tau1=5 R2=0.0 tau2=2400 fit=56.3mV
+fold=CSHVC T=35 tune r=80mV q=1e-08
+T=25 excl=('CSHVC',) n=11 R0=29.5 R1=7.1 tau1=5 R2=0.0 tau2=2400 fit=55.9mV
+fold=CSHVC T=25 tune r=20mV q=1e-09
+T=15 excl=('CSHVC',) n=11 R0=31.3 R1=8.5 tau1=5 R2=0.0 tau2=2400 fit=59.7mV
+fold=CSHVC T=15 tune r=320mV q=1e-09
+T=5 excl=('CSHVC',) n=11 R0=34.0 R1=11.1 tau1=5 R2=0.0 tau2=150 fit=57.5mV
+fold=CSHVC T=5 tune r=320mV q=1e-09
+T=45 excl=('FTP-72',) n=11 R0=26.6 R1=5.2 tau1=5 R2=0.0 tau2=2400 fit=57.8mV
+fold=FTP-72 T=45 tune r=80mV q=1e-08
+T=35 excl=('FTP-72',) n=11 R0=26.0 R1=5.8 tau1=5 R2=0.0 tau2=2400 fit=56.3mV
+fold=FTP-72 T=35 tune r=80mV q=1e-08
+T=25 excl=('FTP-72',) n=11 R0=29.2 R1=7.0 tau1=5 R2=0.0 tau2=2400 fit=56.1mV
+fold=FTP-72 T=25 tune r=20mV q=1e-09
+T=15 excl=('FTP-72',) n=11 R0=31.2 R1=8.4 tau1=5 R2=0.0 tau2=2400 fit=59.8mV
+fold=FTP-72 T=15 tune r=320mV q=1e-09
+T=5 excl=('FTP-72',) n=11 R0=33.9 R1=11.2 tau1=5 R2=0.0 tau2=150 fit=56.8mV
+fold=FTP-72 T=5 tune r=320mV q=1e-09
+T=45 excl=('FTP-75',) n=11 R0=26.7 R1=5.2 tau1=5 R2=0.0 tau2=2400 fit=58.0mV
+fold=FTP-75 T=45 tune r=80mV q=1e-08
+T=35 excl=('FTP-75',) n=11 R0=26.0 R1=5.8 tau1=5 R2=0.0 tau2=2400 fit=56.3mV
+fold=FTP-75 T=35 tune r=80mV q=1e-08
+T=25 excl=('FTP-75',) n=11 R0=28.9 R1=7.2 tau1=5 R2=0.0 tau2=2400 fit=56.1mV
+fold=FTP-75 T=25 tune r=20mV q=1e-09
+T=15 excl=('FTP-75',) n=11 R0=31.2 R1=8.4 tau1=5 R2=0.0 tau2=2400 fit=59.9mV
+fold=FTP-75 T=15 tune r=320mV q=1e-09
+T=5 excl=('FTP-75',) n=11 R0=33.9 R1=11.2 tau1=5 R2=0.0 tau2=150 fit=58.3mV
+fold=FTP-75 T=5 tune r=320mV q=1e-09
+T=45 excl=('HHDDT',) n=11 R0=29.8 R1=0.0 tau1=80 R2=0.0 tau2=2400 fit=56.8mV
+fold=HHDDT T=45 tune r=80mV q=1e-08
+T=35 excl=('HHDDT',) n=11 R0=29.1 R1=0.1 tau1=80 R2=0.0 tau2=2400 fit=55.1mV
+fold=HHDDT T=35 tune r=80mV q=1e-08
+T=25 excl=('HHDDT',) n=11 R0=29.0 R1=6.3 tau1=5 R2=0.0 tau2=2400 fit=55.5mV
+fold=HHDDT T=25 tune r=20mV q=1e-09
+T=15 excl=('HHDDT',) n=11 R0=31.3 R1=7.8 tau1=5 R2=0.0 tau2=2400 fit=59.3mV
+fold=HHDDT T=15 tune r=320mV q=1e-09
+T=5 excl=('HHDDT',) n=11 R0=33.8 R1=11.6 tau1=5 R2=0.0 tau2=150 fit=58.3mV
+fold=HHDDT T=5 tune r=320mV q=1e-09
+T=45 excl=('HWFET',) n=11 R0=26.7 R1=5.3 tau1=5 R2=0.0 tau2=2400 fit=58.3mV
+fold=HWFET T=45 tune r=80mV q=1e-08
+T=35 excl=('HWFET',) n=11 R0=25.9 R1=6.0 tau1=5 R2=0.0 tau2=2400 fit=56.8mV
+fold=HWFET T=35 tune r=80mV q=1e-08
+T=25 excl=('HWFET',) n=11 R0=29.0 R1=7.1 tau1=5 R2=0.0 tau2=2400 fit=56.4mV
+fold=HWFET T=25 tune r=20mV q=1e-09
+T=15 excl=('HWFET',) n=11 R0=31.3 R1=8.3 tau1=5 R2=0.0 tau2=2400 fit=60.1mV
+fold=HWFET T=15 tune r=320mV q=1e-09
+T=5 excl=('HWFET',) n=11 R0=33.8 R1=11.7 tau1=5 R2=0.0 tau2=150 fit=59.1mV
+fold=HWFET T=5 tune r=320mV q=1e-09
+T=45 excl=('IM',) n=11 R0=26.5 R1=5.6 tau1=5 R2=0.0 tau2=2400 fit=58.2mV
+fold=IM T=45 tune r=80mV q=1e-08
+T=35 excl=('IM',) n=11 R0=25.6 R1=6.2 tau1=5 R2=0.0 tau2=2400 fit=56.8mV
+fold=IM T=35 tune r=80mV q=1e-08
+T=25 excl=('IM',) n=11 R0=28.7 R1=7.5 tau1=5 R2=0.0 tau2=2400 fit=56.3mV
+fold=IM T=25 tune r=20mV q=1e-09
+T=15 excl=('IM',) n=11 R0=31.2 R1=8.8 tau1=5 R2=0.0 tau2=2400 fit=60.2mV
+fold=IM T=15 tune r=320mV q=1e-09
+T=5 excl=('IM',) n=11 R0=34.1 R1=11.4 tau1=5 R2=0.0 tau2=150 fit=58.7mV
+fold=IM T=5 tune r=320mV q=1e-09
+T=45 excl=('LA92',) n=11 R0=26.7 R1=5.3 tau1=5 R2=0.0 tau2=2400 fit=57.8mV
+fold=LA92 T=45 tune r=80mV q=1e-08
+T=35 excl=('LA92',) n=11 R0=25.7 R1=5.9 tau1=5 R2=0.0 tau2=2400 fit=56.2mV
+fold=LA92 T=35 tune r=80mV q=1e-08
+T=25 excl=('LA92',) n=11 R0=28.6 R1=7.2 tau1=5 R2=0.0 tau2=2400 fit=55.8mV
+fold=LA92 T=25 tune r=20mV q=1e-09
+T=15 excl=('LA92',) n=11 R0=31.2 R1=8.5 tau1=5 R2=0.0 tau2=2400 fit=58.9mV
+fold=LA92 T=15 tune r=320mV q=1e-09
+T=5 excl=('LA92',) n=11 R0=34.0 R1=11.2 tau1=5 R2=0.0 tau2=150 fit=57.4mV
+fold=LA92 T=5 tune r=320mV q=1e-09
+T=45 excl=('OCTBC',) n=11 R0=26.7 R1=5.5 tau1=5 R2=0.0 tau2=2400 fit=58.0mV
+fold=OCTBC T=45 tune r=80mV q=1e-08
+T=35 excl=('OCTBC',) n=11 R0=25.7 R1=6.1 tau1=5 R2=0.0 tau2=2400 fit=56.5mV
+fold=OCTBC T=35 tune r=80mV q=1e-08
+T=25 excl=('OCTBC',) n=11 R0=28.8 R1=7.5 tau1=5 R2=0.0 tau2=2400 fit=56.0mV
+fold=OCTBC T=25 tune r=20mV q=1e-09
+T=15 excl=('OCTBC',) n=11 R0=31.1 R1=8.9 tau1=5 R2=0.0 tau2=2400 fit=60.0mV
+fold=OCTBC T=15 tune r=320mV q=1e-09
+T=5 excl=('OCTBC',) n=11 R0=33.9 R1=11.6 tau1=5 R2=0.0 tau2=150 fit=58.4mV
+fold=OCTBC T=5 tune r=320mV q=1e-09
+T=45 excl=('PDMHC',) n=11 R0=29.8 R1=0.5 tau1=80 R2=0.0 tau2=2400 fit=57.1mV
+fold=PDMHC T=45 tune r=80mV q=1e-08
+T=35 excl=('PDMHC',) n=11 R0=25.9 R1=5.5 tau1=5 R2=0.0 tau2=2400 fit=56.4mV
+fold=PDMHC T=35 tune r=80mV q=1e-08
+T=25 excl=('PDMHC',) n=11 R0=29.0 R1=6.7 tau1=5 R2=0.0 tau2=2400 fit=55.9mV
+fold=PDMHC T=25 tune r=20mV q=1e-09
+T=15 excl=('PDMHC',) n=11 R0=31.3 R1=8.0 tau1=5 R2=0.0 tau2=2400 fit=59.6mV
+fold=PDMHC T=15 tune r=320mV q=1e-09
+T=5 excl=('PDMHC',) n=11 R0=33.9 R1=11.4 tau1=5 R2=0.0 tau2=150 fit=58.6mV
+fold=PDMHC T=5 tune r=320mV q=1e-09
+T=45 excl=('PDTCB',) n=11 R0=29.8 R1=1.6 tau1=80 R2=0.0 tau2=2400 fit=57.3mV
+fold=PDTCB T=45 tune r=80mV q=1e-08
+T=35 excl=('PDTCB',) n=11 R0=25.7 R1=5.7 tau1=5 R2=0.0 tau2=2400 fit=56.1mV
+fold=PDTCB T=35 tune r=80mV q=1e-08
+T=25 excl=('PDTCB',) n=11 R0=28.9 R1=6.9 tau1=5 R2=0.0 tau2=2400 fit=55.7mV
+fold=PDTCB T=25 tune r=20mV q=1e-09
+T=15 excl=('PDTCB',) n=11 R0=31.1 R1=8.3 tau1=5 R2=0.0 tau2=2400 fit=57.8mV
+fold=PDTCB T=15 tune r=320mV q=1e-09
+T=5 excl=('PDTCB',) n=11 R0=33.8 R1=11.2 tau1=5 R2=0.0 tau2=150 fit=57.8mV
+fold=PDTCB T=5 tune r=320mV q=1e-09
+T=45 excl=('US06',) n=11 R0=26.6 R1=5.6 tau1=5 R2=0.0 tau2=2400 fit=58.3mV
+fold=US06 T=45 tune r=80mV q=1e-08
+T=35 excl=('US06',) n=11 R0=25.7 R1=6.2 tau1=5 R2=0.0 tau2=2400 fit=57.0mV
+fold=US06 T=35 tune r=80mV q=1e-08
+T=25 excl=('US06',) n=11 R0=28.9 R1=7.4 tau1=5 R2=0.0 tau2=2400 fit=56.4mV
+fold=US06 T=25 tune r=20mV q=1e-09
+T=15 excl=('US06',) n=11 R0=31.1 R1=8.8 tau1=5 R2=0.0 tau2=2400 fit=60.5mV
+fold=US06 T=15 tune r=320mV q=1e-09
+T=5 excl=('US06',) n=11 R0=33.8 R1=11.5 tau1=5 R2=0.0 tau2=150 fit=59.0mV
+fold=US06 T=5 tune r=320mV q=1e-09
