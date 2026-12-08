@@ -42,6 +42,8 @@ The archived release (DOI below) fixes the plans, code and results as submitted.
 
 Archive: [10.5281/zenodo.24889564](https://doi.org/10.5281/zenodo.24889564) (release `v1.0.1-isie2027`, commit `be755dc`, 2026-12-06).
 
+v1.0.4-isie2027 is the submitted version; v1.0.2/v1.0.3 are superseded.
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889564.svg)](https://doi.org/10.5281/zenodo.24889564)
 
 ### Amendment log (`evaluation/ANALYSIS_PLAN.md`, append-only)
