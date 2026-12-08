@@ -8,11 +8,11 @@ def chk(label, value, text):
 
 T = pd.read_csv('results/paper_table_all.csv')
 ba = T[T.method == 'Bias-augmented EKF']; chk('BA-EKF coverage range', (100 * ba['cov'].min(), 100 * ba['cov'].max()), f"({100*ba['cov'].min():.1f}--{100*ba['cov'].max():.1f}\\,\\%)")
-chk('BA-EKF range (contribution)', None, f"bias-augmented EKF {100*ba['cov'].min():.0f}--{100*ba['cov'].max():.0f}\\,\\%")
+print('  v9: per-filter Kalman ranges removed from the contributions (abstract range checked below; values in Table II)', round(100*ba['cov'].min(),1), round(100*ba['cov'].max(),1))
 K = T[T.method.isin(['EKF', 'Sage-Husa AEKF', 'Bias-augmented EKF'])]
 lo, hi = 90 - 100 * K['cov'].max(), 90 - 100 * K['cov'].min()
 chk('Kalman under-coverage', (lo, hi), f"by {lo:.0f}--{hi:.0f} percentage points")
-chk('Kalman coverage range (abstract)', (100 * K['cov'].min(), 100 * K['cov'].max()), f"covered {100*K['cov'].min():.0f}--{100*K['cov'].max():.0f}\\,\\%")
+chk('Kalman coverage range (abstract)', (100 * K['cov'].min(), 100 * K['cov'].max()), f"covered {100*K['cov'].min():.1f}--{100*K['cov'].max():.1f}\\,\\%")
 valid = lambda r: round(100 * r['cov'], 1) >= 88.0 and r.worst >= .80
 V = T.assign(v=T.apply(valid, axis=1)).groupby('method').v.sum()
 print('validity counts', V.to_dict())
@@ -110,6 +110,6 @@ def row2(k):
 print('  Table II CQR-G rows', {k: row2(k) for k in ['a123', 'um', 'hg2', 'a26', 'st', 'pa', 'inr', 's30']})
 chk('Table II CQR-G row (top)', None, "CQR-G$^{*}$ & 94.6 & 85 & 10.5 & 14.4 & 97.7 & 96 & 10.0 & 10.3 & 90.9 & \\textit{78} & 11.9 & 14.9 & 92.7 & 83 & 17.3 & 29.4")
 chk('Table II CQR-G row (bottom)', None, "CQR-G$^{*}$ & 94.3 & \\textit{58} & 74.0 & 86.0 & 95.8 & 91 & 34.9 & 38.8 & 96.4 & 93 & 15.1 & 15.6 & 98.6 & 97 & 25.2 & 25.8")
-chk('CQR size', None, '600 boosted trees (36\\,600 nodes)')
+chk('CQR size', None, '600 boosted trees (36\\,600 nodes; ${\\approx}7\\,000$ comparisons per sample)')  # 2x300 trees, 31 leaves, mean depth 11.3-11.9 (a123, pa, inr folds)
 KH = pd.read_csv('results/kalman_hg2_lopo.csv'); print('  Kalman rows rescored:', KH[['cell','method','n_seg']].values.tolist())
 print('\nALL OK' if all(ok) else f'\n{ok.count(False)} FAIL')

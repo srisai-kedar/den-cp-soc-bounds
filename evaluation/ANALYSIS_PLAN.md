@@ -308,3 +308,15 @@ pre-registration). They are referred to as 8a and 8b; the original headings are 
 4. Text cut for space (values unchanged, still in Tables II/IV): v2 vs SCP/Mondrian/Group-SCP on INR/30T sentence,
    v1 vs Mondrian sentence, the A123 width remark, the v1 ablation sentence, the x86 timing sentence.
    evaluation/check_v4_numbers.py now checks the moved values in the table rows and every new number.
+
+## Amendment 18 — draft v9: wording and scope corrections from an external review (2026-12-08T21:16:38+05:30); no analysis change
+1. "Pre-registered" replaced by "locked analysis plan" throughout the paper, including the title ("A Locked-Plan
+   Cross-Cell Study"): the rounds-1-3 plans were not deposited with a registry (README, Amendment 15).
+2. Cost wording: CQR-G's cost is stated as memory (2 x 300 trees, 36,600 stored nodes; about 7,000 comparisons per
+   sample at mean depth 11.3-11.9, measured on the a123, pa and inr folds), not as 36,600 node evaluations, which was
+   wrong. DEN-CP-G's figure is 428 bytes / 72 instructions compiled; its cycle count stays a static estimate.
+3. Scope: the cut-off violation range (8-55 %) is stated as A123-only, with DEN-CP v1 worse than SCP there; "derive
+   rules" -> "give recommendations"; "we trace its failure to" A003 -> "coincides with" (no counterfactual run);
+   Fig. 1(b) captioned as an illustrative, selected run; Proposition 1 relabelled Remark 1 (heuristic envelope); a
+   segment defined once as one test record (cell, temperature, profile).
+4. Abstract cut to 248 words; Kalman coverage stated as 2.9-80.5 % with one decimal everywhere.
