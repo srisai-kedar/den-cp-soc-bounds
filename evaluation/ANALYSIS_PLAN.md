@@ -329,3 +329,12 @@ pre-registration). They are referred to as 8a and 8b; the original headings are 
 2. Clustering: evaluation/r5_cluster_boot.py resamples datasets and then segments for the pooled v2-vs-SCP gain of
    Table IV (15.4 %): 95 % interval -40.7 to 27.2 % (segment-only bootstrap 3.6 to 24.1 %). Stated in the limitations.
 Both were added after every confirmatory test and are labelled post hoc in the paper.
+
+## Amendment 20 — draft v11: references and wording (2026-12-09T11:47:20+05:30); no analysis change
+1. Reference added: Soon and Soon, J. Power Sources 666 (2026) 239123, conformalized quantile regression for SOC.
+   The introduction's claim that SOC intervals had not met conformal prediction is narrowed accordingly: what has not,
+   to our knowledge, been done is a cross-cell, cross-chemistry, cross-temperature test. Pre-2015 references were kept
+   where they are the original source of a method used (EKF for BMS, conformal prediction, Mondrian validity, interval
+   score, permutation p-values, Holm) or describe a dataset used (CALCE A123).
+2. Wording: rhetorical questions and compressed phrases rewritten as plain statements; one sentence on the Stanford EKF
+   moved into the Stanford clause; Fig. 4 width 0.80 -> 0.74 column. No number changed; check_v4_numbers.py ALL OK.

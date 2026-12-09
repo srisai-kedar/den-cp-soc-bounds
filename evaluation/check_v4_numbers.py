@@ -11,7 +11,7 @@ ba = T[T.method == 'Bias-augmented EKF']; chk('BA-EKF coverage range', (100 * ba
 print('  v9: per-filter Kalman ranges removed from the contributions (abstract range checked below; values in Table II)', round(100*ba['cov'].min(),1), round(100*ba['cov'].max(),1))
 K = T[T.method.isin(['EKF', 'Sage-Husa AEKF', 'Bias-augmented EKF'])]
 lo, hi = 90 - 100 * K['cov'].max(), 90 - 100 * K['cov'].min()
-chk('Kalman under-coverage', (lo, hi), f"by {lo:.0f}--{hi:.0f} percentage points")
+chk('Kalman under-coverage', None, "plain, bias-augmented and adaptive variants all under-covered on every group")  # v11: the 10-87 point range was cut for space
 chk('Kalman coverage range (abstract)', (100 * K['cov'].min(), 100 * K['cov'].max()), f"covered {100*K['cov'].min():.1f}--{100*K['cov'].max():.1f}\\,\\%")
 valid = lambda r: round(100 * r['cov'], 1) >= 88.0 and r.worst >= .80
 V = T.assign(v=T.apply(valid, axis=1)).groupby('method').v.sum()
@@ -26,7 +26,7 @@ chk('diag INR model-consistent', (D.loc['inr', 'ekf_mode'], D.loc['inr', 'baekf_
 chk('diag INR measured', (D.loc['inr', 'ekf_meas'], D.loc['inr', 'baekf_meas']), f"INR: {D.loc['inr','ekf_meas']:.1f} to {D.loc['inr','baekf_meas']:.1f}\\,\\%")
 print('  model-consistent better on', int((D.baekf_mode < D.ekf_mode).sum()), '| measured worse on', int((D.baekf_meas > D.ekf_meas).sum()), 'of', len(D))
 S = pd.read_csv('results/baekf_sweep_inr.csv'); b = S[(S.r_mult == 64)].iloc[0]; e = S[S.filt == 'EKF'].iloc[0]
-chk('sweep r x64', (b.rmse, b['cov'], e.rmse), f"its RMSE fell only to {b.rmse:.1f}\\,\\% and its coverage reached only {b['cov']:.0f}\\,\\%")
+chk('sweep r x64', (b.rmse, b['cov'], e.rmse), f"its RMSE fell only to {b.rmse:.1f}\\,\\% and its coverage to {b['cov']:.0f}\\,\\%")
 
 E = pd.read_csv('results/envelope_isolation.csv')
 B = E[E.part == 'B'].set_index('group')
