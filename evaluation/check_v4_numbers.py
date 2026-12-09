@@ -111,5 +111,15 @@ print('  Table II CQR-G rows', {k: row2(k) for k in ['a123', 'um', 'hg2', 'a26',
 chk('Table II CQR-G row (top)', None, "CQR-G$^{*}$ & 94.6 & 85 & 10.5 & 14.4 & 97.7 & 96 & 10.0 & 10.3 & 90.9 & \\textit{78} & 11.9 & 14.9 & 92.7 & 83 & 17.3 & 29.4")
 chk('Table II CQR-G row (bottom)', None, "CQR-G$^{*}$ & 94.3 & \\textit{58} & 74.0 & 86.0 & 95.8 & 91 & 34.9 & 38.8 & 96.4 & 93 & 15.1 & 15.6 & 98.6 & 97 & 25.2 & 25.8")
 chk('CQR size', None, '600 boosted trees (36\\,600 nodes; ${\\approx}7\\,000$ comparisons per sample)')  # 2x300 trees, 31 leaves, mean depth 11.3-11.9 (a123, pa, inr folds)
+# v10 (post hoc): alpha sensitivity and cluster bootstrap
+RA = pd.concat(pd.read_csv(f'results/r5_alpha_{k}.csv') for k in ['a123', 'um', 'hg2', 'a26', 'st', 'pa', 'inr', 's30'])
+va = RA.groupby(['alpha', 'method']).valid.sum()
+assert va[(0.05, 'DEN-CP-G')] == 7 and va[(0.2, 'DEN-CP-G')] == 7, va
+oth = max(va[(a, m)] for a in [0.05, 0.2] for m in ['SCP', 'Group-SCP', 'DEN-CP v2', 'EKF'])
+chk('alpha sensitivity', (va[(0.05, 'DEN-CP-G')], va[(0.2, 'DEN-CP-G')], oth), "it was again valid on seven groups (others at most five)")
+assert oth == 5
+from r5_cluster_boot import interval
+lo, hi = interval()
+chk('cluster bootstrap v2 vs SCP', (lo, hi), f"spans ${round(100*lo):d}$ to $+{round(100*hi):d}\\,\\%$")
 KH = pd.read_csv('results/kalman_hg2_lopo.csv'); print('  Kalman rows rescored:', KH[['cell','method','n_seg']].values.tolist())
 print('\nALL OK' if all(ok) else f'\n{ok.count(False)} FAIL')

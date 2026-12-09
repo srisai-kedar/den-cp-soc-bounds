@@ -320,3 +320,12 @@ pre-registration). They are referred to as 8a and 8b; the original headings are 
    Fig. 1(b) captioned as an illustrative, selected run; Proposition 1 relabelled Remark 1 (heuristic envelope); a
    segment defined once as one test record (cell, temperature, profile).
 4. Abstract cut to 248 words; Kalman coverage stated as 2.9-80.5 % with one decimal everywhere.
+
+## Amendment 19 — draft v10: two post-hoc robustness checks (2026-12-09T11:22:53+05:30); EXPLORATORY, no confirmatory result changes
+1. Nominal level: evaluation/r5_alpha_sensitivity.py reruns SCP, Group-SCP, DEN-CP v2, DEN-CP-G and the EKF band at
+   alpha = 0.05 and 0.20 on the eight groups (same folds), with the validity bar shifted with the level (coverage >=
+   100(1-alpha) - 2, worst subgroup >= 100(1-alpha) - 10). DEN-CP-G was valid on 7 of 8 groups at both levels (as at
+   0.10); no other method on more than 5; the EKF on none. Outputs results/r5_alpha_<group>.csv.
+2. Clustering: evaluation/r5_cluster_boot.py resamples datasets and then segments for the pooled v2-vs-SCP gain of
+   Table IV (15.4 %): 95 % interval -40.7 to 27.2 % (segment-only bootstrap 3.6 to 24.1 %). Stated in the limitations.
+Both were added after every confirmatory test and are labelled post hoc in the paper.
