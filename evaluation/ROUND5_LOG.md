@@ -42,3 +42,40 @@ Per-record relative interval-score gain vs Group-SCP, pooled over 142 records (s
 Decision (replaces entry 1's): the round-5 primary candidate is Sel, the envelope used only where a held-out half of the
 calibration data shows it narrows the interval, with Group-SCP as the decisive control and Sel-G as the guarded variant.
 Throughput conditioning is dropped. Sel is frozen as implemented in r5_redesign_dev.candidates.
+
+## Entry 3 — CALB data received; structure-only check (2026-12-09T13:57:45+05:30)
+Downloaded after Part A was committed (53f124d) and registered on OSF (5ad4h, 2026-12-08 18:27 UTC). Mendeley archive
+(6.96 GB, 466 files); only "Processed Data" extracted to data/raw/calb (264 .mat files, 482 MB): 11 cells (59294, 59485,
+59627, 59690, 59861, 60031, 60129, 60195, 60403, 60644, 60710) x 3 temperatures (10, 25, 40 degC) x 8 tests (C20 charge,
+C20 discharge, DV_UDDS, DV_US06, DV_WLTP, EIS, HPPC_1C, HPPC_C3) -> 99 drive records. Each file holds a struct Data with
+Times, VoltageV, CurrentA, TempC (Temp_Amb, Step_Index in most). Structure statistics read on four files only (cell 59294
+at 25 degC: C20 discharge 53.3 Ah to 2.5 V, sampled every 60 s, cell 60129 every 1 s; UDDS record 8.0 h at 0.1 s,
+-59 to +36 A, 31.8 Ah net discharge, 3 steps; HPPC_C3 12.5 h). Voltage window 2.5-4.2 V (NMC-type). No estimator,
+envelope or interval method has been run on any CALB record.
+
+## Deviation 1 — confirmatory family reduced to CALB (2026-12-09T19:09:31+05:30)
+The Turku (FairData, 5.4 GB) and aged A123 (Recherche Data Gouv) downloads could not be completed by the authors. The
+confirmatory family is therefore CALB alone (up to 99 drive records, 11 cells, 3 temperatures). Consequences, fixed
+before any estimator is run on CALB: H1's dataset condition becomes 1 of 1; H2 and H3 are tested on CALB's test records;
+the capacity-mismatch secondary analysis (aged A123) is not done. The reduction is due to data access only, not to
+any result. If either dataset becomes available later, it is analysed as a separate, labelled replication.
+Pipeline files written for Part B (not yet run on data beyond the structure check): src/data_r5.py,
+experiments/r5_structure_check.py, experiments/r5_runs.py, evaluation/r5_confirm_eval.py, evaluation/r5_confirm_tests.py.
+
+## Deviation 2 — CALB data placement (2026-12-09T19:34:00+05:30; before any estimator ran on CALB)
+The CALB archive unpacks to data/raw/calb/A Dataset for Large Prismatic Lithium-Ion Battery Cells (CALB L148N58A)
+Comprehensive Characterization and Real-World Driving Cycles/CALB L148N58A testing campaign/Processed Data/, whose file
+paths (about 311 characters) exceed the Windows 260-character limit on the run machine (LongPathsEnabled = 0);
+src/data_r5.py therefore found no folders and experiments/r5_structure_check.py stopped with AssertionError
+(10, 'DV_UDDS', []). Fix: Processed Data was copied up to data/raw/calb/Processed Data/ (data only; data/ is
+git-ignored). All 264 copied files have SHA-256 identical to the originals (combined a90ded5d8c27ed51..., from
+`find . -type f | LC_ALL=C sort | xargs -d '\n' sha256sum --text | sha256sum` inside each Processed Data folder).
+No code changed. The structure check then ran: 99 of 99 records present and kept.
+
+## Entry 4 — CALB start-SOC table and exclusions (2026-12-10T00:52:53+05:30)
+The structure check showed that UDDS and US06 do not start at full charge (first voltages about 4.0 and 3.8 V; one raw
+workbook confirms a CCCV to 4.0 V before UDDS). A first start-SOC script (results/r5_calb_start_soc_v1_bad.csv) put the
+reference point too early in the CV taper (WLTP s0 = 1.004-1.010) and matched US06 at 25 degC to the wrong session for six
+cells (s0 = -2.9); it was corrected (end of taper; match by first current/voltage; no counting across a session restart)
+and rerun: WLTP 1.000, UDDS 0.822-0.842, US06 0.644-0.667, and six records without a full charge in their session
+(US06, 25 degC, cells 59294, 59485, 59690, 59861, 60195, 60644) excluded -> 93 records. Part B written.
