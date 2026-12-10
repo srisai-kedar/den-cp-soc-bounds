@@ -338,3 +338,14 @@ Both were added after every confirmatory test and are labelled post hoc in the p
    score, permutation p-values, Holm) or describe a dataset used (CALCE A123).
 2. Wording: rhetorical questions and compressed phrases rewritten as plain statements; one sentence on the Stanford EKF
    moved into the Stanford clause; Fig. 4 width 0.80 -> 0.74 column. No number changed; check_v4_numbers.py ALL OK.
+
+## Amendment 21 — draft v12: changes from a second external review (2026-12-10T12:11:20+05:30); EXPLORATORY additions, no confirmatory change
+1. Post hoc: the envelope used directly as a deterministic bound (s_hat +- z, no calibration; evaluation/r5_envbound.py
+   -> results/r5_envbound.csv) covered 7.0-89.5 % and met the validity bar on no group. Added as a Table I row and one
+   sentence, citing interval estimation for Li-ion ECMs (Locatelli et al., IFAC ADCHEM 2021).
+2. Post hoc: validity counts under a stricter worst-group bar (>= 85 %): DEN-CP-G 5, CQR-G 4, DEN-CP v2 3, Group-SCP 2,
+   every other method 0 (from results/r5_cqr_all.csv and results/paper_table_all.csv).
+3. Wording: the guard's marginal coverage is stated to hold by construction (worst-group and stress results are the
+   informative tests); Remark 1 has no proof environment; method count 13 (Table I); below-bar cells underlined instead
+   of italic in Tables II and IV; self-attested timing stated in the abstract; three sentences shortened; Fig. 1 width
+   0.72 column. check_v4_numbers.py: ALL OK.

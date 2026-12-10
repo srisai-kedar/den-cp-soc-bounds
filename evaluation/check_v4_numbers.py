@@ -26,7 +26,7 @@ chk('diag INR model-consistent', (D.loc['inr', 'ekf_mode'], D.loc['inr', 'baekf_
 chk('diag INR measured', (D.loc['inr', 'ekf_meas'], D.loc['inr', 'baekf_meas']), f"INR: {D.loc['inr','ekf_meas']:.1f} to {D.loc['inr','baekf_meas']:.1f}\\,\\%")
 print('  model-consistent better on', int((D.baekf_mode < D.ekf_mode).sum()), '| measured worse on', int((D.baekf_meas > D.ekf_meas).sum()), 'of', len(D))
 S = pd.read_csv('results/baekf_sweep_inr.csv'); b = S[(S.r_mult == 64)].iloc[0]; e = S[S.filt == 'EKF'].iloc[0]
-chk('sweep r x64', (b.rmse, b['cov'], e.rmse), f"its RMSE fell only to {b.rmse:.1f}\\,\\% and its coverage to {b['cov']:.0f}\\,\\%")
+chk('sweep r x64', (b.rmse, b['cov'], e.rmse), f"it still reached only {b.rmse:.1f}\\,\\% RMSE and {b['cov']:.0f}\\,\\% coverage")
 
 E = pd.read_csv('results/envelope_isolation.csv')
 B = E[E.part == 'B'].set_index('group')
@@ -108,8 +108,8 @@ chk('Table III CQR-G row', None, "CQR-G$^{*}$ & 6 / 6 / 5 & 0.8 & 9.2 & 83.6 & 2
 def row2(k):
     r = n5[(n5.set == k) & (n5.method == 'CQR-G')].iloc[0]; return round(r['cov'], 1), round(r.worst), round(r.width, 1), round(r.wink, 1)
 print('  Table II CQR-G rows', {k: row2(k) for k in ['a123', 'um', 'hg2', 'a26', 'st', 'pa', 'inr', 's30']})
-chk('Table II CQR-G row (top)', None, "CQR-G$^{*}$ & 94.6 & 85 & 10.5 & 14.4 & 97.7 & 96 & 10.0 & 10.3 & 90.9 & \\textit{78} & 11.9 & 14.9 & 92.7 & 83 & 17.3 & 29.4")
-chk('Table II CQR-G row (bottom)', None, "CQR-G$^{*}$ & 94.3 & \\textit{58} & 74.0 & 86.0 & 95.8 & 91 & 34.9 & 38.8 & 96.4 & 93 & 15.1 & 15.6 & 98.6 & 97 & 25.2 & 25.8")
+chk('Table II CQR-G row (top)', None, "CQR-G$^{*}$ & 94.6 & 85 & 10.5 & 14.4 & 97.7 & 96 & 10.0 & 10.3 & 90.9 & \\underline{78} & 11.9 & 14.9 & 92.7 & 83 & 17.3 & 29.4")
+chk('Table II CQR-G row (bottom)', None, "CQR-G$^{*}$ & 94.3 & \\underline{58} & 74.0 & 86.0 & 95.8 & 91 & 34.9 & 38.8 & 96.4 & 93 & 15.1 & 15.6 & 98.6 & 97 & 25.2 & 25.8")
 chk('CQR size', None, '600 boosted trees (36\\,600 nodes; ${\\approx}7\\,000$ comparisons per sample)')  # 2x300 trees, 31 leaves, mean depth 11.3-11.9 (a123, pa, inr folds)
 # v10 (post hoc): alpha sensitivity and cluster bootstrap
 RA = pd.concat(pd.read_csv(f'results/r5_alpha_{k}.csv') for k in ['a123', 'um', 'hg2', 'a26', 'st', 'pa', 'inr', 's30'])
@@ -121,5 +121,15 @@ assert oth == 5
 from r5_cluster_boot import interval
 lo, hi = interval()
 chk('cluster bootstrap v2 vs SCP', (lo, hi), f"spans ${round(100*lo):d}$ to $+{round(100*hi):d}\\,\\%$")
+# v12 (post hoc): stricter worst-group bar and the envelope used as a deterministic bound
+EB = pd.read_csv('results/r5_envbound.csv')
+assert EB.valid.sum() == 0
+chk('envelope bound', (EB['cov'].min(), EB['cov'].max()), f"covered {EB['cov'].min():.1f}--{EB['cov'].max():.1f}\\,\\% and met the bar on no group")
+R85 = pd.read_csv('results/r5_cqr_all.csv'); R85 = R85[R85.scenario == 'nominal']
+c85 = R85.assign(v=(R85['cov'].round(1) >= 88) & (R85.worst >= 85)).groupby('method').v.sum()
+T85 = pd.read_csv('results/paper_table_all.csv'); T85 = T85.assign(v=((100*T85['cov']).round(1) >= 88) & (100*T85.worst >= 85)).groupby('method').v.sum()
+assert (c85['DEN-CP-G'], c85['DEN-CP v2'], c85['SCP, DEN-CP groups'], c85['CQR-G']) == (5, 3, 2, 4), c85
+assert max(T85[m] for m in ['SCP', 'Mondrian-SOC', 'CQR', 'EKF', 'Sage-Husa AEKF', 'Bias-augmented EKF', 'DEN-CP v1']) == 0, T85
+chk('strict bar 85', tuple(c85[['DEN-CP-G', 'DEN-CP v2', 'SCP, DEN-CP groups']]), "the counts were five, three, two and zero for the rest")
 KH = pd.read_csv('results/kalman_hg2_lopo.csv'); print('  Kalman rows rescored:', KH[['cell','method','n_seg']].values.tolist())
 print('\nALL OK' if all(ok) else f'\n{ok.count(False)} FAIL')
