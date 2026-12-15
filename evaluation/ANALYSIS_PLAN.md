@@ -349,3 +349,32 @@ Both were added after every confirmatory test and are labelled post hoc in the p
    informative tests); Remark 1 has no proof environment; method count 13 (Table I); below-bar cells underlined instead
    of italic in Tables II and IV; self-attested timing stated in the abstract; three sentences shortened; Fig. 1 width
    0.72 column. check_v4_numbers.py: ALL OK.
+
+## Amendment 22 (2026-12-13, post hoc, after all confirmatory tests; reviewer-requested)
+- Fair-Kalman control: evaluation/r5_fair_kalman.py scores SCP-sqrtP (split conformal on |e|/sqrt(P)) on all eight
+  groups with the Table II folds; its EKF and SCP rows reproduce Table II exactly. SCP-sqrtP valid on 1/8 (30T);
+  interval score above SCP on the other seven. Per group EKF SOC RMSE 3.3-11.4 % (Stanford 25.2 %), mean SOC NEES
+  36-8 500. Output: results/r5_fairk_all.csv, results/r5_fairk_<g>.csv, results/r5_fairk_seg_<g>.csv. Exploratory.
+- UM capacity: the dataset's own 0.5/1/1.5C capacity sheets run 1C at 2.49-2.50 A and log 2.49-2.50 Ah; the
+  "1100 mAh" folder label is inconsistent with the data, not a unit error in our loader.
+- Text: new title, abstract led by the benchmark findings, Zhang et al. (Processes 14(21):3557, 2026) cited,
+  "no study has tested" claim removed, Sec. V(i) narrowed to RMSE-tuned filters, envelope not recommended for
+  efficiency, width-in-context sentence, segment counts defined (147 / 195), Stanford raw p (0.33), 2x guard-vs-SCP
+  stated with Table III numbers, CQR-G 85-bar count shows 84.9 on CALCE A123. No confirmatory result changed.
+
+## Amendment 23 (2026-12-13, presentation only; no number changed)
+- Table II: shorter group headers and fixed inter-group gaps so Wid./W.S. cannot be read against the next group.
+- Table I: guards written as interval unions (v2 U SCP, CQR U SCP), matching the code.
+- Table IV: pooled rows marked when the baseline fails the bar on every pooled cell; segment-mean note restored.
+- Remark 1 states that the clamp in c_k is inactive under its assumption 0 <= KH <= 1.
+- Footprint: 428 bytes is on top of the shared EKF; the guard adds one float and one comparison.
+- Reproducibility: EKF tuning grid (R s.d. 20-320 mV, SOC process variance 1e-9..1e-7) and CQR hyperparameters
+  (2x300 trees, 31 leaves, lr 0.05; conformal step on half the calibration runs) stated.
+- Fixed a stray "\n" token at the end of the abstract introduced in the v13 edit.
+
+## Amendment 24 (2026-12-15): Round 6 plan frozen
+- evaluation/ANALYSIS_PLAN.round6.md (NEES-tuned EKF, UKF-RMSE, UKF-NEES, cross-fitted CQR on the eight groups)
+  frozen with SHA-256 hashes in evaluation/ANALYSIS_PLAN.round6.sha256 before any Round 6 variant was run.
+- Executed before freezing: reproduction gate (original EKF regenerated through the Round 6 code: max |d s_hat| =
+  max |d P| = 0 on all eight groups, run ids identical); tuning-path check (the batched grid tuning with the RMSE criterion
+  reproduces the archived (r, q_soc) on all 30 tuning units of the eight groups); UKF unit test (equals EKF to 2e-15 for linear OCV).

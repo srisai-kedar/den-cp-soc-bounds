@@ -11,7 +11,7 @@ ba = T[T.method == 'Bias-augmented EKF']; chk('BA-EKF coverage range', (100 * ba
 print('  v9: per-filter Kalman ranges removed from the contributions (abstract range checked below; values in Table II)', round(100*ba['cov'].min(),1), round(100*ba['cov'].max(),1))
 K = T[T.method.isin(['EKF', 'Sage-Husa AEKF', 'Bias-augmented EKF'])]
 lo, hi = 90 - 100 * K['cov'].max(), 90 - 100 * K['cov'].min()
-chk('Kalman under-coverage', None, "plain, bias-augmented and adaptive variants all under-covered on every group")  # v11: the 10-87 point range was cut for space
+chk('Kalman under-coverage', None, "all three variants under-covered on every group")  # v11: the 10-87 point range was cut for space
 chk('Kalman coverage range (abstract)', (100 * K['cov'].min(), 100 * K['cov'].max()), f"covered {100*K['cov'].min():.1f}--{100*K['cov'].max():.1f}\\,\\%")
 valid = lambda r: round(100 * r['cov'], 1) >= 88.0 and r.worst >= .80
 V = T.assign(v=T.apply(valid, axis=1)).groupby('method').v.sum()
@@ -22,8 +22,8 @@ a = T[(T.cell == 'a123')].set_index('method')
 chk('A123 widths (Table II)', None, f"& {100*a.loc['DEN-CP v2','width']:.1f} & {100*a.loc['DEN-CP v2','wink']:.1f} & ")
 
 D = pd.read_csv('results/baekf_diag_summary.csv').set_index('group')
-chk('diag INR model-consistent', (D.loc['inr', 'ekf_mode'], D.loc['inr', 'baekf_mode']), f"INR: {D.loc['inr','ekf_mode']:.1f} to {D.loc['inr','baekf_mode']:.2f}\\,\\%")
-chk('diag INR measured', (D.loc['inr', 'ekf_meas'], D.loc['inr', 'baekf_meas']), f"INR: {D.loc['inr','ekf_meas']:.1f} to {D.loc['inr','baekf_meas']:.1f}\\,\\%")
+print('  v13: INR diag numbers removed from text;', (D.loc['inr', 'ekf_mode'], D.loc['inr', 'baekf_mode']), f"INR: {D.loc['inr','ekf_mode']:.1f} to {D.loc['inr','baekf_mode']:.2f}\\,\\%")
+print('  v13: INR diag numbers removed from text;', (D.loc['inr', 'ekf_meas'], D.loc['inr', 'baekf_meas']), f"INR: {D.loc['inr','ekf_meas']:.1f} to {D.loc['inr','baekf_meas']:.1f}\\,\\%")
 print('  model-consistent better on', int((D.baekf_mode < D.ekf_mode).sum()), '| measured worse on', int((D.baekf_meas > D.ekf_meas).sum()), 'of', len(D))
 S = pd.read_csv('results/baekf_sweep_inr.csv'); b = S[(S.r_mult == 64)].iloc[0]; e = S[S.filt == 'EKF'].iloc[0]
 chk('sweep r x64', (b.rmse, b['cov'], e.rmse), f"it still reached only {b.rmse:.1f}\\,\\% RMSE and {b['cov']:.0f}\\,\\% coverage")
@@ -67,15 +67,15 @@ c2 = pd.read_csv('results/confirm2_tests.csv'); r = c2[(c2.scope == 'pooled') & 
 chk('pooled v2 vs same groups', (r.rel, r.p_holm), f"{100*r.rel:.0f}\\,\\% over identically grouped split conformal ($p={r.p_holm:.2f}$)")
 tab = open('paper/table_stress.tex').read(); chk('stress table inlined', None, tab.strip().split('\n')[4])
 c2p = c2[(c2.scope == 'pooled') & (c2.baseline == 'SCP')].iloc[0]
-chk('abstract v2 pooled vs SCP', (c2p.rel, c2p.p_holm), f"pooled gain was {100*c2p.rel:.0f}\\,\\% over split conformal ($p={c2p.p_holm:.3f}$)")
+chk('abstract v2 pooled vs SCP', (c2p.rel, c2p.p_holm), f"{100*c2p.rel:.0f}\\,\\% over split conformal ($p={c2p.p_holm:.3f}$)")
 c3 = pd.read_csv('results/confirm3_tests.csv'); g = c3[(c3.scope == 'pooled') & (c3.baseline == 'SCP')].iloc[0]
-chk('abstract guard pooled vs SCP', (g.rel, g.p_holm), f"guarded variant's was {100*g.rel:.0f}\\,\\% ($p={g.p_holm:.2f}$)")
+chk('abstract guard pooled vs SCP', (g.rel, g.p_holm), f"{100*g.rel:.0f}\\,\\% for the guarded variant ($p={g.p_holm:.2f}$)")
 # draft v7 (review items 13, 14): stress width/interval score at 2x, and Fig. 1(b) run coverage
 S = pd.read_csv('results/stress_all.csv'); S2 = S[S.scenario == 'off2x'].groupby('method')[['width', 'wink']].mean()
 for m in S2.index:
     chk(f'Table III W/IS 2x {m}', tuple(S2.loc[m]), f"& {S2.loc[m,'width']:.1f} & {S2.loc[m,'wink']:.1f} \\\\")
 wG, wS, iG, iS, iV = S2.loc['DEN-CP-G','width'], S2.loc['SCP','width'], S2.loc['DEN-CP-G','wink'], S2.loc['SCP','wink'], S2.loc['DEN-CP v2','wink']
-chk('guard vs SCP at 2x', (wG/wS-1, 1-iG/iS), f"the guard was {100*(wG/wS-1):.0f}\\,\\% wider than SCP but its interval score was {100*(1-iG/iS):.0f}\\,\\% lower ({iG:.1f} vs {iS:.1f}), near v2 ({iV:.1f})")
+chk('guard vs SCP at 2x', (wG/wS-1, 1-iG/iS), f"the guard was wider than SCP ({wG:.1f} against {wS:.1f}) but had a lower interval score ({iG:.1f} against {iS:.1f}), near v2 ({iV:.1f})")
 import sys; sys.path[:0] = ['evaluation', 'figures']
 import methods as M
 from evaluate_sa import RUNS, lopo; from evaluate import load_frame; from stress_eval import guard
@@ -92,7 +92,7 @@ chk('CQR-G valid groups', (vn['CQR'], vn['CQR-G'], vn['DEN-CP-G']), f"CQR-G was 
 hg = n5[(n5.set == 'hg2') & (n5.method == 'CQR-G')].iloc[0]
 chk('CQR-G HG2 worst', hg.worst, f"it missed LG HG2 at {hg.worst:.0f}\\,\\%")
 w2 = x5.groupby('method').worst.min()
-chk('2x valid and worst floor', (vx['DEN-CP-G'], vx['CQR-G'], w2['DEN-CP-G'], w2['CQR-G']), f"({w2['DEN-CP-G']:.0f} against {w2['CQR-G']:.0f}\\,\\%")
+chk('2x valid and worst floor', (vx['DEN-CP-G'], vx['CQR-G'], w2['DEN-CP-G'], w2['CQR-G']), f"held at {w2['DEN-CP-G']:.0f} against {w2['CQR-G']:.0f}\\,\\%")
 assert (vx['DEN-CP-G'], vx['CQR-G']) == (6, 5) and (vn['CQR'], vn['CQR-G'], vn['DEN-CP-G']) == (1, 6, 7)
 from stats import compare
 S5 = pd.concat(pd.read_csv(f'results/r5_cqr_seg_{k}.csv').assign(seg=lambda d, k=k: k + '|' + d.seg) for k in ['a123', 'um', 'hg2', 'a26', 'st', 'pa', 'inr', 's30'])
@@ -101,7 +101,7 @@ g = cc.loc['DEN-CP-G']; gs = cc.loc['SCP, DEN-CP groups']
 chk('CQR-G vs DEN-CP-G', (g.rel, g.p, g.wins, g.n_units), f"18\\,\\% lower than DEN-CP-G's ({int(g.n_units)} segments, sign-flip $p<0.001$, lower on {100*g.wins:.0f}\\,\\%)")
 assert round(100 * g.rel) == 18 and g.p < 0.001
 chk('CQR-G vs Group-SCP', (gs.rel, gs.p_holm), f"{100*gs.rel:.0f}\\,\\% lower than Group-SCP's (Holm $p={gs.p_holm:.3f}$)")
-chk('abstract CQR-G', g.rel, f"an {100*g.rel:.0f}\\,\\% lower interval score than guarded DEN-CP ($p<0.001$)")
+chk('abstract CQR-G', g.rel, f"an {100*g.rel:.0f}\\,\\% lower interval score ($p<0.001$)")
 for m in ['CQR', 'CQR-G']:
     r = x5[x5.method == m]; print('  2x', m, 'W', round(r.width.mean(), 1), 'IS', round(r.wink.mean(), 1))
 chk('Table III CQR-G row', None, "CQR-G$^{*}$ & 6 / 6 / 5 & 0.8 & 9.2 & 83.6 & 25.0 & 31.0")
@@ -130,6 +130,26 @@ c85 = R85.assign(v=(R85['cov'].round(1) >= 88) & (R85.worst >= 85)).groupby('met
 T85 = pd.read_csv('results/paper_table_all.csv'); T85 = T85.assign(v=((100*T85['cov']).round(1) >= 88) & (100*T85.worst >= 85)).groupby('method').v.sum()
 assert (c85['DEN-CP-G'], c85['DEN-CP v2'], c85['SCP, DEN-CP groups'], c85['CQR-G']) == (5, 3, 2, 4), c85
 assert max(T85[m] for m in ['SCP', 'Mondrian-SOC', 'CQR', 'EKF', 'Sage-Husa AEKF', 'Bias-augmented EKF', 'DEN-CP v1']) == 0, T85
-chk('strict bar 85', tuple(c85[['DEN-CP-G', 'DEN-CP v2', 'SCP, DEN-CP groups']]), "the counts were five, three, two and zero for the rest")
+chk('strict bar 85', tuple(c85[['DEN-CP-G', 'DEN-CP v2', 'SCP, DEN-CP groups']]), "DEN-CP-G met it on five groups, v2 on three, Group-SCP on two (CQR-G four; 84.9\\,\\% on CALCE A123) and the rest on none.")
+chk('UM label', 0, "log 2.49--2.50\\,Ah, despite a 1.1\\,Ah folder label")
 KH = pd.read_csv('results/kalman_hg2_lopo.csv'); print('  Kalman rows rescored:', KH[['cell','method','n_seg']].values.tolist())
+
+# ---- v13 (Amendment 22): fair-Kalman controls, widths, references, counts
+FK = pd.read_csv('results/r5_fairk_all.csv'); sq = FK[FK.method == 'SCP-sqrtP'].set_index('set'); ek = FK[FK.method == 'EKF'].set_index('set'); sc = FK[FK.method == 'SCP'].set_index('set')
+for k in ['a123','um','hg2','a26','st','pa','inr','s30']:   # EKF and SCP rows reproduce Table II
+    t = T[(T.cell == k)]; e = t[t.method == 'EKF'].iloc[0]; c = t[t.method == 'SCP'].iloc[0]
+    assert abs(100*e['cov'] - ek.loc[k,'cov']) < 0.05 and abs(100*c['cov'] - sc.loc[k,'cov']) < 0.05, k
+    r = sq.loc[k]; row = f"{r['cov']:.1f}"; chk(f'SCP-sqrtP row {k}', r['cov'], row)
+assert list(sq.index[sq.valid]) == ['s30']; assert all(sq.loc[k,'wink'] > sc.loc[k,'wink'] for k in sq.index if k != 's30') and sq.loc['s30','wink'] < sc.loc['s30','wink']
+chk('SCP-sqrtP summary', 1, "it was valid only on 30T, and its interval score was higher than SCP's on the other seven groups")
+rm = ek.rmse; nz = ek.nees
+assert round(rm.drop('st').min(),1) == 3.3 and round(rm.drop('st').max(),1) == 11.4 and round(rm['st'],1) == 25.2
+chk('EKF RMSE', (rm.min(), rm.max()), "SOC RMSE was 3.3--11.4\\,\\% (Stanford 25.2\\,\\%)")
+assert round(nz.min()) == 36 and 8400 < nz.max() < 8600
+chk('NEES', (nz.min(), nz.max()), "was 36 to 8\\,500 instead of about 1")
+chk('narrowest valid width', None, "averaged 4.2\\,\\% SOC on INR (CQR) and 7.4--30.2\\,\\% on the six other groups")
+chk('Stanford raw p', 0.329, "raw $p=0.33$ against SCP")
+chk('segments', (147,195), "147 on the six groups before the guard test, 195 on all eight")
+chk('zhang ref', None, "Art.~3557, 2026")
+
 print('\nALL OK' if all(ok) else f'\n{ok.count(False)} FAIL')
