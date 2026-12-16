@@ -378,3 +378,26 @@ Both were added after every confirmatory test and are labelled post hoc in the p
 - Executed before freezing: reproduction gate (original EKF regenerated through the Round 6 code: max |d s_hat| =
   max |d P| = 0 on all eight groups, run ids identical); tuning-path check (the batched grid tuning with the RMSE criterion
   reproduces the archived (r, q_soc) on all 30 tuning units of the eight groups); UKF unit test (equals EKF to 2e-15 for linear OCV).
+
+## Amendment 25 (2026-12-16): Round 6 results (registered as OSF uq4pt before any variant was run)
+- Hashes of all 13 frozen files verified before the runs. Run order: EKF-NEES, UKF-RMSE, UKF-NEES on all eight
+  groups (2026-12-15), cross-fitted CQR (a123 on 2026-12-15; the other seven groups were interrupted by a session
+  pause and re-run unchanged on 2026-12-16 with one thread per process; outputs are deterministic).
+- K1: covariance bound valid on INR only for EKF-NEES (97.3 / 94) and UKF-NEES (94.5 / 80); UKF-RMSE valid on none
+  (4.1-82.1 %). EKF-NEES elsewhere 26.6-83.0 %, SOC RMSE 6.2-32.0 % (original 3.3-25.2 %). q_soc reached the top
+  of the registered grid (1e-4) in 22/30 EKF-NEES and 14/30 UKF-NEES tuning units; reported in the paper.
+- K2: SCP-sqrtP on EKF-NEES and on UKF-NEES valid on two groups each (descriptive, not in the paper).
+- C1: CQR-CF valid on 1 group, CQR-CF-G on 6 (as CQR / CQR-G). CQR, CQR-G and DEN-CP-G recomputed by r6_eval.py
+  reproduce round-5 values exactly.
+- C2: r6_eval.py `tests` reports mean per-segment relative gains (results/r6_tests.json). The paper's existing
+  statistic is the difference of segment means over the baseline mean (stats.compare, used for every percentage
+  in the paper); for comparability the paper uses it (results/r6_tests_paperdef.json). Sign-flip p-values are on
+  the same per-segment differences in both. CQR-CF vs CQR 1.4 % (p = 0.21); CQR-CF-G vs CQR-G -0.2 % (p = 0.62);
+  CQR-CF-G vs DEN-CP-G 18 % (p < 0.001); CQR-G vs DEN-CP-G reproduces 18 %.
+- Wording rules applied (Sec. 6 of the plan): "RMSE-tuned" kept in (i), consistency-tuned EKF and UKF reported as
+  valid on one of eight groups (INR); CQR-CF-G not sharper than CQR-G, so CQR-G stays the guarded-CQR comparison.
+- Presentation: shared author/affiliation block; AI disclosure names sections and figure code.
+
+## Amendment 26 (2026-12-16): Round 7 plan frozen
+- evaluation/ANALYSIS_PLAN.round7.md (memory-budgeted guarded CQR at 0.5/2/8/32 KB; width-matched SCP) frozen with
+  SHA-256 hashes in evaluation/ANALYSIS_PLAN.round7.sha256 before any Round 7 result was computed.

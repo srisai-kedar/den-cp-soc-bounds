@@ -11,7 +11,7 @@ ba = T[T.method == 'Bias-augmented EKF']; chk('BA-EKF coverage range', (100 * ba
 print('  v9: per-filter Kalman ranges removed from the contributions (abstract range checked below; values in Table II)', round(100*ba['cov'].min(),1), round(100*ba['cov'].max(),1))
 K = T[T.method.isin(['EKF', 'Sage-Husa AEKF', 'Bias-augmented EKF'])]
 lo, hi = 90 - 100 * K['cov'].max(), 90 - 100 * K['cov'].min()
-chk('Kalman under-coverage', None, "all three variants under-covered on every group")  # v11: the 10-87 point range was cut for space
+chk('Kalman under-coverage', None, "all four variants under-covered on every group")  # v11: the 10-87 point range was cut for space
 chk('Kalman coverage range (abstract)', (100 * K['cov'].min(), 100 * K['cov'].max()), f"covered {100*K['cov'].min():.1f}--{100*K['cov'].max():.1f}\\,\\%")
 valid = lambda r: round(100 * r['cov'], 1) >= 88.0 and r.worst >= .80
 V = T.assign(v=T.apply(valid, axis=1)).groupby('method').v.sum()
@@ -26,7 +26,7 @@ print('  v13: INR diag numbers removed from text;', (D.loc['inr', 'ekf_mode'], D
 print('  v13: INR diag numbers removed from text;', (D.loc['inr', 'ekf_meas'], D.loc['inr', 'baekf_meas']), f"INR: {D.loc['inr','ekf_meas']:.1f} to {D.loc['inr','baekf_meas']:.1f}\\,\\%")
 print('  model-consistent better on', int((D.baekf_mode < D.ekf_mode).sum()), '| measured worse on', int((D.baekf_meas > D.ekf_meas).sum()), 'of', len(D))
 S = pd.read_csv('results/baekf_sweep_inr.csv'); b = S[(S.r_mult == 64)].iloc[0]; e = S[S.filt == 'EKF'].iloc[0]
-chk('sweep r x64', (b.rmse, b['cov'], e.rmse), f"it still reached only {b.rmse:.1f}\\,\\% RMSE and {b['cov']:.0f}\\,\\% coverage")
+print('  v15: INR-tuned bias-EKF sentence cut for space', round(b.rmse,1), round(b['cov']))
 
 E = pd.read_csv('results/envelope_isolation.csv')
 B = E[E.part == 'B'].set_index('group')
@@ -151,5 +151,35 @@ chk('narrowest valid width', None, "averaged 4.2\\,\\% SOC on INR (CQR) and 7.4-
 chk('Stanford raw p', 0.329, "raw $p=0.33$ against SCP")
 chk('segments', (147,195), "147 on the six groups before the guard test, 195 on all eight")
 chk('zhang ref', None, "Art.~3557, 2026")
+
+
+# ---- v15 (Round 6, OSF uq4pt): Kalman variants and cross-fitted CQR
+import json as _json
+G8 = ['a123','um','hg2','a26','st','pa','inr','s30']
+K6 = pd.concat([pd.read_csv(f'results/r6_K_{v}_{k}.csv') for v in ['ekf_nees','ukf_rmse','ukf_nees'] for k in G8]); K6 = K6[K6.method == 'Cov']
+kv = {v: x.set_index('set') for v, x in K6.groupby('variant')}
+assert list(kv['ekf_nees'].index[kv['ekf_nees'].valid]) == ['inr'] and list(kv['ukf_nees'].index[kv['ukf_nees'].valid]) == ['inr'] and kv['ukf_rmse'].valid.sum() == 0
+en = kv['ekf_nees']; o = en.drop('inr')
+chk('EKF-NEES other cov', (o['cov'].min(), o['cov'].max()), f"covered {o['cov'].min():.1f}--{o['cov'].max():.1f}\\,\\% elsewhere")
+chk('EKF-NEES rmse', (en.rmse.min(), en.rmse.max()), f"its SOC RMSE rose to {en.rmse.min():.1f}--{en.rmse.max():.1f}\\,\\%")
+gINR = T[(T.cell == 'inr') & (T.method == 'Guarded v2 (expl.)')].iloc[0]
+chk('EKF-NEES INR vs guard', (en.loc['inr','wink'], 100*gINR.wink), f"interval score {en.loc['inr','wink']:.1f} against {100*gINR.wink:.1f} for DEN-CP-G")
+edge = sum(t['q_soc'] == 1e-4 for k in G8 for t in _json.load(open(f'results/r6_tune_ekf_nees_{k}.json')).values())
+chk('grid edge', edge, f"top of the registered grid in {edge} of 30 units")
+for k in G8:
+    r = en.loc[k]; chk(f'EKF-NEES row {k}', r['cov'], f"{r['cov']:.1f}")
+C6 = pd.concat([pd.read_csv(f'results/r6_C_{k}.csv') for k in G8])
+cv = C6.groupby('method').valid.sum(); assert (cv['CQR-CF'], cv['CQR-CF-G'], cv['CQR'], cv['CQR-G']) == (1, 6, 1, 6)
+O5 = pd.read_csv('results/r5_cqr_all.csv'); O5 = O5[O5.scenario == 'nominal']
+for m in ['CQR', 'CQR-G', 'DEN-CP-G']:   # round-6 recomputation reproduces round 5 exactly
+    a = C6[C6.method == m].set_index('set')[['cov','worst','wink']]; b2 = O5[O5.method == m].set_index('set').loc[a.index][['cov','worst','wink']]
+    assert (a - b2).abs().max().max() < 1e-9, m
+tp = _json.load(open('results/r6_tests_paperdef.json'))
+a1, a2 = tp['CQR-CF vs CQR'], tp['CQR-CF-G vs CQR-G']
+assert round(tp['CQR-G vs DEN-CP-G']['rel'], 2) == 0.18
+chk('CQR-CF vs CQR', (a1['rel'], a1['p']), f"{100*a1['rel']:.1f}\\,\\% lower interval score than CQR ($p={a1['p']:.2f}$)")
+chk('CQR-CF-G vs CQR-G', (a2['rel'], a2['p']), f"within {abs(100*a2['rel']):.1f}\\,\\% of CQR-G ($p={a2['p']:.2f}$)")
+chk('method count', None, "eighteen 90\\,\\% SOC interval methods")
+chk('OSF', None, "osf.io/uq4pt")
 
 print('\nALL OK' if all(ok) else f'\n{ok.count(False)} FAIL')
