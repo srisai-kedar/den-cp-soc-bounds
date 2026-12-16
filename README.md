@@ -1,8 +1,5 @@
 # DEN-CP: Can BMS state-of-charge uncertainty bounds be trusted?
 
-Code, analysis plans and results for the IEEE ISIE 2027 (Paris) submission
-*"Can BMS State-of-Charge Uncertainty Bounds Be Trusted? A Pre-Registered Cross-Cell Study."*
-
 DEN-CP (drift-envelope-normalized conformal prediction) builds 90 % SOC intervals around an EKF estimate. It divides
 the conformal score by a closed-loop drift envelope propagated through the filter's own gain. The study compares it
 with Kalman covariance bounds (plain, adaptive and bias-augmented EKF), split conformal prediction (SCP), Mondrian
