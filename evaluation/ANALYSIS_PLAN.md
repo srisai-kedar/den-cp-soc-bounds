@@ -427,3 +427,8 @@ Both were added after every confirmatory test and are labelled post hoc in the p
 - Amendment 28 result (exploratory, 2026-12-16): at 2 KB, CQR-z-G vs CQR-G-2KB rel = 1.2 % (p = 0.14, lower on 45 %
   of 195 segments), valid on 6 groups (CQR-G-2KB 7). At 0.5 KB rel = -0.1 % (p = 0.93). Kill rule NOT met: stopped,
   no confirmatory test, paper unchanged. Files: evaluation/r8_dev.py, results/r8dev_*.csv.
+
+## Amendment 29 (2026-12-17): Round 9 plan frozen
+- evaluation/ANALYSIS_PLAN.round9.md (Part A: memory-budgeted guarded CQR under the Table III faults on the eight
+  groups; Part B: the same bounds on CALB, not used before for any CQR-type method) frozen with SHA-256 hashes in
+  evaluation/ANALYSIS_PLAN.round9.sha256 before any Round 9 result was computed.
