@@ -101,7 +101,7 @@ g = cc.loc['DEN-CP-G']; gs = cc.loc['SCP, DEN-CP groups']
 chk('CQR-G vs DEN-CP-G', (g.rel, g.p, g.wins, g.n_units), f"18\\,\\% lower than DEN-CP-G's ({int(g.n_units)} segments, sign-flip $p<0.001$, lower on {100*g.wins:.0f}\\,\\%)")
 assert round(100 * g.rel) == 18 and g.p < 0.001
 chk('CQR-G vs Group-SCP', (gs.rel, gs.p_holm), f"{100*gs.rel:.0f}\\,\\% lower than Group-SCP's (Holm $p={gs.p_holm:.3f}$)")
-chk('abstract CQR-G', g.rel, f"an {100*g.rel:.0f}\\,\\% lower interval score ($p<0.001$)")
+chk('IV-E CQR-G vs DEN-CP-G', g.rel, f"{100*g.rel:.0f}\\,\\% lower than DEN-CP-G's")
 for m in ['CQR', 'CQR-G']:
     r = x5[x5.method == m]; print('  2x', m, 'W', round(r.width.mean(), 1), 'IS', round(r.wink.mean(), 1))
 chk('Table III CQR-G row', None, "CQR-G$^{*}$ & 6 / 6 / 5 & 0.8 & 9.2 & 83.6 & 25.0 & 31.0")
@@ -110,7 +110,7 @@ def row2(k):
 print('  Table II CQR-G rows', {k: row2(k) for k in ['a123', 'um', 'hg2', 'a26', 'st', 'pa', 'inr', 's30']})
 chk('Table II CQR-G row (top)', None, "CQR-G$^{*}$ & 94.6 & 85 & 10.5 & 14.4 & 97.7 & 96 & 10.0 & 10.3 & 90.9 & \\underline{78} & 11.9 & 14.9 & 92.7 & 83 & 17.3 & 29.4")
 chk('Table II CQR-G row (bottom)', None, "CQR-G$^{*}$ & 94.3 & \\underline{58} & 74.0 & 86.0 & 95.8 & 91 & 34.9 & 38.8 & 96.4 & 93 & 15.1 & 15.6 & 98.6 & 97 & 25.2 & 25.8")
-chk('CQR size', None, '600 boosted trees (36\\,600 nodes; ${\\approx}7\\,000$ comparisons per sample)')  # 2x300 trees, 31 leaves, mean depth 11.3-11.9 (a123, pa, inr folds)
+chk('CQR size', None, '600 boosted trees (36\\,600 nodes, about 218\\,KB)')  # 2x300 trees, 31 leaves, mean depth 11.3-11.9 (a123, pa, inr folds)
 # v10 (post hoc): alpha sensitivity and cluster bootstrap
 RA = pd.concat(pd.read_csv(f'results/r5_alpha_{k}.csv') for k in ['a123', 'um', 'hg2', 'a26', 'st', 'pa', 'inr', 's30'])
 va = RA.groupby(['alpha', 'method']).valid.sum()
@@ -147,7 +147,7 @@ assert round(rm.drop('st').min(),1) == 3.3 and round(rm.drop('st').max(),1) == 1
 chk('EKF RMSE', (rm.min(), rm.max()), "SOC RMSE was 3.3--11.4\\,\\% (Stanford 25.2\\,\\%)")
 assert round(nz.min()) == 36 and 8400 < nz.max() < 8600
 chk('NEES', (nz.min(), nz.max()), "was 36 to 8\\,500 instead of about 1")
-chk('narrowest valid width', None, "averaged 4.2\\,\\% SOC on INR (CQR) and 7.4--30.2\\,\\% on the six other groups")
+chk('narrowest valid width', None, "averaged 4.2\\,\\% SOC on INR (cross-fitted CQR) and 5.3--30.2\\,\\% on six other groups")
 chk('Stanford raw p', 0.329, "raw $p=0.33$ against SCP")
 chk('segments', (147,195), "147 on the six groups before the guard test, 195 on all eight")
 chk('zhang ref', None, "Art.~3557, 2026")
@@ -181,5 +181,27 @@ chk('CQR-CF vs CQR', (a1['rel'], a1['p']), f"{100*a1['rel']:.1f}\\,\\% lower int
 chk('CQR-CF-G vs CQR-G', (a2['rel'], a2['p']), f"within {abs(100*a2['rel']):.1f}\\,\\% of CQR-G ($p={a2['p']:.2f}$)")
 chk('method count', None, "eighteen 90\\,\\% SOC interval methods")
 chk('OSF', None, "osf.io/uq4pt")
+
+
+# ---- v16 (Round 7, OSF fyrmc): memory-budgeted CQR-G and width-matched SCP
+G7 = pd.concat([pd.read_csv(f'results/r7_G_{k}.csv') for k in G8]); vc7 = G7.groupby('method').valid.sum()
+B7 = pd.concat([pd.read_csv(f'results/r7_bytes_{k}.csv') for k in G8])
+LIM = {'0.5KB': 512, '2KB': 2048, '8KB': 8192, '32KB': 32768}
+assert all(B7[B7.budget == b].bytes.max() <= L for b, L in LIM.items())
+assert (vc7['DEN-CP-G'], vc7['CQR-G-0.5KB'], vc7['CQR-G-2KB'], vc7['CQR-G-8KB'], vc7['CQR-G-32KB'], vc7['SCP-W']) == (7, 6, 7, 6, 6, 3)
+t7 = _json.load(open('results/r7_tests.json'))
+r05, r2, r8, r32 = [t7[f'CQR-G-{b} vs DEN-CP-G'] for b in ['0.5KB','2KB','8KB','32KB']]; w = t7['DEN-CP-G vs SCP-W']
+assert all(x['p_holm'] < 0.001 and x['rel'] > 0 for x in (r05, r2, r8, r32)) and w['p'] < 0.001
+chk('0.5KB', r05['rel'], f"with 0.5\\,KB of tree parameters ({100*r05['rel']:.0f}\\,\\% lower interval score, Holm $p<0.001$; six valid groups)")
+chk('2KB', r2['rel'], f"with 2\\,KB it was valid on seven, as many as DEN-CP-G, and {100*r2['rel']:.0f}\\,\\% sharper")
+chk('8/32KB', (r8['rel'], r32['rel']), f"with 8 or 32\\,KB {100*r8['rel']:.0f}--{100*r32['rel']:.0f}\\,\\% sharper on six")
+chk('abstract budgets', (r05['rel'], r32['rel']), f"guarded CQR was {100*r05['rel']:.0f}--{100*r32['rel']:.0f}\\,\\% sharper ($p<0.001$) even with its trees cut to 0.5--32\\,KB")
+mw = G7.groupby('method').width.mean()
+chk('SCP-W widths', (mw['SCP-W'], mw['DEN-CP-G']), f"test width {mw['SCP-W']:.1f} against {mw['DEN-CP-G']:.1f}")
+chk('SCP-W', w['rel'], f"(DEN-CP-G: {100*w['rel']:.0f}\\,\\% lower interval score, $p<0.001$)")
+chk('SCP-W valid', None, "split conformal was valid on three groups against seven")
+st_u = pd.read_csv('results/r6_K_ukf_nees_st.csv').set_index('method').loc['SCP-sqrtP']
+assert st_u.valid and round(st_u.width) == 84
+chk('Stanford only valid', st_u.width, f"was {st_u.width:.0f}\\,\\% SOC wide")
 
 print('\nALL OK' if all(ok) else f'\n{ok.count(False)} FAIL')

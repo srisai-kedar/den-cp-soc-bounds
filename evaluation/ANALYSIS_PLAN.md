@@ -401,3 +401,29 @@ Both were added after every confirmatory test and are labelled post hoc in the p
 ## Amendment 26 (2026-12-16): Round 7 plan frozen
 - evaluation/ANALYSIS_PLAN.round7.md (memory-budgeted guarded CQR at 0.5/2/8/32 KB; width-matched SCP) frozen with
   SHA-256 hashes in evaluation/ANALYSIS_PLAN.round7.sha256 before any Round 7 result was computed.
+
+## Amendment 27 (2026-12-16): Round 7 results (registered as OSF fyrmc before any result was computed)
+- Hashes of the 8 frozen files verified before the run. All budget models within budget (480 / 1936 / 8096 /
+  32 752 bytes on every fold).
+- Q1: CQR-G-b vs DEN-CP-G pooled interval score (stats.compare, Holm over 4): 0.5 KB 13.7 %, 2 KB 15.6 %, 8 KB
+  18.2 %, 32 KB 18.7 % lower, all Holm p < 0.001. Valid groups: CQR-G-0.5KB 6, 2KB 7, 8KB 6, 32KB 6 (DEN-CP-G 7);
+  unguarded CQR-b 3 / 2 / 1 / 1. S = {0.5, 2, 8 KB}, smallest 0.5 KB: wording rule "S non-empty" applied; the
+  Discussion now recommends guarded CQR from 0.5 KB and DEN-CP-G only where that does not fit.
+- Q2: SCP-W valid on 3 groups against 7 (mean test width 26.1 vs 28.9 % SOC; matching was on calibration widths);
+  DEN-CP-G 21.2 % lower interval score (p < 0.001): wording rule "not width alone" applied.
+- Related update: the narrowest-valid-width sentence now covers all reported methods (5.3-30.2 % on six groups);
+  on Stanford the only valid bound is the round-6 descriptive SCP-sqrtP on UKF-NEES (84 % SOC wide).
+- Space: Table III/IV fonts and Table IV caption tightened; two limitation items already stated elsewhere removed.
+
+## Amendment 28 (2026-12-16, written BEFORE the step below was run): Round 8 development step
+- Idea: use the drift envelope z as an extra input of the memory-budgeted guarded CQR (features of CQR plus z;
+  methods.cqr_z existed since round 1 but was never evaluated in any reported analysis).
+- Development data: the eight groups (already analysed), Round 7 folds, budgets 0.5 and 2 KB, same fixed
+  configurations as Round 7. Exploratory, for design only.
+- Kill rule fixed now: continue to a registered confirmatory test only if, at 2 KB, CQR-z-G has a pooled
+  interval score at least 5 % lower than CQR-G-2KB (stats.compare rel >= 0.05) AND is valid on >= 7 groups.
+  Otherwise stop; the result is reported as an exploratory negative and the paper is not changed.
+- Confirmatory data if continued: CALB L148N58A (93 records, Round 5 runs), on which no CQR-type method has been run.
+- Amendment 28 result (exploratory, 2026-12-16): at 2 KB, CQR-z-G vs CQR-G-2KB rel = 1.2 % (p = 0.14, lower on 45 %
+  of 195 segments), valid on 6 groups (CQR-G-2KB 7). At 0.5 KB rel = -0.1 % (p = 0.93). Kill rule NOT met: stopped,
+  no confirmatory test, paper unchanged. Files: evaluation/r8_dev.py, results/r8dev_*.csv.
