@@ -1,0 +1,11 @@
+records=93 folds=['UDDS', 'US06', 'WLTP'] by T: {10: 33, 25: 27, 40: 33}
+fold=UDDS T=10 cell=CALB-59294 n=20 Q=53.35 R0=1.93 R1=0.88 tau1=20 R2=5.76 tau2=2400 fit=37.0mV
+fold=UDDS T=10 tune r=80.0mV q=1e-07
+fold=UDDS T=10 cell=CALB-59485 n=20 Q=53.33 R0=1.94 R1=0.88 tau1=20 R2=5.78 tau2=2400 fit=37.1mV
+fold=UDDS T=10 cell=CALB-59627 n=20 Q=53.37 R0=1.96 R1=0.89 tau1=20 R2=5.74 tau2=2400 fit=36.3mV
+fold=UDDS T=10 cell=CALB-59690 n=20 Q=53.33 R0=1.94 R1=0.88 tau1=20 R2=5.78 tau2=2400 fit=37.2mV
+fold=UDDS T=10 cell=CALB-59861 n=20 Q=53.31 R0=1.94 R1=0.88 tau1=20 R2=5.80 tau2=2400 fit=37.4mV
+fold=UDDS T=10 cell=CALB-60031 n=20 Q=53.34 R0=1.95 R1=0.86 tau1=20 R2=5.76 tau2=2400 fit=36.5mV
+fold=UDDS T=10 cell=CALB-60129 n=20 Q=53.31 R0=1.96 R1=0.87 tau1=20 R2=5.79 tau2=2400 fit=37.1mV
+fold=UDDS T=10 cell=CALB-60195 n=20 Q=53.29 R0=1.96 R1=0.88 tau1=20 R2=5.76 tau2=2400 fit=36.3mV
+fold=UDDS T=10 cell=CALB-60403 n=20 Q=53.46 R0=1.82 R1=0.79 tau1=10 R2=5.96 tau2=2400 fit=37.3mV

@@ -1,0 +1,40 @@
+  [m50:nominal] fold BCDC done
+  [m50:nominal] fold CSHVC done
+  [m50:nominal] fold FTP-72 done
+  [m50:nominal] fold FTP-75 done
+  [m50:nominal] fold HHDDT done
+  [m50:nominal] fold HWFET done
+  [m50:nominal] fold IM done
+  [m50:nominal] fold LA92 done
+  [m50:nominal] fold OCTBC done
+  [m50:nominal] fold PDMHC done
+  [m50:nominal] fold PDTCB done
+  [m50:nominal] fold US06 done
+  [m50:nominal] 540.4s
+  [m50:drift] fold BCDC done
+  [m50:drift] fold CSHVC done
+  [m50:drift] fold FTP-72 done
+  [m50:drift] fold FTP-75 done
+  [m50:drift] fold HHDDT done
+  [m50:drift] fold HWFET done
+  [m50:drift] fold IM done
+  [m50:drift] fold LA92 done
+  [m50:drift] fold OCTBC done
+  [m50:drift] fold PDMHC done
+  [m50:drift] fold PDTCB done
+  [m50:drift] fold US06 done
+  [m50:drift] 558.3s
+  [m50:off2x] fold BCDC done
+  [m50:off2x] fold CSHVC done
+  [m50:off2x] fold FTP-72 done
+  [m50:off2x] fold FTP-75 done
+  [m50:off2x] fold HHDDT done
+  [m50:off2x] fold HWFET done
+  [m50:off2x] fold IM done
+  [m50:off2x] fold LA92 done
+  [m50:off2x] fold OCTBC done
+  [m50:off2x] fold PDMHC done
+  [m50:off2x] fold PDTCB done
+  [m50:off2x] fold US06 done
+  [m50:off2x] 553.8s
+[m50] total 1718.9s -> C:\Users\K Srisai Kedar\OneDrive\Documents\Research Papers\IEEE ISIE - PARIS\den-cp-soc-bounds\evaluation\..\results\p2_stress_m50.csv

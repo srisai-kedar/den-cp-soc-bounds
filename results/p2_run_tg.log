@@ -1,0 +1,40 @@
+  [tg:nominal] fold HWFET done
+  [tg:nominal] fold LA92 done
+  [tg:nominal] fold Mixed1 done
+  [tg:nominal] fold Mixed2 done
+  [tg:nominal] fold Mixed3 done
+  [tg:nominal] fold Mixed4 done
+  [tg:nominal] fold Mixed5 done
+  [tg:nominal] fold Mixed6 done
+  [tg:nominal] fold Mixed7 done
+  [tg:nominal] fold Mixed8 done
+  [tg:nominal] fold UDDS done
+  [tg:nominal] fold US06 done
+  [tg:nominal] 479.7s
+  [tg:drift] fold HWFET done
+  [tg:drift] fold LA92 done
+  [tg:drift] fold Mixed1 done
+  [tg:drift] fold Mixed2 done
+  [tg:drift] fold Mixed3 done
+  [tg:drift] fold Mixed4 done
+  [tg:drift] fold Mixed5 done
+  [tg:drift] fold Mixed6 done
+  [tg:drift] fold Mixed7 done
+  [tg:drift] fold Mixed8 done
+  [tg:drift] fold UDDS done
+  [tg:drift] fold US06 done
+  [tg:drift] 358.0s
+  [tg:off2x] fold HWFET done
+  [tg:off2x] fold LA92 done
+  [tg:off2x] fold Mixed1 done
+  [tg:off2x] fold Mixed2 done
+  [tg:off2x] fold Mixed3 done
+  [tg:off2x] fold Mixed4 done
+  [tg:off2x] fold Mixed5 done
+  [tg:off2x] fold Mixed6 done
+  [tg:off2x] fold Mixed7 done
+  [tg:off2x] fold Mixed8 done
+  [tg:off2x] fold UDDS done
+  [tg:off2x] fold US06 done
+  [tg:off2x] 379.6s
+[tg] total 1250.3s -> C:\Users\K Srisai Kedar\OneDrive\Documents\Research Papers\IEEE ISIE - PARIS\den-cp-soc-bounds\evaluation\..\results\p2_stress_tg.csv

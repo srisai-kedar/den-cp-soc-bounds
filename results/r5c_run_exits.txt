@@ -1,0 +1,10 @@
+nominal start 2026-12-10_10:59:12
+nominal exit=0 2026-12-10_14:11:45
+drift start 2026-12-10_14:11:45
+drift restart after reboot 2026-12-10_17:28:57
+drift start 2026-12-10_17:29:06
+drift exit=0 2026-12-10_19:02:07
+off2x start 2026-12-10_19:02:07
+off2x exit=0 2026-12-10_20:12:54
+eval exit=0 2026-12-10_20:26:27
+tests exit=0 2026-12-10_20:26:34

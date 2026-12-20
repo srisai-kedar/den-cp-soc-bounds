@@ -1,0 +1,39 @@
+records=93 folds=['UDDS', 'US06', 'WLTP'] by T: {10: 33, 25: 27, 40: 33}
+fold=UDDS T=10 cell=CALB-59294 n=20 Q=53.35 R0=1.93 R1=0.88 tau1=20 R2=5.76 tau2=2400 fit=37.0mV
+fold=UDDS T=10 tune r=80.0mV q=1e-07
+fold=UDDS T=10 cell=CALB-59485 n=20 Q=53.33 R0=1.94 R1=0.88 tau1=20 R2=5.78 tau2=2400 fit=37.1mV
+fold=UDDS T=10 cell=CALB-59627 n=20 Q=53.37 R0=1.96 R1=0.89 tau1=20 R2=5.74 tau2=2400 fit=36.3mV
+fold=UDDS T=10 cell=CALB-59690 n=20 Q=53.33 R0=1.94 R1=0.88 tau1=20 R2=5.78 tau2=2400 fit=37.2mV
+fold=UDDS T=10 cell=CALB-59861 n=20 Q=53.31 R0=1.94 R1=0.88 tau1=20 R2=5.80 tau2=2400 fit=37.4mV
+fold=UDDS T=10 cell=CALB-60031 n=20 Q=53.34 R0=1.95 R1=0.86 tau1=20 R2=5.76 tau2=2400 fit=36.5mV
+fold=UDDS T=10 cell=CALB-60129 n=20 Q=53.31 R0=1.96 R1=0.87 tau1=20 R2=5.79 tau2=2400 fit=37.1mV
+fold=UDDS T=10 cell=CALB-60195 n=20 Q=53.29 R0=1.96 R1=0.88 tau1=20 R2=5.76 tau2=2400 fit=36.3mV
+fold=UDDS T=10 cell=CALB-60403 n=20 Q=53.46 R0=1.82 R1=0.79 tau1=10 R2=5.96 tau2=2400 fit=37.3mV
+fold=UDDS T=10 cell=CALB-60644 n=20 Q=53.39 R0=1.85 R1=0.80 tau1=10 R2=5.97 tau2=2400 fit=37.7mV
+fold=UDDS T=10 cell=CALB-60710 n=20 Q=53.42 R0=1.85 R1=0.80 tau1=10 R2=5.98 tau2=2400 fit=37.8mV
+fold=UDDS T=25 cell=CALB-59294 n=15 Q=53.67 R0=1.23 R1=0.97 tau1=40 R2=1.71 tau2=2400 fit=11.0mV
+fold=UDDS T=25 tune r=20.0mV q=1e-07
+fold=UDDS T=25 cell=CALB-59485 n=15 Q=53.66 R0=1.23 R1=0.97 tau1=40 R2=1.71 tau2=2400 fit=11.0mV
+fold=UDDS T=25 cell=CALB-59627 n=14 Q=53.65 R0=1.24 R1=0.97 tau1=40 R2=1.67 tau2=2400 fit=11.1mV
+fold=UDDS T=25 cell=CALB-59690 n=15 Q=53.64 R0=1.23 R1=0.98 tau1=40 R2=1.70 tau2=2400 fit=11.0mV
+fold=UDDS T=25 cell=CALB-59861 n=15 Q=53.62 R0=1.23 R1=0.98 tau1=40 R2=1.70 tau2=2400 fit=11.0mV
+fold=UDDS T=25 cell=CALB-60031 n=14 Q=53.58 R0=1.23 R1=0.97 tau1=40 R2=1.61 tau2=2400 fit=10.5mV
+fold=UDDS T=25 cell=CALB-60129 n=14 Q=53.58 R0=1.24 R1=0.97 tau1=40 R2=1.63 tau2=2400 fit=10.7mV
+fold=UDDS T=25 cell=CALB-60195 n=15 Q=53.59 R0=1.23 R1=0.98 tau1=40 R2=1.69 tau2=2400 fit=11.0mV
+fold=UDDS T=25 cell=CALB-60403 n=14 Q=53.70 R0=1.19 R1=0.96 tau1=40 R2=1.54 tau2=2400 fit=7.8mV
+fold=UDDS T=25 cell=CALB-60644 n=15 Q=53.61 R0=1.24 R1=0.99 tau1=40 R2=1.66 tau2=2400 fit=11.0mV
+fold=UDDS T=25 cell=CALB-60710 n=14 Q=53.67 R0=1.22 R1=0.97 tau1=40 R2=1.62 tau2=2400 fit=10.7mV
+fold=UDDS T=40 cell=CALB-59294 n=20 Q=54.19 R0=0.87 R1=0.64 tau1=20 R2=1.54 tau2=2400 fit=7.6mV
+fold=UDDS T=40 tune r=20.0mV q=1e-07
+fold=UDDS T=40 cell=CALB-59485 n=20 Q=54.18 R0=0.87 R1=0.65 tau1=20 R2=1.53 tau2=2400 fit=7.5mV
+fold=UDDS T=40 cell=CALB-59627 n=20 Q=54.22 R0=0.87 R1=0.64 tau1=20 R2=1.56 tau2=2400 fit=7.6mV
+fold=UDDS T=40 cell=CALB-59690 n=20 Q=54.17 R0=0.87 R1=0.65 tau1=20 R2=1.53 tau2=2400 fit=7.5mV
+fold=UDDS T=40 cell=CALB-59861 n=20 Q=54.15 R0=0.92 R1=0.72 tau1=40 R2=1.40 tau2=2400 fit=7.5mV
+fold=UDDS T=40 cell=CALB-60031 n=20 Q=54.17 R0=0.87 R1=0.65 tau1=20 R2=1.56 tau2=2400 fit=7.6mV
+fold=UDDS T=40 cell=CALB-60129 n=20 Q=54.15 R0=0.87 R1=0.65 tau1=20 R2=1.55 tau2=2400 fit=7.6mV
+fold=UDDS T=40 cell=CALB-60195 n=20 Q=54.12 R0=0.87 R1=0.65 tau1=20 R2=1.53 tau2=2400 fit=7.5mV
+fold=UDDS T=40 cell=CALB-60403 n=20 Q=54.28 R0=0.84 R1=0.64 tau1=20 R2=1.52 tau2=2400 fit=6.4mV
+fold=UDDS T=40 cell=CALB-60644 n=20 Q=54.19 R0=0.92 R1=0.72 tau1=40 R2=1.46 tau2=2400 fit=7.6mV
+fold=UDDS T=40 cell=CALB-60710 n=20 Q=54.24 R0=0.86 R1=0.64 tau1=20 R2=1.54 tau2=2400 fit=7.4mV
+calb drift fold UDDS runs 1320
+fold=US06 T=10 cell=CALB-59294 n=20 Q=53.35 R0=2.00 R1=1.29 tau1=40 R2=4.77 tau2=2400 fit=18.4mV
