@@ -1,0 +1,1306 @@
+{
+  "datasets": {
+    "1": {
+      "kind": "uniform",
+      "temp": "room",
+      "cells": {
+        "RW9": {
+          "cell": "RW9",
+          "n_steps": 113578,
+          "n_samples": 8532073,
+          "total_duration_hr": 3041.6577500009944,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 28313,
+            "D": 28487,
+            "R": 56778
+          },
+          "comment_counts": {
+            "rest (random walk)": 56342,
+            "discharge (random walk)": 28221,
+            "charge (random walk)": 28119,
+            "pulsed load (rest)": 184,
+            "pulsed load (discharge)": 184,
+            "pulsed charge (rest)": 114,
+            "pulsed charge (charge)": 114,
+            "reference charge": 80,
+            "reference discharge": 80,
+            "rest post reference charge": 54,
+            "rest post reference discharge": 54,
+            "rest post pulsed load or charge": 26,
+            "rest prior low current discharge": 2,
+            "low current discharge at 0.04A": 2,
+            "rest post low current discharge": 2
+          },
+          "voltage_V": [
+            2.793,
+            4.663
+          ],
+          "current_A": [
+            -4.618,
+            4.797
+          ],
+          "temperature_C": [
+            18.89474,
+            46.5914
+          ],
+          "n_reference_charge": 134,
+          "n_reference_discharge": 134,
+          "n_pulsed_load": 394,
+          "n_random_walk": 112682
+        },
+        "RW10": {
+          "cell": "RW10",
+          "n_steps": 110818,
+          "n_samples": 8596025,
+          "total_duration_hr": 3027.162691667819,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 27602,
+            "D": 27819,
+            "R": 55397
+          },
+          "comment_counts": {
+            "rest (random walk)": 54966,
+            "discharge (random walk)": 27557,
+            "charge (random walk)": 27407,
+            "pulsed load (rest)": 183,
+            "pulsed load (discharge)": 183,
+            "pulsed charge (rest)": 118,
+            "pulsed charge (charge)": 118,
+            "reference charge": 77,
+            "reference discharge": 77,
+            "rest post reference charge": 51,
+            "rest post reference discharge": 50,
+            "rest post pulsed load or charge": 25,
+            "rest prior low current discharge": 2,
+            "low current discharge at 0.04A": 2,
+            "rest post low current discharge": 2
+          },
+          "voltage_V": [
+            2.78,
+            4.657
+          ],
+          "current_A": [
+            -4.621,
+            4.622
+          ],
+          "temperature_C": [
+            18.67997,
+            45.63619
+          ],
+          "n_reference_charge": 128,
+          "n_reference_discharge": 127,
+          "n_pulsed_load": 391,
+          "n_random_walk": 109930
+        },
+        "RW11": {
+          "cell": "RW11",
+          "n_steps": 109389,
+          "n_samples": 8664510,
+          "total_duration_hr": 3047.647486112282,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 27265,
+            "D": 27441,
+            "R": 54683
+          },
+          "comment_counts": {
+            "rest (random walk)": 54244,
+            "discharge (random walk)": 27176,
+            "charge (random walk)": 27066,
+            "pulsed load (rest)": 186,
+            "pulsed load (discharge)": 186,
+            "pulsed charge (rest)": 122,
+            "pulsed charge (charge)": 122,
+            "reference charge": 77,
+            "reference discharge": 77,
+            "rest post reference charge": 51,
+            "rest post reference discharge": 51,
+            "rest post pulsed load or charge": 25,
+            "rest prior low current discharge": 2,
+            "low current discharge at 0.04A": 2,
+            "rest post low current discharge": 2
+          },
+          "voltage_V": [
+            2.784,
+            4.648
+          ],
+          "current_A": [
+            -4.617,
+            4.658
+          ],
+          "temperature_C": [
+            17.2019,
+            38.71558
+          ],
+          "n_reference_charge": 128,
+          "n_reference_discharge": 128,
+          "n_pulsed_load": 397,
+          "n_random_walk": 108486
+        },
+        "RW12": {
+          "cell": "RW12",
+          "n_steps": 110013,
+          "n_samples": 8638882,
+          "total_duration_hr": 3025.2121138901025,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 27463,
+            "D": 27557,
+            "R": 54993
+          },
+          "comment_counts": {
+            "rest (random walk)": 54517,
+            "discharge (random walk)": 27273,
+            "charge (random walk)": 27241,
+            "pulsed load (rest)": 206,
+            "pulsed load (discharge)": 206,
+            "pulsed charge (rest)": 146,
+            "pulsed charge (charge)": 146,
+            "reference charge": 76,
+            "reference discharge": 76,
+            "rest post reference charge": 48,
+            "rest post reference discharge": 48,
+            "rest post pulsed load or charge": 24,
+            "rest prior low current discharge": 2,
+            "low current discharge at 0.04A": 2,
+            "rest post low current discharge": 2
+          },
+          "voltage_V": [
+            2.588,
+            4.814
+          ],
+          "current_A": [
+            -4.619,
+            4.62
+          ],
+          "temperature_C": [
+            17.3792,
+            38.75309
+          ],
+          "n_reference_charge": 124,
+          "n_reference_discharge": 124,
+          "n_pulsed_load": 436,
+          "n_random_walk": 109031
+        }
+      }
+    },
+    "2": {
+      "kind": "uniform_disch",
+      "temp": "room",
+      "cells": {
+        "RW3": {
+          "cell": "RW3",
+          "n_steps": 12826,
+          "n_samples": 3005994,
+          "total_duration_hr": 3683.117655555842,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "D": 5728,
+            "C": 867,
+            "R": 6231
+          },
+          "comment_counts": {
+            "rest (random walk)": 5463,
+            "discharge (random walk)": 5463,
+            "charge (after random walk discharge)": 823,
+            "rest post random walk discharge": 482,
+            "pulsed load (rest)": 219,
+            "pulsed load (discharge)": 219,
+            "reference charge": 44,
+            "reference discharge": 44,
+            "rest post reference charge": 26,
+            "rest post reference discharge": 26,
+            "rest post pulsed load": 13,
+            "low current discharge at 0.04A": 2,
+            "rest prior low current discharge": 1,
+            "rest post low current discharge": 1
+          },
+          "voltage_V": [
+            3.112,
+            4.227
+          ],
+          "current_A": [
+            -2.179,
+            4.147
+          ],
+          "temperature_C": [
+            -4094.09814,
+            40.47139
+          ],
+          "n_reference_charge": 70,
+          "n_reference_discharge": 70,
+          "n_pulsed_load": 451,
+          "n_random_walk": 12231
+        },
+        "RW4": {
+          "cell": "RW4",
+          "n_steps": 10953,
+          "n_samples": 2752836,
+          "total_duration_hr": 3676.9245250002177,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "D": 4877,
+            "C": 767,
+            "R": 5309
+          },
+          "comment_counts": {
+            "rest (random walk)": 4648,
+            "discharge (random walk)": 4648,
+            "charge (after random walk discharge)": 729,
+            "rest post random walk discharge": 415,
+            "pulsed load (rest)": 189,
+            "pulsed load (discharge)": 189,
+            "reference charge": 38,
+            "reference discharge": 38,
+            "rest post reference charge": 22,
+            "rest post reference discharge": 22,
+            "rest post pulsed load": 11,
+            "low current discharge at 0.04A": 2,
+            "rest prior low current discharge": 1,
+            "rest post low current discharge": 1
+          },
+          "voltage_V": [
+            3.065,
+            4.205
+          ],
+          "current_A": [
+            -2.123,
+            4.146
+          ],
+          "temperature_C": [
+            16.45587,
+            40.74296
+          ],
+          "n_reference_charge": 60,
+          "n_reference_discharge": 60,
+          "n_pulsed_load": 389,
+          "n_random_walk": 10440
+        },
+        "RW5": {
+          "cell": "RW5",
+          "n_steps": 11616,
+          "n_samples": 2857789,
+          "total_duration_hr": 3669.767997222468,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "D": 5195,
+            "C": 786,
+            "R": 5635
+          },
+          "comment_counts": {
+            "rest (random walk)": 4944,
+            "discharge (random walk)": 4944,
+            "charge (after random walk discharge)": 744,
+            "rest post random walk discharge": 422,
+            "pulsed load (rest)": 207,
+            "pulsed load (discharge)": 207,
+            "reference charge": 42,
+            "reference discharge": 42,
+            "rest post reference charge": 24,
+            "rest post reference discharge": 24,
+            "rest post pulsed load": 12,
+            "low current discharge at 0.04A": 2,
+            "rest prior low current discharge": 1,
+            "rest post low current discharge": 1
+          },
+          "voltage_V": [
+            2.993,
+            4.205
+          ],
+          "current_A": [
+            -2.01,
+            4.114
+          ],
+          "temperature_C": [
+            18.19863,
+            43.14556
+          ],
+          "n_reference_charge": 66,
+          "n_reference_discharge": 66,
+          "n_pulsed_load": 426,
+          "n_random_walk": 11054
+        },
+        "RW6": {
+          "cell": "RW6",
+          "n_steps": 7111,
+          "n_samples": 1755264,
+          "total_duration_hr": 2305.6589833333487,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "R": 3563,
+            "D": 3117,
+            "C": 431
+          },
+          "comment_counts": {
+            "rest (random walk)": 2977,
+            "discharge (random walk)": 2976,
+            "rest post random walk discharge": 411,
+            "charge (after random walk discharge)": 409,
+            "pulsed load (rest)": 118,
+            "pulsed load (discharge)": 118,
+            "reference charge": 22,
+            "rest post reference charge": 22,
+            "reference discharge": 22,
+            "rest post reference discharge": 22,
+            "rest post pulsed load": 11,
+            "rest prior low current discharge": 1,
+            "low current discharge at 0.04A": 1,
+            "rest post low current discharge": 1
+          },
+          "voltage_V": [
+            3.087,
+            4.201
+          ],
+          "current_A": [
+            -2.01,
+            4.113
+          ],
+          "temperature_C": [
+            18.34167,
+            48.0944
+          ],
+          "n_reference_charge": 44,
+          "n_reference_discharge": 44,
+          "n_pulsed_load": 247,
+          "n_random_walk": 6773
+        }
+      }
+    },
+    "3": {
+      "kind": "uniform_var_charge",
+      "temp": "room",
+      "cells": {
+        "RW1": {
+          "cell": "RW1",
+          "n_steps": 17065,
+          "n_samples": 2958840,
+          "total_duration_hr": 3501.1904638892324,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "D": 6699,
+            "C": 1281,
+            "R": 9085
+          },
+          "comment_counts": {
+            "rest (random walk)": 6514,
+            "discharge (random walk)": 6514,
+            "rest post random walk discharge": 2280,
+            "charge (after random walk discharge)": 1139,
+            "pulsed load (rest)": 134,
+            "pulsed load (discharge)": 134,
+            "pulsed charge (rest)": 91,
+            "pulsed charge (charge)": 91,
+            "reference charge": 48,
+            "reference discharge": 48,
+            "rest post reference charge": 24,
+            "rest post reference discharge": 24,
+            "rest post pulsed load or charge": 12,
+            "low current discharge at 0.04A": 3,
+            "low current charge": 3,
+            "rest prior low current discharge": 2,
+            "rest post low current discharge": 2,
+            "rest post low current charge": 2
+          },
+          "voltage_V": [
+            2.959,
+            4.209
+          ],
+          "current_A": [
+            -2.06,
+            4.175
+          ],
+          "temperature_C": [
+            17.06738,
+            44.65291
+          ],
+          "n_reference_charge": 72,
+          "n_reference_discharge": 72,
+          "n_pulsed_load": 280,
+          "n_random_walk": 16447
+        },
+        "RW2": {
+          "cell": "RW2",
+          "n_steps": 16987,
+          "n_samples": 2895644,
+          "total_duration_hr": 3503.9395111114336,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "D": 6576,
+            "C": 1338,
+            "R": 9073
+          },
+          "comment_counts": {
+            "rest (random walk)": 6393,
+            "discharge (random walk)": 6393,
+            "rest post random walk discharge": 2388,
+            "charge (after random walk discharge)": 1193,
+            "pulsed load (rest)": 128,
+            "pulsed load (discharge)": 128,
+            "pulsed charge (rest)": 90,
+            "pulsed charge (charge)": 90,
+            "reference charge": 52,
+            "reference discharge": 52,
+            "rest post reference charge": 28,
+            "rest post reference discharge": 28,
+            "rest post pulsed load or charge": 12,
+            "low current discharge at 0.04A": 3,
+            "low current charge": 3,
+            "rest prior low current discharge": 2,
+            "rest post low current discharge": 2,
+            "rest post low current charge": 2
+          },
+          "voltage_V": [
+            3.132,
+            4.38
+          ],
+          "current_A": [
+            -2.182,
+            4.188
+          ],
+          "temperature_C": [
+            -4093.927,
+            44.15196
+          ],
+          "n_reference_charge": 80,
+          "n_reference_discharge": 80,
+          "n_pulsed_load": 268,
+          "n_random_walk": 16367
+        },
+        "RW7": {
+          "cell": "RW7",
+          "n_steps": 17277,
+          "n_samples": 2944002,
+          "total_duration_hr": 3490.036175000309,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "D": 6755,
+            "C": 1313,
+            "R": 9209
+          },
+          "comment_counts": {
+            "rest (random walk)": 6577,
+            "discharge (random walk)": 6576,
+            "rest post random walk discharge": 2350,
+            "charge (after random walk discharge)": 1174,
+            "pulsed load (rest)": 127,
+            "pulsed load (discharge)": 127,
+            "pulsed charge (rest)": 87,
+            "pulsed charge (charge)": 87,
+            "reference charge": 49,
+            "reference discharge": 49,
+            "rest post reference charge": 25,
+            "rest post reference discharge": 25,
+            "rest post pulsed load or charge": 12,
+            "low current discharge at 0.04A": 3,
+            "low current charge": 3,
+            "rest prior low current discharge": 2,
+            "rest post low current discharge": 2,
+            "rest post low current charge": 2
+          },
+          "voltage_V": [
+            3.104,
+            4.288
+          ],
+          "current_A": [
+            -2.086,
+            4.109
+          ],
+          "temperature_C": [
+            18.85598,
+            50.95663
+          ],
+          "n_reference_charge": 74,
+          "n_reference_discharge": 74,
+          "n_pulsed_load": 266,
+          "n_random_walk": 16677
+        },
+        "RW8": {
+          "cell": "RW8",
+          "n_steps": 16302,
+          "n_samples": 2801637,
+          "total_duration_hr": 3465.4825055558535,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "D": 6268,
+            "C": 1312,
+            "R": 8722
+          },
+          "comment_counts": {
+            "rest (random walk)": 6091,
+            "discharge (random walk)": 6091,
+            "rest post random walk discharge": 2354,
+            "charge (after random walk discharge)": 1176,
+            "pulsed load (rest)": 126,
+            "pulsed load (discharge)": 126,
+            "pulsed charge (rest)": 85,
+            "pulsed charge (charge)": 85,
+            "reference charge": 48,
+            "reference discharge": 48,
+            "rest post reference charge": 24,
+            "rest post reference discharge": 24,
+            "rest post pulsed load or charge": 12,
+            "low current discharge at 0.04A": 3,
+            "low current charge": 3,
+            "rest prior low current discharge": 2,
+            "rest post low current discharge": 2,
+            "rest post low current charge": 2
+          },
+          "voltage_V": [
+            3.156,
+            4.209
+          ],
+          "current_A": [
+            -2.197,
+            4.127
+          ],
+          "temperature_C": [
+            18.7332,
+            48.77631
+          ],
+          "n_reference_charge": 72,
+          "n_reference_discharge": 72,
+          "n_pulsed_load": 264,
+          "n_random_walk": 15712
+        }
+      }
+    },
+    "4": {
+      "kind": "skewed_high",
+      "temp": "40C",
+      "cells": {
+        "RW25": {
+          "cell": "RW25",
+          "n_steps": 20508,
+          "n_samples": 806283,
+          "total_duration_hr": 2342.2192861110966,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 626,
+            "R": 10260,
+            "D": 9622
+          },
+          "comment_counts": {
+            "rest (random walk)": 9452,
+            "discharge (random walk)": 9452,
+            "charge (after random walk discharge)": 613,
+            "rest post random walk discharge": 600,
+            "pulsed load (rest)": 144,
+            "pulsed load (discharge)": 144,
+            "rest prior reference discharge": 13,
+            "reference discharge": 13,
+            "rest post reference discharge": 13,
+            "reference charge": 13,
+            "rest post reference charge": 13,
+            "reference power discharge": 13,
+            "rest post reference power discharge": 13,
+            "rest post pulsed load": 12
+          },
+          "voltage_V": [
+            3.122,
+            4.238
+          ],
+          "current_A": [
+            -2.01,
+            5.112
+          ],
+          "temperature_C": [
+            33.34966,
+            58.40967
+          ],
+          "n_reference_charge": 26,
+          "n_reference_discharge": 39,
+          "n_pulsed_load": 300,
+          "n_random_walk": 20117
+        },
+        "RW26": {
+          "cell": "RW26",
+          "n_steps": 16666,
+          "n_samples": 697936,
+          "total_duration_hr": 2343.848977777796,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 678,
+            "R": 8340,
+            "D": 7648
+          },
+          "comment_counts": {
+            "rest (random walk)": 7447,
+            "discharge (random walk)": 7447,
+            "charge (after random walk discharge)": 664,
+            "rest post random walk discharge": 650,
+            "pulsed load (rest)": 173,
+            "pulsed load (discharge)": 173,
+            "rest prior reference discharge": 14,
+            "reference discharge": 14,
+            "rest post reference discharge": 14,
+            "reference charge": 14,
+            "rest post reference charge": 14,
+            "reference power discharge": 14,
+            "rest post reference power discharge": 14,
+            "rest post pulsed load": 14
+          },
+          "voltage_V": [
+            3.093,
+            4.292
+          ],
+          "current_A": [
+            -2.01,
+            5.115
+          ],
+          "temperature_C": [
+            35.32811,
+            58.73773
+          ],
+          "n_reference_charge": 28,
+          "n_reference_discharge": 42,
+          "n_pulsed_load": 360,
+          "n_random_walk": 16208
+        },
+        "RW27": {
+          "cell": "RW27",
+          "n_steps": 23659,
+          "n_samples": 905559,
+          "total_duration_hr": 2344.59787777774,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 617,
+            "R": 11836,
+            "D": 11206
+          },
+          "comment_counts": {
+            "rest (random walk)": 11037,
+            "discharge (random walk)": 11037,
+            "charge (after random walk discharge)": 605,
+            "rest post random walk discharge": 594,
+            "pulsed load (rest)": 145,
+            "pulsed load (discharge)": 145,
+            "rest prior reference discharge": 12,
+            "reference discharge": 12,
+            "rest post reference discharge": 12,
+            "reference charge": 12,
+            "rest post reference charge": 12,
+            "reference power discharge": 12,
+            "rest post reference power discharge": 12,
+            "rest post pulsed load": 12
+          },
+          "voltage_V": [
+            3.097,
+            4.206
+          ],
+          "current_A": [
+            -2.01,
+            5.114
+          ],
+          "temperature_C": [
+            34.03959,
+            56.12529
+          ],
+          "n_reference_charge": 24,
+          "n_reference_discharge": 36,
+          "n_pulsed_load": 302,
+          "n_random_walk": 23273
+        },
+        "RW28": {
+          "cell": "RW28",
+          "n_steps": 21121,
+          "n_samples": 826968,
+          "total_duration_hr": 2344.2113805555387,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 623,
+            "R": 10567,
+            "D": 9931
+          },
+          "comment_counts": {
+            "rest (random walk)": 9761,
+            "discharge (random walk)": 9761,
+            "charge (after random walk discharge)": 611,
+            "rest post random walk discharge": 600,
+            "pulsed load (rest)": 146,
+            "pulsed load (discharge)": 146,
+            "rest prior reference discharge": 12,
+            "reference discharge": 12,
+            "rest post reference discharge": 12,
+            "reference charge": 12,
+            "rest post reference charge": 12,
+            "reference power discharge": 12,
+            "rest post reference power discharge": 12,
+            "rest post pulsed load": 12
+          },
+          "voltage_V": [
+            3.128,
+            4.214
+          ],
+          "current_A": [
+            -2.01,
+            5.118
+          ],
+          "temperature_C": [
+            34.16061,
+            55.63116
+          ],
+          "n_reference_charge": 24,
+          "n_reference_discharge": 36,
+          "n_pulsed_load": 304,
+          "n_random_walk": 20733
+        }
+      }
+    },
+    "5": {
+      "kind": "skewed_high",
+      "temp": "room",
+      "cells": {
+        "RW17": {
+          "cell": "RW17",
+          "n_steps": 30912,
+          "n_samples": 1276444,
+          "total_duration_hr": 4444.766111111557,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 1290,
+            "R": 15583,
+            "D": 14039
+          },
+          "comment_counts": {
+            "discharge (random walk)": 16291,
+            "rest (random walk)": 11252,
+            "charge (after random walk discharge)": 1342,
+            "rest post random walk discharge": 1233,
+            "pulsed load (discharge)": 288,
+            "pulsed load (rest)": 275,
+            "rest prior reference discharge": 29,
+            "reference discharge": 29,
+            "rest post reference discharge": 29,
+            "reference charge": 29,
+            "rest post reference charge": 29,
+            "reference power discharge": 29,
+            "rest post reference power discharge": 29,
+            "rest post pulsed load": 28
+          },
+          "voltage_V": [
+            3.145,
+            4.302
+          ],
+          "current_A": [
+            -2.01,
+            5.128
+          ],
+          "temperature_C": [
+            15.74549,
+            51.99687
+          ],
+          "n_reference_charge": 58,
+          "n_reference_discharge": 87,
+          "n_pulsed_load": 591,
+          "n_random_walk": 30118
+        },
+        "RW18": {
+          "cell": "RW18",
+          "n_steps": 31877,
+          "n_samples": 1298508,
+          "total_duration_hr": 4448.288958333779,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 1225,
+            "R": 16083,
+            "D": 14569
+          },
+          "comment_counts": {
+            "discharge (random walk)": 16835,
+            "rest (random walk)": 11823,
+            "charge (after random walk discharge)": 1284,
+            "rest post random walk discharge": 1170,
+            "pulsed load (discharge)": 277,
+            "pulsed load (rest)": 264,
+            "rest prior reference discharge": 29,
+            "reference discharge": 28,
+            "rest post reference discharge": 28,
+            "reference charge": 28,
+            "rest post reference charge": 28,
+            "reference power discharge": 28,
+            "rest post reference power discharge": 28,
+            "rest post pulsed load": 27
+          },
+          "voltage_V": [
+            3.167,
+            4.301
+          ],
+          "current_A": [
+            -2.01,
+            5.126
+          ],
+          "temperature_C": [
+            -4099.44775,
+            52.22617
+          ],
+          "n_reference_charge": 56,
+          "n_reference_discharge": 85,
+          "n_pulsed_load": 568,
+          "n_random_walk": 31112
+        },
+        "RW19": {
+          "cell": "RW19",
+          "n_steps": 33877,
+          "n_samples": 1350773,
+          "total_duration_hr": 4423.006513889403,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 1253,
+            "R": 17069,
+            "D": 15555
+          },
+          "comment_counts": {
+            "discharge (random walk)": 17809,
+            "rest (random walk)": 12824,
+            "charge (after random walk discharge)": 1307,
+            "rest post random walk discharge": 1201,
+            "pulsed load (discharge)": 267,
+            "pulsed load (rest)": 254,
+            "rest prior reference discharge": 27,
+            "reference discharge": 27,
+            "rest post reference discharge": 27,
+            "reference charge": 27,
+            "rest post reference charge": 27,
+            "reference power discharge": 27,
+            "rest post reference power discharge": 27,
+            "rest post pulsed load": 26
+          },
+          "voltage_V": [
+            3.171,
+            4.298
+          ],
+          "current_A": [
+            -2.007,
+            5.123
+          ],
+          "temperature_C": [
+            15.78998,
+            52.03857
+          ],
+          "n_reference_charge": 54,
+          "n_reference_discharge": 81,
+          "n_pulsed_load": 547,
+          "n_random_walk": 33141
+        },
+        "RW20": {
+          "cell": "RW20",
+          "n_steps": 29018,
+          "n_samples": 1222375,
+          "total_duration_hr": 4664.902775000399,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 1413,
+            "R": 14526,
+            "D": 13079
+          },
+          "comment_counts": {
+            "rest (random walk)": 12743,
+            "discharge (random walk)": 12741,
+            "charge (after random walk discharge)": 1384,
+            "rest post random walk discharge": 1358,
+            "pulsed load (rest)": 280,
+            "pulsed load (discharge)": 280,
+            "rest prior reference discharge": 29,
+            "reference discharge": 29,
+            "rest post reference discharge": 29,
+            "reference charge": 29,
+            "rest post reference charge": 29,
+            "reference power discharge": 29,
+            "rest post reference power discharge": 29,
+            "rest post pulsed load": 29
+          },
+          "voltage_V": [
+            3.124,
+            4.302
+          ],
+          "current_A": [
+            -2.01,
+            5.115
+          ],
+          "temperature_C": [
+            15.84382,
+            55.87329
+          ],
+          "n_reference_charge": 58,
+          "n_reference_discharge": 87,
+          "n_pulsed_load": 589,
+          "n_random_walk": 28226
+        }
+      }
+    },
+    "6": {
+      "kind": "skewed_low",
+      "temp": "40C",
+      "cells": {
+        "RW21": {
+          "cell": "RW21",
+          "n_steps": 42700,
+          "n_samples": 1494692,
+          "total_duration_hr": 2347.4214111109327,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 534,
+            "R": 21356,
+            "D": 20810
+          },
+          "comment_counts": {
+            "rest (random walk)": 20657,
+            "discharge (random walk)": 20657,
+            "charge (after random walk discharge)": 523,
+            "rest post random walk discharge": 513,
+            "pulsed load (rest)": 131,
+            "pulsed load (discharge)": 131,
+            "rest prior reference discharge": 11,
+            "reference discharge": 11,
+            "rest post reference discharge": 11,
+            "reference charge": 11,
+            "rest post reference charge": 11,
+            "reference power discharge": 11,
+            "rest post reference power discharge": 11,
+            "rest post pulsed load": 11
+          },
+          "voltage_V": [
+            3.021,
+            4.263
+          ],
+          "current_A": [
+            -2.01,
+            5.115
+          ],
+          "temperature_C": [
+            32.6747,
+            58.96771
+          ],
+          "n_reference_charge": 22,
+          "n_reference_discharge": 33,
+          "n_pulsed_load": 273,
+          "n_random_walk": 42350
+        },
+        "RW22": {
+          "cell": "RW22",
+          "n_steps": 39540,
+          "n_samples": 1389063,
+          "total_duration_hr": 2346.849227777622,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 515,
+            "R": 19775,
+            "D": 19250
+          },
+          "comment_counts": {
+            "rest (random walk)": 19115,
+            "discharge (random walk)": 19115,
+            "charge (after random walk discharge)": 505,
+            "rest post random walk discharge": 495,
+            "pulsed load (rest)": 115,
+            "pulsed load (discharge)": 115,
+            "rest prior reference discharge": 10,
+            "reference discharge": 10,
+            "rest post reference discharge": 10,
+            "reference charge": 10,
+            "rest post reference charge": 10,
+            "reference power discharge": 10,
+            "rest post reference power discharge": 10,
+            "rest post pulsed load": 10
+          },
+          "voltage_V": [
+            3.115,
+            4.286
+          ],
+          "current_A": [
+            -2.01,
+            5.112
+          ],
+          "temperature_C": [
+            35.75196,
+            59.78934
+          ],
+          "n_reference_charge": 20,
+          "n_reference_discharge": 30,
+          "n_pulsed_load": 240,
+          "n_random_walk": 39230
+        },
+        "RW23": {
+          "cell": "RW23",
+          "n_steps": 41694,
+          "n_samples": 1463058,
+          "total_duration_hr": 2346.1827305553497,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 522,
+            "R": 20852,
+            "D": 20320
+          },
+          "comment_counts": {
+            "rest (random walk)": 20170,
+            "discharge (random walk)": 20170,
+            "charge (after random walk discharge)": 511,
+            "rest post random walk discharge": 500,
+            "pulsed load (rest)": 128,
+            "pulsed load (discharge)": 128,
+            "rest prior reference discharge": 11,
+            "reference discharge": 11,
+            "rest post reference discharge": 11,
+            "reference charge": 11,
+            "rest post reference charge": 11,
+            "reference power discharge": 11,
+            "rest post reference power discharge": 11,
+            "rest post pulsed load": 10
+          },
+          "voltage_V": [
+            3.029,
+            4.281
+          ],
+          "current_A": [
+            -2.01,
+            5.115
+          ],
+          "temperature_C": [
+            32.90058,
+            58.61578
+          ],
+          "n_reference_charge": 22,
+          "n_reference_discharge": 33,
+          "n_pulsed_load": 266,
+          "n_random_walk": 41351
+        },
+        "RW24": {
+          "cell": "RW24",
+          "n_steps": 40384,
+          "n_samples": 1421691,
+          "total_duration_hr": 2348.6121111109496,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 542,
+            "R": 20198,
+            "D": 19644
+          },
+          "comment_counts": {
+            "rest (random walk)": 19491,
+            "discharge (random walk)": 19490,
+            "charge (after random walk discharge)": 531,
+            "rest post random walk discharge": 520,
+            "pulsed load (rest)": 132,
+            "pulsed load (discharge)": 132,
+            "rest prior reference discharge": 11,
+            "reference discharge": 11,
+            "rest post reference discharge": 11,
+            "reference charge": 11,
+            "rest post reference charge": 11,
+            "reference power discharge": 11,
+            "rest post reference power discharge": 11,
+            "rest post pulsed load": 11
+          },
+          "voltage_V": [
+            3.01,
+            4.273
+          ],
+          "current_A": [
+            -2.01,
+            5.115
+          ],
+          "temperature_C": [
+            33.48096,
+            57.91489
+          ],
+          "n_reference_charge": 22,
+          "n_reference_discharge": 33,
+          "n_pulsed_load": 275,
+          "n_random_walk": 40032
+        }
+      }
+    },
+    "7": {
+      "kind": "skewed_low",
+      "temp": "room",
+      "cells": {
+        "RW13": {
+          "cell": "RW13",
+          "n_steps": 56049,
+          "n_samples": 2058466,
+          "total_duration_hr": 4744.898305557009,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 1129,
+            "R": 28037,
+            "D": 26883
+          },
+          "comment_counts": {
+            "rest (random walk)": 26608,
+            "discharge (random walk)": 26608,
+            "charge (after random walk discharge)": 1106,
+            "rest post random walk discharge": 1085,
+            "pulsed load (rest)": 229,
+            "pulsed load (discharge)": 229,
+            "rest prior reference discharge": 23,
+            "reference discharge": 23,
+            "rest post reference discharge": 23,
+            "reference charge": 23,
+            "rest post reference charge": 23,
+            "reference power discharge": 23,
+            "rest post reference power discharge": 23,
+            "rest post pulsed load": 23
+          },
+          "voltage_V": [
+            3.069,
+            4.312
+          ],
+          "current_A": [
+            -2.01,
+            5.127
+          ],
+          "temperature_C": [
+            15.5148,
+            45.55088
+          ],
+          "n_reference_charge": 46,
+          "n_reference_discharge": 69,
+          "n_pulsed_load": 481,
+          "n_random_walk": 55407
+        },
+        "RW14": {
+          "cell": "RW14",
+          "n_steps": 45868,
+          "n_samples": 1731073,
+          "total_duration_hr": 4743.543227778723,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 1143,
+            "R": 22947,
+            "D": 21778
+          },
+          "comment_counts": {
+            "rest (random walk)": 21515,
+            "discharge (random walk)": 21515,
+            "charge (after random walk discharge)": 1119,
+            "rest post random walk discharge": 1097,
+            "pulsed load (rest)": 215,
+            "pulsed load (discharge)": 215,
+            "rest prior reference discharge": 24,
+            "reference discharge": 24,
+            "rest post reference discharge": 24,
+            "reference charge": 24,
+            "rest post reference charge": 24,
+            "reference power discharge": 24,
+            "rest post reference power discharge": 24,
+            "rest post pulsed load": 24
+          },
+          "voltage_V": [
+            3.149,
+            4.308
+          ],
+          "current_A": [
+            -2.01,
+            5.125
+          ],
+          "temperature_C": [
+            15.50395,
+            45.04182
+          ],
+          "n_reference_charge": 48,
+          "n_reference_discharge": 72,
+          "n_pulsed_load": 454,
+          "n_random_walk": 45246
+        },
+        "RW15": {
+          "cell": "RW15",
+          "n_steps": 47720,
+          "n_samples": 1790880,
+          "total_duration_hr": 4746.073480556654,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 1148,
+            "R": 23873,
+            "D": 22699
+          },
+          "comment_counts": {
+            "rest (random walk)": 22431,
+            "discharge (random walk)": 22431,
+            "charge (after random walk discharge)": 1124,
+            "rest post random walk discharge": 1102,
+            "pulsed load (rest)": 220,
+            "pulsed load (discharge)": 220,
+            "rest prior reference discharge": 24,
+            "reference discharge": 24,
+            "rest post reference discharge": 24,
+            "reference charge": 24,
+            "rest post reference charge": 24,
+            "reference power discharge": 24,
+            "rest post reference power discharge": 24,
+            "rest post pulsed load": 24
+          },
+          "voltage_V": [
+            3.094,
+            4.308
+          ],
+          "current_A": [
+            -2.009,
+            5.118
+          ],
+          "temperature_C": [
+            15.47453,
+            46.08188
+          ],
+          "n_reference_charge": 48,
+          "n_reference_discharge": 72,
+          "n_pulsed_load": 464,
+          "n_random_walk": 47088
+        },
+        "RW16": {
+          "cell": "RW16",
+          "n_steps": 42366,
+          "n_samples": 1563555,
+          "total_duration_hr": 3846.5839111116006,
+          "median_sample_dt_s": 1.0,
+          "step_type_counts": {
+            "C": 916,
+            "R": 21192,
+            "D": 20258
+          },
+          "comment_counts": {
+            "rest (random walk)": 20049,
+            "discharge (random walk)": 20049,
+            "charge (after random walk discharge)": 897,
+            "rest post random walk discharge": 879,
+            "pulsed load (rest)": 171,
+            "pulsed load (discharge)": 171,
+            "rest prior reference discharge": 19,
+            "reference discharge": 19,
+            "rest post reference discharge": 19,
+            "reference charge": 19,
+            "rest post reference charge": 19,
+            "reference power discharge": 19,
+            "rest post reference power discharge": 18,
+            "rest post pulsed load": 18
+          },
+          "voltage_V": [
+            3.131,
+            4.31
+          ],
+          "current_A": [
+            -2.01,
+            5.118
+          ],
+          "temperature_C": [
+            15.54252,
+            44.37841
+          ],
+          "n_reference_charge": 38,
+          "n_reference_discharge": 57,
+          "n_pulsed_load": 360,
+          "n_random_walk": 41874
+        }
+      }
+    }
+  },
+  "summary": {
+    "n_datasets": 7,
+    "n_cells": 28,
+    "total_duration_hr": 94263.80414445608,
+    "total_ref_discharges": 1943,
+    "chemistry": "LCO 18650",
+    "source": "NASA PCoE, Bole/Kulkarni/Daigle 2014"
+  }
+}
