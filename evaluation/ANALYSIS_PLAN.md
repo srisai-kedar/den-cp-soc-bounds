@@ -432,3 +432,14 @@ Both were added after every confirmatory test and are labelled post hoc in the p
 - evaluation/ANALYSIS_PLAN.round9.md (Part A: memory-budgeted guarded CQR under the Table III faults on the eight
   groups; Part B: the same bounds on CALB, not used before for any CQR-type method) frozen with SHA-256 hashes in
   evaluation/ANALYSIS_PLAN.round9.sha256 before any Round 9 result was computed.
+
+## Amendment 30 (2026-12-22, unregistered, post hoc; before submission)
+
+Two checks were added to the paper (Section IV-E), both run after all confirmatory tests and labelled unregistered there.
+Code: src/new_baselines.py, evaluation/p2_v2.py. Eight groups, 195 segments, nominal; numbers guarded by check_v4_numbers.py.
+(a) Equal-width control: DEN-CP v2 half-widths scaled by one constant per fold so that their mean equals DEN-CP-G's mean
+test half-width. 8.0 % lower interval score than DEN-CP-G (sign-flip p = 0.003), valid on 6 groups against 7. This
+qualifies the round-7 width-matched SCP result. (b) Online baselines updated once per finished drive (ACI, aggregated ACI,
+PI control): valid on 4, 5 and 5 groups; 12.6, 12.1 and 14.3 % lower interval score than DEN-CP-G (p < 0.01).
+p-values are not adjusted for the several comparisons that were run. Four sentences were cut to stay at six pages and the
+bibliography was put in citation order. An earlier faulty version of these baselines was never used in this paper.

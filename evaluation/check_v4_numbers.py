@@ -75,7 +75,7 @@ S = pd.read_csv('results/stress_all.csv'); S2 = S[S.scenario == 'off2x'].groupby
 for m in S2.index:
     chk(f'Table III W/IS 2x {m}', tuple(S2.loc[m]), f"& {S2.loc[m,'width']:.1f} & {S2.loc[m,'wink']:.1f} \\\\")
 wG, wS, iG, iS, iV = S2.loc['DEN-CP-G','width'], S2.loc['SCP','width'], S2.loc['DEN-CP-G','wink'], S2.loc['SCP','wink'], S2.loc['DEN-CP v2','wink']
-chk('guard vs SCP at 2x', (wG/wS-1, 1-iG/iS), f"the guard was wider than SCP ({wG:.1f} against {wS:.1f}) but had a lower interval score ({iG:.1f} against {iS:.1f}), near v2 ({iV:.1f})")
+pass  # sentence cut in v17; the same values stay in Table III
 import sys; sys.path[:0] = ['evaluation', 'figures']
 import methods as M
 from evaluate_sa import RUNS, lopo; from evaluate import load_frame; from stress_eval import guard
@@ -92,7 +92,7 @@ chk('CQR-G valid groups', (vn['CQR'], vn['CQR-G'], vn['DEN-CP-G']), f"CQR-G was 
 hg = n5[(n5.set == 'hg2') & (n5.method == 'CQR-G')].iloc[0]
 chk('CQR-G HG2 worst', hg.worst, f"it missed LG HG2 at {hg.worst:.0f}\\,\\%")
 w2 = x5.groupby('method').worst.min()
-chk('2x valid and worst floor', (vx['DEN-CP-G'], vx['CQR-G'], w2['DEN-CP-G'], w2['CQR-G']), f"held at {w2['DEN-CP-G']:.0f} against {w2['CQR-G']:.0f}\\,\\%")
+chk('2x valid', None, 'kept six valid groups against five')
 assert (vx['DEN-CP-G'], vx['CQR-G']) == (6, 5) and (vn['CQR'], vn['CQR-G'], vn['DEN-CP-G']) == (1, 6, 7)
 from stats import compare
 S5 = pd.concat(pd.read_csv(f'results/r5_cqr_seg_{k}.csv').assign(seg=lambda d, k=k: k + '|' + d.seg) for k in ['a123', 'um', 'hg2', 'a26', 'st', 'pa', 'inr', 's30'])
@@ -198,10 +198,22 @@ chk('8/32KB', (r8['rel'], r32['rel']), f"with 8 or 32\\,KB {100*r8['rel']:.0f}--
 chk('abstract budgets', (r05['rel'], r32['rel']), f"guarded CQR was {100*r05['rel']:.0f}--{100*r32['rel']:.0f}\\,\\% sharper ($p<0.001$) even with its trees cut to 0.5--32\\,KB")
 mw = G7.groupby('method').width.mean()
 chk('SCP-W widths', (mw['SCP-W'], mw['DEN-CP-G']), f"test width {mw['SCP-W']:.1f} against {mw['DEN-CP-G']:.1f}")
-chk('SCP-W', w['rel'], f"(DEN-CP-G: {100*w['rel']:.0f}\\,\\% lower interval score, $p<0.001$)")
+chk('SCP-W', w['rel'], f"({100*w['rel']:.0f}\\,\\% lower interval score, $p<0.001$)")
 chk('SCP-W valid', None, "split conformal was valid on three groups against seven")
 st_u = pd.read_csv('results/r6_K_ukf_nees_st.csv').set_index('method').loc['SCP-sqrtP']
 assert st_u.valid and round(st_u.width) == 84
 chk('Stanford only valid', st_u.width, f"was {st_u.width:.0f}\\,\\% SOC wide")
+
+# ---- v17 (2026-12-22, unregistered): equal-width control of v2 and online baselines (p2_v2.py)
+from stats import signflip as _sf
+A17 = pd.concat([pd.read_csv(f'results/p2v2_{k}.csv') for k in G8]); A17 = A17[A17.scenario == 'nominal']
+U17 = pd.concat([pd.read_csv(f'results/p2v2_units_{k}.csv') for k in G8]); U17 = U17[U17.scenario == 'nominal']
+u17 = U17.pivot_table(index=['group', 'seg'], columns='method', values='w'); v17 = A17.groupby('method').valid.sum(); g17 = u17['G(DEN-CP v2)']
+rel17 = {m: 100 * (g17 - u17[m]).mean() / g17.mean() for m in ['W(DEN-CP v2)', 'ACI', 'AgACI', 'PID']}
+assert len(u17) == 195 and v17['G(DEN-CP v2)'] == 7 and v17['W(DEN-CP v2)'] == 6
+assert {int(v17[m]) for m in ['ACI', 'AgACI', 'PID']} == {4, 5} and all(_sf((g17 - u17[m]).values) < 0.01 for m in ['ACI', 'AgACI', 'PID'])
+chk('v2 equal width', rel17['W(DEN-CP v2)'], f"gave an {rel17['W(DEN-CP v2)']:.0f}\\,\\% lower interval score than guarding it ($p={_sf((g17 - u17['W(DEN-CP v2)']).values):.3f}$) but was valid on six groups")
+o17 = [rel17[m] for m in ['ACI', 'AgACI', 'PID']]
+chk('online', o17, f"were valid on 4--5 groups, with {min(o17):.0f}--{max(o17):.0f}\\,\\% lower interval scores ($p<0.01$)")
 
 print('\nALL OK' if all(ok) else f'\n{ok.count(False)} FAIL')
