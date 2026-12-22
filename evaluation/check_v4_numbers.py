@@ -195,7 +195,7 @@ assert all(x['p_holm'] < 0.001 and x['rel'] > 0 for x in (r05, r2, r8, r32)) and
 chk('0.5KB', r05['rel'], f"with 0.5\\,KB of tree parameters ({100*r05['rel']:.0f}\\,\\% lower interval score, Holm $p<0.001$; six valid groups)")
 chk('2KB', r2['rel'], f"with 2\\,KB it was valid on seven, as many as DEN-CP-G, and {100*r2['rel']:.0f}\\,\\% sharper")
 chk('8/32KB', (r8['rel'], r32['rel']), f"with 8 or 32\\,KB {100*r8['rel']:.0f}--{100*r32['rel']:.0f}\\,\\% sharper on six")
-chk('abstract budgets', (r05['rel'], r32['rel']), f"guarded CQR was {100*r05['rel']:.0f}--{100*r32['rel']:.0f}\\,\\% sharper ($p<0.001$) even with its trees cut to 0.5--32\\,KB")
+chk('abstract budgets', (r05['rel'], r32['rel']), f"guarded CQR was {100*r05['rel']:.0f}--{100*r32['rel']:.0f}\\,\\% sharper ($p<0.001$) than ours even with its trees cut to 0.5--32\\,KB")
 mw = G7.groupby('method').width.mean()
 chk('SCP-W widths', (mw['SCP-W'], mw['DEN-CP-G']), f"test width {mw['SCP-W']:.1f} against {mw['DEN-CP-G']:.1f}")
 chk('SCP-W', w['rel'], f"({100*w['rel']:.0f}\\,\\% lower interval score, $p<0.001$)")
