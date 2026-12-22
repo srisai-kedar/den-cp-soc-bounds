@@ -1,3 +1,5 @@
+> **WITHDRAWN 2026-12-22. Do not register.** See MASTER_PLAN.log.md, addendum 5.
+
 # OSF registration text (Open-Ended Registration schema)
 
 **Title**: Guarded conformal SOC bounds: a pre-registered confirmatory test on 28 LCO cells

@@ -1,3 +1,5 @@
+> **WITHDRAWN 2026-12-22, never registered.** The results this plan rests on came from faulty code. See MASTER_PLAN.log.md, addendum 5. Do not register or run it.
+
 # Master analysis plan: guarded conformal SOC bounds
 
 Project: DEN-CP (den-cp-soc-bounds), branch `master-plan`. Earlier rounds locked in
